@@ -42,7 +42,7 @@ const SPEC = [
   [
     '技术栈',
     'Vite 8 · React 19 · TS 7 · Tailwind 4',
-    'React Router 8 · Motion 13 · Bun 驱动构建与 Playwright 全站审计',
+    'React Router 8 · Motion 14 · Bun 驱动构建与 Playwright 全站审计',
   ],
 ]
 
