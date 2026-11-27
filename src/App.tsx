@@ -7,9 +7,6 @@ import { useThemeSwitch } from './hooks/use-theme-switch'
 const AboutPage = lazy(() =>
   import('./pages/about-page').then((m) => ({ default: m.AboutPage })),
 )
-const CustomPage = lazy(() =>
-  import('./pages/custom-page').then((m) => ({ default: m.CustomPage })),
-)
 
 function ScrollReset() {
   const { pathname } = useLocation()
@@ -61,7 +58,6 @@ export default function App() {
           <Route path="/" element={<IndexPage />} />
           <Route path="/themes/:id" element={<ThemePage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/custom" element={<CustomPage />} />
           <Route path="*" element={<IndexPage />} />
         </Routes>
       </Suspense>

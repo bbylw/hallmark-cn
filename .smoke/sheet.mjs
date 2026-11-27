@@ -5,7 +5,6 @@ import { mkdirSync } from 'node:fs'
 const ROUTES = [
   ['/', '首页'],
   ['/about', '关于'],
-  ['/custom', 'Custom'],
   ['/themes/almanac', 'almanac'],
   ['/themes/atelier', 'atelier'],
   ['/themes/bloom', 'bloom'],

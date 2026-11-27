@@ -71,9 +71,6 @@ export function V2Nav() {
           </span>
         </a>
         <div className="nav__right">
-          <Link to="/custom" className="nav__pill-link nav__pill-link--hide-xs">
-            Custom 调色台
-          </Link>
           <Link to="/about" className="nav__pill-link nav__pill-link--hide-xs">
             关于与结构
           </Link>

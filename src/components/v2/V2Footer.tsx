@@ -112,7 +112,6 @@ export function V2Footer() {
           >
             MIT 协议
           </a>
-          <Link to="/custom">Custom 调色台</Link>
           <Link to="/about">关于与结构</Link>
         </nav>
         <p className="foot__by">

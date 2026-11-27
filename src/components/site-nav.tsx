@@ -4,7 +4,6 @@ import { useThemeSwitch } from '../hooks/use-theme-switch'
 const links = [
   { href: '/', label: '首页' },
   { href: '/about', label: '关于与结构' },
-  { href: '/custom', label: 'Custom 调色台' },
 ]
 
 /**

@@ -28,9 +28,7 @@ export function useThemeAttr(id: string) {
     if (pathname === '/' || id === 'grid' && pathname === '/') {
       document.title = 'Hallmark 中文站 · 让 AI 写的界面看起来像是人做的'
     } else if (pathname === '/about' || id === 'almanac' && pathname === '/about') {
-      document.title = 'Hallmark · 关于这个站 · 来源与验收'
-    } else if (pathname === '/custom' || id === 'custom') {
-      document.title = 'Hallmark · Custom 分支 · 深度定制协议'
+      document.title = 'Hallmark · 关于与结构 · v2.7.0'
     } else if (theme) {
       const discipline = page?.discipline ? ` · ${page.discipline}` : ''
       document.title = `Hallmark · ${theme.name} (${theme.zh})${discipline}`

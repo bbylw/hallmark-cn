@@ -36,8 +36,8 @@ const SPEC = [
   ],
   [
     '自定义分支',
-    '/custom · OKLCH 调色台',
-    '需求超出 50 套目录时自动触发，实时推导纸墨强调色并导出 CSS 令牌',
+    'Custom · 4 套本地实景样站',
+    '需求超出 50 套目录时从零定制骨架、字体与色彩（可在下方案例库直接打开 Ours、whenshot、深夜拉面台等样本）',
   ],
   [
     '技术栈',
@@ -188,7 +188,7 @@ export function AboutPage() {
                 <code className="rounded bg-paper-3 px-1.5 py-0.5 font-mono text-xs text-ink">
                   node .smoke/audit_full_site.mjs
                 </code>
-                ：在真实浏览器与四个视口宽度（320 / 375 / 768 / 1280px）下遍历全部 53 条站内路由，
+                ：在真实浏览器与四个视口宽度（320 / 375 / 768 / 1280px）下遍历全部 52 条站内路由，
                 并对全部 50 个独立中文主题站校验 <code className="rounded bg-paper-3 px-1 py-0.5 font-mono text-xs text-ink">zh-CN</code> 文本完整度、图片可用性、横向零溢出与零控制台报错。
               </p>
             </Reveal>

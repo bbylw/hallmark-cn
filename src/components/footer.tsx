@@ -34,12 +34,6 @@ export function Footer() {
           >
             50 套主题画廊
           </Link>
-          <Link
-            to="/custom"
-            className="tap text-sm text-ink-2 transition-colors duration-200 hover:text-accent-line"
-          >
-            Custom 调色台
-          </Link>
           {externalLinks.map((l) => (
             <a
               key={l.href}

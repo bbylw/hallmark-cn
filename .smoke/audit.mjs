@@ -20,7 +20,7 @@ const THEMES = [
 const ROUTES =
   process.argv.slice(2).length > 0
     ? process.argv.slice(2)
-    : ['/', '/about', '/custom', ...THEMES.map((t) => `/themes/${t}`)]
+    : ['/', '/about', ...THEMES.map((t) => `/themes/${t}`)]
 
 const browser = await chromium.launch({ executablePath: CHROME })
 let total = 0
