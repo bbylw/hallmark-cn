@@ -1,103 +1,98 @@
+export type GateTier = 'Floor' | 'Reflex' | 'Finish'
+
 export interface GateGroup {
   id: string
   name: string
+  tier: GateTier
   count: number
   blurb: string
-  /** no 为 Hallmark 官方 slop-test.md 里的关卡编号；没有编号的只写判据 */
+  /** no 为 Hallmark v2 references/gates.md 里的关卡编号 */
   samples: { no?: string; text: string }[]
 }
 
 /**
- * 58 道 slop-test 关卡，按族分组（全面对齐 Hallmark v1.1.0 官方规范）。
- * 带编号的判据来自 Hallmark 官方 references/slop-test.md。
+ * Hallmark v2.0.0 三层关卡体系：
+ * - Floor（16 条硬底线）：任何环境绝不放行，不可豁免；
+ * - Reflex（默认反射门）：模型最容易落入的 AI 套路，有充分理由可写入豁免记录；
+ * - Finish（工艺检查）：手艺细节，逐条回应但永不阻塞交付。
  */
 export const gateGroups: GateGroup[] = [
   {
-    id: 'variety',
-    name: '结构与多样化',
-    count: 9,
-    blurb: '两次产出不能落在同一个形状上，也不能共用同一套导航与页脚。',
+    id: 'floor',
+    name: 'Floor 硬底线',
+    tier: 'Floor',
+    count: 16,
+    blurb: '十六条不可豁免的硬地板：令牌、溢出、对比度、诚实内容、首屏可见与印章齐全。',
     samples: [
-      { no: '54', text: '悬挂式页眉：左编号右标题，直接判失败，必须单列垂直堆叠' },
-      { no: '57', text: '学习到的 DNA 严禁中途丢弃并回退到目录默认主题' },
-      { text: '连续两次产出共用同一个导航原型或页脚原型' },
-    ],
-  },
-  {
-    id: 'type',
-    name: '版式',
-    count: 7,
-    blurb: '标题永远正体，强调靠字重与颜色，不靠斜体；全大写标题严防碰撞。',
-    samples: [
-      { no: '38a', text: '斜体标题：整段斜体或单个斜体强调词都不允许' },
-      { no: '55', text: '全大写标题行高低于 1.0 导致折行字形碰撞，底线必须 ≥ 1.0' },
-      { no: '51', text: '大标题里的长单词不折行，缺少 overflow-wrap: anywhere' },
+      { no: '48', text: '所有颜色与字体必须走 :root 令牌，禁止绕过令牌即兴写死' },
+      { no: '34', text: 'html 与 body 必须设 overflow-x: clip，禁止 hidden 或 100vw' },
+      { no: '44b', text: '1280×800 首屏内必须同时看得见大标题、一句导语与主按钮' },
     ],
   },
   {
     id: 'color',
-    name: '色彩与对比',
-    count: 7,
-    blurb: '一个强调色，锁死，全页不再出现第二个；严禁墨色压墨色。',
+    name: '色彩与表面',
+    tier: 'Reflex',
+    count: 9,
+    blurb: '杜绝紫蓝渐变与霓虹光晕，严控卡片嵌套与强调色泛滥。',
     samples: [
-      { no: '48', text: '渲染中途即兴写死色值，绕过 token 块' },
-      { no: '41', text: '严防暗区墨色压墨色或按钮文字与底色对比不足' },
-      { text: '焦点环对背景至少 3:1，正文对比达到 AA (4.5:1)' },
+      { no: '2a', text: '禁止紫蓝渐变、暗色主题外发光晕或无理由的玻璃拟态堆叠' },
+      { no: '4', text: '禁止卡片套卡片，容器层级靠留白、发丝线与纸阶区分' },
     ],
   },
   {
-    id: 'mobile',
-    name: '移动端布局安全',
-    count: 7,
-    blurb: '320、375、414、768 四个宽度全部验过，是硬地板不是愿望清单。',
+    id: 'type',
+    name: '版式与字阶',
+    tier: 'Reflex',
+    count: 8,
+    blurb: '禁止标题内单字斜体或变色强调，拒绝等宽字母拉宽大写标签。',
     samples: [
-      { no: '34', text: '出现横向滚动，或用了 overflow-x: hidden 而不是 clip' },
-      { no: '50', text: '带图的网格轨道写裸 1fr，而不是 minmax(0, 1fr)' },
-      { no: '56', text: '级联吸顶元素缺少高度偏移导致遮挡导航栏' },
+      { no: '38', text: '正体标题内禁止插入斜体词或单字染色，需要强调就整块换色或加粗' },
+      { no: '67', text: '标签、表头、导航链接使用正文字体小一号、正常大小写，不拉大字距' },
+    ],
+  },
+  {
+    id: 'layout',
+    name: '结构与布局',
+    tier: 'Reflex',
+    count: 10,
+    blurb: '单屏控制在约 80 字以内，1920 宽屏只放留白边距不拉宽行长。',
+    samples: [
+      { no: '58', text: '单屏文字约 80 字；Hero 首屏只留大标题、一句话与行动按钮' },
+      { no: '44d', text: '容器居中封顶：超宽屏幕增长的是两侧留白，正文测度与栅格不膨胀' },
+    ],
+  },
+  {
+    id: 'chrome',
+    name: '壳层与文案',
+    tier: 'Reflex',
+    count: 8,
+    blurb: '彻底清理悬挂眉题、中点拼串、粘连箭头与虚假状态圆点。',
+    samples: [
+      { no: '54', text: '禁止在每段标题上方挂小字眉题（eyebrow），直接让标题开口说话' },
+      { no: '63', text: '禁止中点拼串元数据、链接末尾粘箭头，或放置无意义状态点' },
     ],
   },
   {
     id: 'motion',
-    name: '微交互与状态',
-    count: 10,
-    blurb: '交互元素要写满状态，动效只能动 transform 与 opacity，不加多余杂耍。',
+    name: '动效与交互',
+    tier: 'Finish',
+    count: 9,
+    blurb: '只动画 transform 与 opacity，焦点环秒现，弱动效偏好全量兜底。',
     samples: [
-      { no: '53', text: '单选标签页在移动端触发滚动跳动' },
-      { no: '15', text: '焦点环立刻出现且不带过渡动画，键盘用户秒感知' },
-      { no: '12', text: 'UI 状态切换严禁使用物理弹跳/过冲缓动' },
+      { no: '10a', text: '禁用 transition: all，严禁动画 width、height、top 或 left' },
+      { no: '27', text: '所有动效必须响应 prefers-reduced-motion: reduce，无 JS 时内容仍可见' },
     ],
   },
   {
-    id: 'honest',
-    name: '内容诚实',
-    count: 5,
-    blurb: '没给过的数字不许编，没拍过的截图不许画，图标单页库统一。',
-    samples: [
-      { no: '46', text: '编造指标：凭空的增长百分比与客户数量' },
-      { no: '47', text: '重绘浏览器工具条、手机边框、代码窗口假外框' },
-      { no: '30', text: '混用多套图标库，或使用 emoji 充当功能图标' },
-    ],
-  },
-  {
-    id: 'a11y',
-    name: '可访问性与状态',
-    count: 5,
-    blurb: '交互元素写满状态，装饰性图形标注语义隐藏，正文测度合规。',
-    samples: [
-      { no: '26', text: '按钮、输入框必须写满默认、悬停、焦点、按下等八个状态' },
-      { no: '33', text: '装饰性 SVG 或纯 CSS 艺术图形必须声明 aria-hidden="true"' },
-      { no: '39', text: '输入框激活时严禁通过改变 border-width 导致页面跳动' },
-    ],
-  },
-  {
-    id: 'delivery',
-    name: '交付卫生与富化',
+    id: 'access',
+    name: '素材与可访问',
+    tier: 'Finish',
     count: 8,
-    blurb: '产出要带印章、要写项目记忆，绝不覆盖已有的全局样式表。',
+    blurb: '真实截图与 755 张开源摄影按需署名，绝不用 emoji 充当功能图标。',
     samples: [
-      { no: '20', text: '产出缺少 Hallmark macrostructure/theme/nav/footer 印章' },
-      { no: '52', text: '章节头部在移动端没有塌成单列导致标题标签挤压' },
-      { text: '覆盖项目已有的入口样式表，或漏写 tokens.css' },
+      { no: '46a', text: '严禁编造指标、客户评价、Logo 墙或未经核实的数据计数' },
+      { no: '30a', text: '禁止用 emoji 代替界面图标，禁止手绘假浏览器或手机外框' },
     ],
   },
 ]

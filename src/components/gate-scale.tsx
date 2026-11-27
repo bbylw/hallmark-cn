@@ -7,21 +7,21 @@ const CITED = [15, 19, 34, 41, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57]
 const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 /**
- * 58 道关卡刻度尺：
- * 1. 58 道精细标尺刻度，高亮核心关卡；
- * 2. 支持交互式探查 8 大关卡族群，点击/悬浮可切换查看各族群专属判据；
- * 3. 严格满足触控安全与 Hallmark Gate 26 (交互状态) 纪律。
+ * Hallmark v2.0.0 三层关卡刻度尺（Floor / Reflex / Finish）：
+ * 1. 刻度尺高亮不可豁免的 Floor 硬底线；
+ * 2. 支持切换 7 大校验域，显示所属层级（Floor / Reflex / Finish）与核心判据；
+ * 3. 严格满足触控安全与交互状态纪律。
  */
 export function GateScale() {
-  const [selectedId, setSelectedId] = useState<string>('variety')
+  const [selectedId, setSelectedId] = useState<string>('floor')
   const reduce = useReducedMotion()
   const currentGroup = gateGroups.find((g) => g.id === selectedId) ?? gateGroups[0]
 
   return (
     <div>
       <div className="meta flex items-baseline justify-between text-muted">
-        <span>检验关卡</span>
-        <span>{totalGates} 道 · 8 大族群</span>
+        <span>检验关卡 · v2 三层体系</span>
+        <span>Floor 16 + Reflex / Finish ({totalGates})</span>
       </div>
 
       {/* 58 道刻度尺 */}
@@ -92,6 +92,18 @@ export function GateScale() {
           border: 'var(--hm-rule-card) solid var(--hm-rule)',
         }}
       >
+        <div className="flex items-center justify-between gap-2 mb-2">
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-paper border border-rule text-accent-line">
+            Tier: {currentGroup.tier}
+          </span>
+          <span className="font-mono text-[10px] text-muted">
+            {currentGroup.tier === 'Floor'
+              ? '不可豁免硬底线'
+              : currentGroup.tier === 'Reflex'
+                ? '默认反射门（可记录豁免）'
+                : '工艺细节点（不阻塞交付）'}
+          </span>
+        </div>
         <div className="font-medium text-ink-2 text-[13px] text-pretty" style={{ lineHeight: 1.75 }}>
           {currentGroup.blurb}
         </div>
@@ -115,7 +127,7 @@ export function GateScale() {
         className="mt-2.5 text-xs text-muted font-mono"
         style={{ lineHeight: 1.75 }}
       >
-        八大族群共 {totalGates} 道硬检验，交付前逐条过，任何一条判负必须推翻重改。
+        v2 将关卡分为 Floor（不可豁免）、Reflex（需说明理由才可放行）与 Finish 三层，通过 sloplint --render 八宽度实机验证。
       </p>
     </div>
   )

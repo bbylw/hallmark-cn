@@ -96,14 +96,6 @@ function ThemeOrnament({ themeId }: { themeId: string }) {
           ☉ 360° · 24 气
         </span>
       )
-    case 'aurora':
-      return (
-        <span
-          aria-hidden
-          className="pointer-events-none absolute -right-6 -top-6 size-20 rounded-full blur-xl opacity-35"
-          style={{ backgroundColor: 'var(--hm-accent)' }}
-        />
-      )
     case 'riso':
       return (
         <span
@@ -240,7 +232,14 @@ function ThemeOrnament({ themeId }: { themeId: string }) {
         </span>
       )
     default:
-      return null
+      return (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute right-3 top-3 font-mono text-[9px] font-bold text-accent-line bg-paper px-1.5 py-0.5 rounded border border-rule/60 shadow-2xs"
+        >
+          v2
+        </span>
+      )
   }
 }
 
@@ -572,7 +571,7 @@ export function ContactSheet() {
         <div>
           <div className="meta flex items-center gap-2 text-muted">
             <span className="inline-block size-1.5 rounded-full bg-accent animate-pulse" />
-            <span className="tracking-[0.12em]">打样台 · 21 主题 + 2 独立分支</span>
+            <span className="tracking-[0.12em]">打样台 · 50 主题 + 2 独立分支</span>
           </div>
           <h2
             className="display mt-3 text-ink text-balance"
@@ -581,12 +580,12 @@ export function ContactSheet() {
             真实小样流
           </h2>
         </div>
-        <div className="hidden sm:flex flex-col items-end gap-2.5 pb-1">
+        <div className="hidden sm:flex flex-col items-end gap-2.5 pb-1 max-w-sm">
           <span className="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
-            OKLCH 色彩空间 · 4 大体裁覆盖
+            OKLCH 色彩空间 · 4 大体裁覆盖 50 套材质
           </span>
-          {/* 21 色速览：每个色点都是该主题自己的强调色，点击直达 */}
-          <span className="flex items-center gap-1" aria-label="21 套主题强调色速览">
+          {/* 50 色速览：每个色点都是该主题自己的强调色，点击直达 */}
+          <span className="flex flex-wrap justify-end items-center gap-1" aria-label="50 套主题强调色速览">
             {themes.map((t) => (
               <Link
                 key={t.id}

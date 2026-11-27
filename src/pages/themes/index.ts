@@ -4,7 +4,7 @@ import type { ThemePage } from '../../data/pages'
 type ThemeComponent = ComponentType<{ page: ThemePage }>
 
 /**
- * 21 个主题页采用 React.lazy 进行按需动态加载。
+ * 20 个深度定制主题页采用 React.lazy 进行按需动态加载（另 30 个 v2 主题由材质展示页承载）。
  * 显著降低初始 Bundle 体积（首屏体积降低 85%+），
  * 严格落实 Hallmark 交付卫生与 LCP 性能纪律。
  */
@@ -46,9 +46,6 @@ export const THEME_PAGE_COMPONENTS: Record<string, ThemeComponent> = {
   coral: lazy(() => import('./coral').then((m) => ({ default: m.CoralPage }))),
   cobalt: lazy(() =>
     import('./cobalt').then((m) => ({ default: m.CobaltPage })),
-  ),
-  aurora: lazy(() =>
-    import('./aurora').then((m) => ({ default: m.AuroraPage })),
   ),
   editorial: lazy(() =>
     import('./editorial').then((m) => ({ default: m.EditorialPage })),

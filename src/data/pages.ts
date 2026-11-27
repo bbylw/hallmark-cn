@@ -1,3 +1,5 @@
+import { v2ThemePages } from './v2-themes'
+
 export type NavVariant = 'edge' | 'masthead' | 'terminal' | 'pill' | 'triple'
 export type FooterVariant = 'index' | 'statement' | 'tabular' | 'colophon'
 
@@ -427,42 +429,6 @@ export const themePages: ThemePage[] = [
     images: ['hero-cobalt-01'],
   },
   {
-    theme: 'aurora',
-    macroNo: 6,
-    macro: 'Conversational FAQ',
-    macroZh: '问答体',
-    nav: 'pill',
-    footer: 'index',
-    prompt: '/hallmark build an AI video tool page, atmospheric',
-    brand: 'Halogen',
-    discipline: 'AI 视频工具',
-    title: '问得直接点',
-    standfirst: '关于素材、版权和算力，我们把答案一次写清楚。',
-    qa: [
-      {
-        q: '我上传的素材会被拿去训练吗？',
-        a: '不会。素材默认只在你的项目里，训练开关是关着的，而且不会默认打开。',
-      },
-      {
-        q: '生成的东西版权归谁？',
-        a: '归你，包括商用。我们不对输出结果主张任何权利。',
-      },
-      {
-        q: '一分钟视频要多久？',
-        a: '三十秒的一零八零p 大约两分钟。排队的时候页面会告诉你前面有几条。',
-      },
-      {
-        q: '能导出什么？',
-        a: 'MP4 和 ProRes，还有带图层的工程文件，方便你在剪辑软件里继续改。',
-      },
-      {
-        q: '不想要了怎么删？',
-        a: '项目页有删除按钮，删了之后三十天内可恢复，之后从磁盘上抹掉。',
-      },
-    ],
-    cta: '免费生成一条',
-  },
-  {
     theme: 'editorial',
     macroNo: 13,
     macro: 'Index-First',
@@ -564,4 +530,6 @@ export const themePages: ThemePage[] = [
   },
 ]
 
-export const themePageByTheme = new Map(themePages.map((p) => [p.theme, p]))
+export const allThemePages: ThemePage[] = [...themePages, ...v2ThemePages]
+
+export const themePageByTheme = new Map(allThemePages.map((p) => [p.theme, p]))

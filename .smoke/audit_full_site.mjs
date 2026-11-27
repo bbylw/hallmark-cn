@@ -4,9 +4,13 @@ const CHROME_PATH = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 const BASE = process.env.BASE ?? 'https://hallmark-cn.localhost'
 
 const THEMES = [
-  'grid', 'specimen', 'midnight', 'brutal', 'garden', 'atelier', 'newsprint',
-  'terminal', 'manifesto', 'almanac', 'sport', 'studio', 'riso', 'bloom',
-  'coral', 'cobalt', 'aurora', 'editorial', 'carnival', 'lumen', 'hum',
+  'almanac', 'arcade', 'atelier', 'bloom', 'blueprint', 'broadside', 'brutal',
+  'carnival', 'cobalt', 'console', 'coral', 'darkroom', 'dose', 'dusk',
+  'editorial', 'formwork', 'furrow', 'garden', 'grid', 'halftone', 'hedgerow',
+  'hum', 'ink', 'kiln', 'loom', 'lumen', 'manifesto', 'midnight', 'newsprint',
+  'overprint', 'pasteup', 'piste', 'refract', 'ribbon', 'rim', 'riso',
+  'solstice', 'specimen', 'spore', 'sport', 'squeeze', 'sticker', 'studio',
+  'terminal', 'terrazzo', 'ultraviolet', 'vantage', 'vellum', 'wayfind', 'werkstatt',
 ]
 
 const ROUTES = [
@@ -79,11 +83,11 @@ async function runFullSiteAudit() {
         }
       }
 
-      // 3. 检查主题页 58/58 Hallmark 戳记
+      // 3. 检查主题页 Hallmark v2 戳记
       if (route.type === 'theme') {
-        const stampCount = await page.locator('text=slop test: 58/58 ✓').count()
+        const stampCount = await page.locator('text=hallmark v2 · floor ✓').count()
         if (stampCount === 0) {
-          routeIssues.push('missing "slop test: 58/58 ✓" stamp')
+          routeIssues.push('missing "hallmark v2 · floor ✓" stamp')
         }
       }
 
@@ -117,7 +121,7 @@ async function runFullSiteAudit() {
     console.log(`❌ Total Failures: ${totalFailures}`)
     process.exit(1)
   } else {
-    console.log('🎉 100% OF ALL 24 ROUTES PASSED AUDIT PERFECTLY!')
+    console.log(`🎉 100% OF ALL ${ROUTES.length} ROUTES PASSED AUDIT PERFECTLY!`)
   }
 }
 

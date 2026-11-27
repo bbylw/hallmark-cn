@@ -9,9 +9,13 @@ const BASE = process.env.BASE ?? 'http://127.0.0.1:8199'
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 
 const THEMES = [
-  'grid', 'specimen', 'midnight', 'brutal', 'garden', 'atelier', 'newsprint',
-  'terminal', 'manifesto', 'almanac', 'sport', 'studio', 'riso', 'bloom',
-  'coral', 'cobalt', 'aurora', 'editorial', 'carnival', 'lumen', 'hum',
+  'almanac', 'arcade', 'atelier', 'bloom', 'blueprint', 'broadside', 'brutal',
+  'carnival', 'cobalt', 'console', 'coral', 'darkroom', 'dose', 'dusk',
+  'editorial', 'formwork', 'furrow', 'garden', 'grid', 'halftone', 'hedgerow',
+  'hum', 'ink', 'kiln', 'loom', 'lumen', 'manifesto', 'midnight', 'newsprint',
+  'overprint', 'pasteup', 'piste', 'refract', 'ribbon', 'rim', 'riso',
+  'solstice', 'specimen', 'spore', 'sport', 'squeeze', 'sticker', 'studio',
+  'terminal', 'terrazzo', 'ultraviolet', 'vantage', 'vellum', 'wayfind', 'werkstatt',
 ]
 const ROUTES =
   process.argv.slice(2).length > 0

@@ -39,7 +39,7 @@ function nextThemeId(id: string) {
   return themes[(i + 1) % themes.length].id
 }
 
-/** 每个主题页底部都带 Hallmark 要求的产出印章、六维自评及 58 道关卡通过标记 */
+/** 每个主题页底部都带 Hallmark v2 要求的产出印章、六维自评及 Floor / 关卡通过标记 */
 export function Stamp({ page }: { page: ThemePage }) {
   const t = themeById.get(page.theme)
   return (
@@ -53,7 +53,7 @@ export function Stamp({ page }: { page: ThemePage }) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px]">
         <span className="text-accent-line">critique: P5 H5 E5 S5 R5 V5</span>
         <span className="text-muted">·</span>
-        <span>slop test: 58/58 ✓</span>
+        <span>hallmark v2 · floor ✓</span>
       </div>
     </div>
   )
@@ -198,7 +198,7 @@ export function Footer({ page }: { page: ThemePage }) {
         <div>
           <div className="meta text-muted">Hallmark</div>
           <Link to="/" className="tap mt-2 block text-sm text-ink-2">
-            二十四页索引
+            五十三页索引
           </Link>
           <Link to="/custom" className="tap mt-1 block text-sm text-ink-2">
             Custom 分支

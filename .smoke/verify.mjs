@@ -1,4 +1,4 @@
-// 逐路由硬断言：24 个页面全部过一遍
+// 逐路由硬断言：53 个页面全部过一遍
 //   对比度（全量扫可见文本，大字号按 3:1、正文按 4.5:1）
 //   横向溢出 / 控件折行 / 图片加载 / 控制台报错 / 主题是否真的套上了
 // 用法：先 node .smoke/serve.mjs，再 node .smoke/verify.mjs
@@ -8,12 +8,16 @@ const BASE = process.env.BASE ?? 'http://127.0.0.1:8199'
 const CHROME = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
 
 const THEMES = [
-  'grid', 'specimen', 'midnight', 'brutal', 'garden', 'atelier', 'newsprint',
-  'terminal', 'manifesto', 'almanac', 'sport', 'studio', 'riso', 'bloom',
-  'coral', 'cobalt', 'aurora', 'editorial', 'carnival', 'lumen', 'hum',
+  'almanac', 'arcade', 'atelier', 'bloom', 'blueprint', 'broadside', 'brutal',
+  'carnival', 'cobalt', 'console', 'coral', 'darkroom', 'dose', 'dusk',
+  'editorial', 'formwork', 'furrow', 'garden', 'grid', 'halftone', 'hedgerow',
+  'hum', 'ink', 'kiln', 'loom', 'lumen', 'manifesto', 'midnight', 'newsprint',
+  'overprint', 'pasteup', 'piste', 'refract', 'ribbon', 'rim', 'riso',
+  'solstice', 'specimen', 'spore', 'sport', 'squeeze', 'sticker', 'studio',
+  'terminal', 'terrazzo', 'ultraviolet', 'vantage', 'vellum', 'wayfind', 'werkstatt',
 ]
 const ROUTES = [
-  { path: '/', theme: 'grid' },
+  { path: '/', theme: 'hallmark-v2' },
   { path: '/about', theme: 'almanac' },
   { path: '/custom', theme: 'custom' },
   ...THEMES.map((t) => ({ path: `/themes/${t}`, theme: t })),
@@ -177,7 +181,7 @@ if (bad.length) {
   console.log('\n未通过：')
   for (const b of bad) console.log(b)
 } else {
-  console.log('24 条路由全部通过。')
+  console.log(`${rows.length} 条路由全部通过。`)
 }
 
 // 全站破折号扫描
@@ -195,7 +199,7 @@ for (const route of ROUTES) {
   })
   if (hits.length) dash.push(`${route.path}: ${hits[0]}`)
 }
-console.log(dash.length ? `\n发现破折号:\n  ${dash.join('\n  ')}` : '\n24 页均无 em-dash / en-dash。')
+console.log(dash.length ? `\n发现破折号:\n  ${dash.join('\n  ')}` : `\n${rows.length} 页均无 em-dash / en-dash。`)
 
 // reduced-motion 下内容要直接可见
 const rm = await browser.newPage({

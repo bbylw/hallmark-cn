@@ -8,7 +8,6 @@ const ROUTES = [
   ['/custom', 'Custom'],
   ['/themes/almanac', 'almanac'],
   ['/themes/atelier', 'atelier'],
-  ['/themes/aurora', 'aurora'],
   ['/themes/bloom', 'bloom'],
   ['/themes/brutal', 'brutal'],
   ['/themes/carnival', 'carnival'],

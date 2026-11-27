@@ -28,7 +28,7 @@ export function SiteNav() {
           <span className="display text-lg transition-colors duration-200 group-hover:text-accent-line">
             Hallmark
           </span>
-          <span className="meta hidden text-muted min-[420px]:inline">24 页</span>
+          <span className="meta hidden text-muted min-[420px]:inline">53 页</span>
         </Link>
         <nav
           aria-label="站内导航"
@@ -61,7 +61,7 @@ export function SiteNav() {
             type="button"
             onClick={cycleTheme}
             className="tap flex items-center gap-1.5 text-xs text-muted transition-colors hover:text-ink"
-            title="点击或按 T 键循环切换 21 套主题"
+            title="点击或按 T 键循环切换 50 套主题"
             aria-label="按 T 键快速换肤"
           >
             <span className="kbd">T</span>

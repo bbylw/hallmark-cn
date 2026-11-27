@@ -151,9 +151,8 @@ export function CustomPage() {
             className="mt-6 max-w-[54ch] text-md text-ink-2"
             style={{ lineHeight: 'var(--lh-relaxed)' }}
           >
-            当某个需求带出现有目录主题都无法匹配的创意意图时，Hallmark 切到
-            Custom：从零设计这一页，量身定制调色板、字体与版式。同样跑完 58
-            道关卡，底下没有任何模板。
+            当用户点名 custom 或需求超出目录材质范围时，Hallmark 放下所有预设主题、组件与调色配方，
+            只保留 16 条 Floor 底线、关卡与 direction.md 方向指导，从零设计这一页。
           </p>
         </Reveal>
 
@@ -404,8 +403,8 @@ export function CustomPage() {
             className="mt-8 max-w-[54ch] text-sm text-muted"
             style={{ lineHeight: 'var(--lh-relaxed)' }}
           >
-            它是一条低调的分支，常规需求永远不会触发它。目录的 21
-            套主题加上轮换规则，已经足够提供结构上的多样性。
+            它是一条安静却彻底的分支，常规需求由目录抽签承担。目录的 50
+            套材质主题加上轮换与解剖抽取规则，已经足够提供结构上的多样性。
           </p>
         </Reveal>
 
@@ -436,7 +435,7 @@ export function CustomPage() {
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px]">
               <span className="text-accent-line">critique: P5 H5 E5 S5 R5 V5</span>
               <span className="text-muted">·</span>
-              <span>slop test: 58/58 ✓</span>
+              <span>hallmark v2 · floor ✓</span>
             </div>
           </div>
         </Reveal>

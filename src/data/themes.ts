@@ -1,3 +1,5 @@
+import { v2Themes } from './v2-themes'
+
 export type GenreId = 'editorial' | 'atmospheric' | 'modern-minimal' | 'playful'
 
 export interface Genre {
@@ -8,35 +10,35 @@ export interface Genre {
   blurb: string
 }
 
-/** 四个体裁。体裁先于主题确定，它决定主题可以在哪个簇里轮换。 */
+/** 四个体裁。体裁先于主题确定，它决定主题可以在哪个簇里轮换（v2.0.0 共 50 套）。 */
 export const genres: Genre[] = [
   {
     id: 'editorial',
     name: 'Editorial',
     zh: '编辑体',
-    count: 13,
-    blurb: '默认体裁。论文、作品集、本地生意、品牌站。',
-  },
-  {
-    id: 'atmospheric',
-    name: 'Atmospheric',
-    zh: '氛围体',
-    count: 5,
-    blurb: 'AI 工具、音乐、视频、深夜向产品。',
+    count: 20,
+    blurb: '默认体裁。论文、作品集、本地生意、品牌站与出版物。',
   },
   {
     id: 'modern-minimal',
     name: 'Modern minimal',
     zh: '现代极简',
-    count: 2,
-    blurb: 'SaaS、企业软件、API、开发者基础设施。',
+    count: 12,
+    blurb: 'SaaS、企业软件、API、金融对账与开发者基础设施。',
+  },
+  {
+    id: 'atmospheric',
+    name: 'Atmospheric',
+    zh: '氛围体',
+    count: 9,
+    blurb: 'AI 工具、音乐、视频、暗房与深夜向产品。',
   },
   {
     id: 'playful',
     name: 'Playful',
     zh: '轻快体',
-    count: 1,
-    blurb: '消费级、社区、入门引导。',
+    count: 9,
+    blurb: '消费级、社区、饮品、游戏与入门引导。',
   },
 ]
 
@@ -46,7 +48,7 @@ export interface Theme {
   zh: string
   genre: GenreId
   /** 纸色区间：深 L<30% / 中 30-85% / 浅 >85% */
-  band: '深' | '浅'
+  band: '深' | '中' | '浅'
   /** 展示字体类别 */
   displayStyle: string
   /** 强调色相：暖 10-60° / 冷 200-300° / 中性 / 其他 */
@@ -55,10 +57,17 @@ export interface Theme {
   bodyFace: string
   accentName: string
   note: string
+  posture?: string
+  material?: string
+  pictured?: string
+  keywords?: string[]
+  photo?: string
+  fontLink?: string
+  isBespoke?: boolean
 }
 
-/** 21 个目录主题。相邻两次产出必须在纸色 / 展示体 / 色相中至少一项不同。 */
-export const themes: Theme[] = [
+/** 原有 20 套深度交互页主题（v2 已移除 aurora）。 */
+const bespokeThemes: Theme[] = [
   {
     id: 'grid',
     name: 'Grid',
@@ -255,19 +264,6 @@ export const themes: Theme[] = [
     note: '冷调深炭、300 字重，强调色整页只出现一次。',
   },
   {
-    id: 'aurora',
-    name: 'Aurora',
-    zh: '极光',
-    genre: 'atmospheric',
-    band: '深',
-    displayStyle: '怪诞无衬线',
-    hue: '冷',
-    displayFace: 'Geist',
-    bodyFace: 'Geist',
-    accentName: '青',
-    note: '深夜青，12px 圆角加胶囊按钮。',
-  },
-  {
     id: 'terminal',
     name: 'Terminal',
     zh: '终端',
@@ -333,6 +329,11 @@ export const themes: Theme[] = [
     note: '圆润人文体加 20px 圆角，轻快体裁唯一指定。',
   },
 ]
+
+export const themes: Theme[] = [
+  ...bespokeThemes.map((t) => ({ ...t, isBespoke: true })),
+  ...v2Themes,
+].sort((a, b) => a.name.localeCompare(b.name))
 
 export const themeById = new Map(themes.map((t) => [t.id, t]))
 export const defaultThemeId = 'grid'

@@ -18,8 +18,8 @@ export function VerbStack() {
   return (
     <div>
       <div className="meta flex items-baseline justify-between text-muted">
-        <span className="font-mono text-[11px] font-bold">CORE VERBS · 核心动词</span>
-        <span className="font-mono text-[10px]">1 默认 + 3 显式</span>
+        <span className="font-mono text-[11px] font-bold">CORE VERBS · 核心入口</span>
+        <span className="font-mono text-[10px]">默认构建 + 显式动词</span>
       </div>
 
       {/* 4 分段动词切换卡片 */}
@@ -89,10 +89,7 @@ export function VerbStack() {
           <div className="flex items-center gap-1.5 min-w-0">
             <span className="text-accent-line font-mono font-bold select-none">$</span>
             <code className="font-mono text-[13px] font-bold text-ink truncate select-all">
-              <span className="text-accent-line">hallmark</span>
-              {v.cmd.replace('hallmark', '') ? (
-                <span className="text-ink"> {v.cmd.replace('hallmark', '').trim()}</span>
-              ) : null}
+              {v.cmd}
             </code>
           </div>
           <CopyButton

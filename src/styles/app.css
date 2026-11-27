@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './v2-home.css';
 
 /* Hallmark 的运行时令牌 → Tailwind 工具类。
    `inline` 让工具类直接引用 var()，所以换 data-theme 时整站一起变。 */

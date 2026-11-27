@@ -1,9 +1,15 @@
-import { Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { Navigate, useParams } from 'react-router'
 import { Footer, Nav } from '../components/archetypes'
 import { themePageByTheme } from '../data/pages'
 import { useThemeAttr } from '../theme-attr'
 import { THEME_PAGE_COMPONENTS } from './themes'
+
+const MaterialShowcasePage = lazy(() =>
+  import('./themes/material-showcase').then((m) => ({
+    default: m.MaterialShowcasePage,
+  })),
+)
 
 function ThemeSkeleton() {
   return (
@@ -43,13 +49,13 @@ export function ThemePage() {
   const page = themePageByTheme.get(id)
   if (!page) return <Navigate to="/" replace />
 
-  const Body = THEME_PAGE_COMPONENTS[page.theme]
+  const Body = THEME_PAGE_COMPONENTS[page.theme] ?? MaterialShowcasePage
 
   return (
     <div className="min-h-dvh bg-paper">
       <Nav page={page} />
       <Suspense fallback={<ThemeSkeleton />}>
-        {Body ? <Body page={page} /> : null}
+        <Body page={page} />
       </Suspense>
       <Footer page={page} />
     </div>

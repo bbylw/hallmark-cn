@@ -2,8 +2,8 @@ const links = [
   { label: '在线演示', href: 'https://www.usehallmark.com' },
   { label: 'GitHub', href: 'https://github.com/Nutlope/hallmark' },
   {
-    label: '实战示例',
-    href: 'https://github.com/Nutlope/hallmark/blob/main/docs/recipes.md',
+    label: '50 套主题目录',
+    href: 'https://github.com/Nutlope/hallmark/tree/main/skills/hallmark/references/themes',
   },
 ]
 
@@ -20,8 +20,8 @@ export function Footer() {
             className="mt-2 max-w-[46ch] text-sm text-muted"
             style={{ lineHeight: 'var(--lh-relaxed)' }}
           >
-            一个专为 Claude Code、Cursor 和 Codex 打造的设计 skill。由 Together
-            AI 打造，MIT 协议，随意使用、fork、发布。
+            一个专为 Claude Code、Codex、Cursor 和 OpenCode 打造的设计 skill。由
+            Together AI 打造，MIT 协议，随意使用、fork、发布。
           </p>
         </div>
 

@@ -27,6 +27,13 @@ export function useThemeSwitch() {
       return
     }
 
+    // 在新版 v2 品牌首页按下 T 键时，直达第一个主题展台开启主题浏览
+    if (location.pathname === '/') {
+      navigate(`/themes/${themes[0].id}`)
+      setActiveToast(`${themes[0].name} · ${themes[0].zh}`)
+      return
+    }
+
     // 在其他页面（如首页、关于页、Custom 分支），直接原地切换主题令牌
     root.classList.add('theme-shift')
     root.dataset.theme = nextTheme.id

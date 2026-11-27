@@ -6,13 +6,13 @@ import { SiteNav } from '../components/site-nav'
 import { useThemeAttr } from '../theme-attr'
 
 const SPEC = [
-  ['来源文档', '根目录 README.md', 'Hallmark 官方中文说明，原味呈现'],
-  ['主题色值', 'site/css/tokens.css', '21 套 OKLCH、字体、圆角逐条精准复现'],
-  ['宏观结构', 'references/macrostructures.md', '21 种骨架，一页一种独立形态'],
-  ['检验关卡', 'references/slop-test.md', '58 道硬核关卡（含 gate 38a / 54 / 55 / 56 / 57）'],
+  ['上游版本', 'Nutlope/hallmark v2.0.0', '50 套材质主题 · 三层关卡 · 755 张开源实拍'],
+  ['主题色值', 'references/themes/*.md', '50 套 OKLCH 纸墨信号、字体与圆角逐条同步'],
+  ['宏观结构', 'references/macrostructures.md', '21 种结构骨架 + 材质范围（Range）自由组合'],
+  ['三层关卡', 'references/gates.md', 'Floor 16 条硬底线 + Reflex 反射门 + Finish 检查'],
   ['案例截图', 'docs/screenshots', '14 张高清样张，压成 webp 并留 jpg 兜底'],
   ['技术栈', 'Vite 8 · React 19 · TS 7 · Tailwind 4', 'Motion 13，Bun 驱动依赖'],
-  ['字体矩阵', 'Fontsource Variable Fonts', 'Newsreader, Archivo, Fraunces, JetBrains Mono 等'],
+  ['字体矩阵', 'Fontsource + Google Fonts', '本地变量字体与 v2 主题按需字体并行加载'],
 ]
 
 /**
@@ -56,8 +56,8 @@ export function AboutPage() {
                 className="text-md text-ink-2"
                 style={{ lineHeight: 'var(--lh-relaxed)' }}
               >
-                这是一个用来展示 Hallmark 设计哲学的站。它没有把 21 套主题塞进一个下拉菜单里敷衍切换，
-                而是给每一套都做了一个真的页面：独立 URL、各自的虚构需求、各自的写法与专属交互装置。
+                这是一个用来展示 Hallmark v2 设计哲学的站。它没有把 50 套主题塞进一个下拉菜单里敷衍切换，
+                而是给每套材质都开了独立 URL：其中 20 套保留了深度定制的专属交互装置页，另外 30 套 v2 新增材质配齐了 OKLCH 令牌实验室与排印档案页。
               </p>
               <p
                 className="mt-5 text-md text-ink-2"
@@ -100,7 +100,7 @@ export function AboutPage() {
                 <code className="rounded bg-paper-3 px-1.5 py-0.5 font-mono text-xs text-ink">
                   npm run verify
                 </code>{' '}
-                会启动真实环境将 24 条独立路由逐页跑一遍：WCAG 对比度、横向溢出、
+                会启动真实环境将 53 条独立路由逐页跑一遍：WCAG 对比度、横向溢出、
                 控件折行、图片加载、控制台报错、单一 h1 语义层级，以及 reduced-motion 下的可访问性。
               </p>
             </Reveal>
@@ -134,10 +134,9 @@ export function AboutPage() {
               <div className="meta text-muted">全站页面规模</div>
               <div className="mt-4 flex flex-wrap items-baseline gap-x-8 gap-y-4">
                 {[
-                  ['21', '主题独立展台'],
-                  ['1', '工作台索引页'],
-                  ['1', '版权与规格页'],
-                  ['1', 'Custom 分支页'],
+                  ['20', '深度交互主题页'],
+                  ['30', 'v2 材质档案页'],
+                  ['3', '索引 / 关于 / Custom'],
                 ].map(([n, label]) => (
                   <span key={label} className="flex items-baseline gap-2.5">
                     <span className="display text-3xl font-semibold text-ink">

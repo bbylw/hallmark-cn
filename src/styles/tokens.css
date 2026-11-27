@@ -1,8 +1,8 @@
 /*
   Hallmark 主题令牌
-  数值取自 Hallmark 官方 site/css/tokens.css（21 个目录主题）。
-  每套主题占据 OKLCH 空间中互不相邻的一个点：纸色跨深 / 米 / 冷 / 暖，
-  展示字体跨衬线 / 无衬线 / 等宽 / 压缩体，圆角与描边重量也各不相同。
+  数值取自 Hallmark 官方 v2.0.0（50 个目录主题 + hallmark-v2 官网 + custom 分支）。
+  每套主题占据 OKLCH 空间中互不相邻的一个点：纸色跨深 / 中 / 浅，
+  展示字体跨衬线 / 无衬线 / 等宽 / 压缩体 / 像素 / 手写体，圆角与描边重量也各不相同。
   切换方式：<html data-theme="...">。
 */
 
@@ -733,48 +733,6 @@
 }
 
 /* ────────────────────────────────────────────────────────────
-   AURORA · 深夜青 · Geist 600 + 12px 圆角
-   轴：纸色 深 · 怪诞无衬线 · 冷
-   ──────────────────────────────────────────────────────────── */
-[data-theme="aurora"] {
-  color-scheme: dark;
-  --hm-scheme: dark;
-
-  --hm-paper: oklch(11% 0.025 200);
-  --hm-paper-2: oklch(15% 0.028 200);
-  --hm-paper-3: oklch(19% 0.03 200);
-  --hm-rule: oklch(28% 0.022 200);
-  --hm-rule-2: oklch(42% 0.024 200);
-  --hm-muted: oklch(60% 0.018 200);
-  --hm-neutral: oklch(72% 0.014 200);
-  --hm-ink-2: oklch(82% 0.012 200);
-  --hm-ink: oklch(96% 0.01 200);
-
-  --hm-accent: oklch(72% 0.17 200);
-  --hm-accent-line: oklch(78% 0.16 200);
-  --hm-accent-ink: oklch(10% 0.02 200);
-  --hm-cta-bg: oklch(72% 0.17 200);
-  --hm-cta-fg: oklch(10% 0.02 200);
-  --hm-focus: oklch(72% 0.17 200);
-
-  --hm-display: "Geist Variable", var(--cjk-sans), system-ui, sans-serif;
-  --hm-body: "Geist Variable", var(--cjk-sans), system-ui, sans-serif;
-  --hm-label: "Geist Mono", var(--cjk-sans), ui-monospace, monospace;
-  --hm-mono: "Geist Mono", ui-monospace, monospace;
-
-  --hm-display-weight: 600;
-  --hm-tracking-display: -0.035em;
-  --hm-tracking-label: 0.1em;
-
-  --hm-radius-card: 12px;
-  --hm-radius-pill: 999px;
-  --hm-radius-input: 10px;
-  --hm-rule-card: 1px;
-  --hm-shadow-card: none;
-  --hm-grain: 0;
-}
-
-/* ────────────────────────────────────────────────────────────
    EDITORIAL · 杂志暖奶白 · Inter Tight 800 + 0.5px 发丝线
    轴：纸色 浅 · 怪诞无衬线 · 暖
    ──────────────────────────────────────────────────────────── */
@@ -984,6 +942,1306 @@
   --hm-radius-card: 20px;
   --hm-radius-pill: 999px;
   --hm-radius-input: 12px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   HALLMARK-V2 · 上游 v2.7.0 官网专属品牌材质 (#FAFAF9 + #FC4C02)
+   ──────────────────────────────────────────────────────────── */
+[data-theme="hallmark-v2"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: #FAFAF9;
+  --hm-paper-2: #F2F2F0;
+  --hm-paper-3: #E9E9E6;
+  --hm-rule: #E4E4E0;
+  --hm-rule-2: #D4D4CF;
+  --hm-muted: #6B6B66;
+  --hm-neutral: #3A3A37;
+  --hm-ink-2: #3A3A37;
+  --hm-ink: #0F0F0E;
+
+  --hm-accent: #FC4C02;
+  --hm-accent-line: #C83A00;
+  --hm-accent-ink: #FAFAF9;
+  --hm-cta-bg: #0F0F0E;
+  --hm-cta-fg: #FAFAF9;
+  --hm-focus: #FC4C02;
+
+  --hm-display: "Newsreader Variable", var(--cjk-serif), Georgia, serif;
+  --hm-body: "Geist Variable", var(--cjk-sans), system-ui, sans-serif;
+  --hm-label: "Geist Variable", var(--cjk-sans), system-ui, sans-serif;
+  --hm-mono: "Geist Mono", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: -0.025em;
+  --hm-tracking-label: 0;
+
+  --hm-radius-card: 14px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 8px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 2px 4px rgb(15 15 14 / 0.06), 0 30px 60px -28px rgb(15 15 14 / 0.45), 0 0 0 1px rgb(15 15 14 / 0.08);
+  --hm-grain: 0;
+}
+/* ────────────────────────────────────────────────────────────
+   ARCADE · 街机（v2 新增材质）
+   轴：纸色 深 · 像素体 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="arcade"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(14% 0.04 312);
+  --hm-paper-2: oklch(18.5% 0.042 312);
+  --hm-paper-3: oklch(23% 0.045 312);
+  --hm-rule: oklch(34% 0.05 312);
+  --hm-rule-2: oklch(48% 0.05 312);
+  --hm-muted: oklch(71% 0.024 315);
+  --hm-neutral: oklch(71% 0.024 315);
+  --hm-ink-2: oklch(87% 0.018 315);
+  --hm-ink: oklch(95% 0.014 315);
+
+  --hm-accent: oklch(66% 0.215 40);
+  --hm-accent-line: oklch(74% 0.215 40);
+  --hm-accent-ink: oklch(14% 0.04 312);
+  --hm-cta-bg: oklch(74% 0.215 40);
+  --hm-cta-fg: oklch(14% 0.01 0);
+  --hm-focus: oklch(88% 0.195 115);
+
+  --hm-display: "Bungee", var(--cjk-sans), "Impact", sans-serif;
+  --hm-body: "Chivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Chivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: 0;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 4px;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 6px 6px 0 oklch(88% 0.195 115);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   BLUEPRINT · 蓝图（v2 新增材质）
+   轴：纸色 中 · 几何无衬线 · 中性
+   ──────────────────────────────────────────────────────────── */
+[data-theme="blueprint"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(35% 0.105 256);
+  --hm-paper-2: oklch(31% 0.10 257);
+  --hm-paper-3: oklch(26.5% 0.095 258);
+  --hm-rule: oklch(93% 0.02 240 / 0.85);
+  --hm-rule-2: oklch(65% 0.02 240);
+  --hm-muted: oklch(80% 0.045 244);
+  --hm-neutral: oklch(80% 0.045 244);
+  --hm-ink-2: oklch(90% 0.025 242);
+  --hm-ink: oklch(97% 0.012 240);
+
+  --hm-accent: oklch(97% 0.012 240);
+  --hm-accent-line: oklch(97% 0.012 240);
+  --hm-accent-ink: oklch(33% 0.105 256);
+  --hm-cta-bg: oklch(97% 0.012 240);
+  --hm-cta-fg: oklch(33% 0.105 256);
+  --hm-focus: oklch(97% 0.012 240);
+
+  --hm-display: "Chakra Petch", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-body: "IBM Plex Sans", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "IBM Plex Sans", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 600;
+  --hm-tracking-display: -0.012em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   BROADSIDE · 大报（v2 新增材质）
+   轴：纸色 浅 · 压缩展示体 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="broadside"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(92% 0.028 88);
+  --hm-paper-2: oklch(88.5% 0.032 88);
+  --hm-paper-3: oklch(85% 0.036 86);
+  --hm-rule: oklch(75% 0.028 82);
+  --hm-rule-2: oklch(63% 0.028 82);
+  --hm-muted: oklch(43% 0.02 62);
+  --hm-neutral: oklch(43% 0.02 62);
+  --hm-ink-2: oklch(30% 0.012 50);
+  --hm-ink: oklch(18% 0.01 50);
+
+  --hm-accent: oklch(53% 0.19 33);
+  --hm-accent-line: oklch(38% 0.19 33);
+  --hm-accent-ink: oklch(95.5% 0.018 88);
+  --hm-cta-bg: oklch(38% 0.19 33);
+  --hm-cta-fg: oklch(98% 0.005 0);
+  --hm-focus: oklch(53% 0.19 33);
+
+  --hm-display: "Six Caps", var(--cjk-sans), "Impact", sans-serif;
+  --hm-body: "Archivo Narrow", var(--cjk-sans), "Arial Narrow", ui-sans-serif, sans-serif;
+  --hm-label: "Archivo Narrow", var(--cjk-sans), "Arial Narrow", ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: 0.02em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   CONSOLE · 控制台（v2 新增材质）
+   轴：纸色 深 · 怪诞无衬线 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="console"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(17% 0.008 250);
+  --hm-paper-2: oklch(21% 0.009 250);
+  --hm-paper-3: oklch(13.5% 0.007 250);
+  --hm-rule: oklch(31% 0.01 250);
+  --hm-rule-2: oklch(45% 0.01 250);
+  --hm-muted: oklch(71% 0.01 250);
+  --hm-neutral: oklch(71% 0.01 250);
+  --hm-ink-2: oklch(83% 0.008 250);
+  --hm-ink: oklch(95% 0.005 250);
+
+  --hm-accent: oklch(82% 0.15 80);
+  --hm-accent-line: oklch(82% 0.15 80);
+  --hm-accent-ink: oklch(18% 0.04 75);
+  --hm-cta-bg: oklch(82% 0.15 80);
+  --hm-cta-fg: oklch(18% 0.04 75);
+  --hm-focus: oklch(82% 0.15 80);
+
+  --hm-display: "Host Grotesk", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-body: var(--font-display), var(--cjk-sans);
+  --hm-label: var(--font-display), var(--cjk-sans);
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 500;
+  --hm-tracking-display: -0.03em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 10px;
+  --hm-radius-pill: 6px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   DARKROOM · 暗房（v2 新增材质）
+   轴：纸色 深 · 压缩展示体 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="darkroom"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(12.5% 0.008 55);
+  --hm-paper-2: oklch(16% 0.009 55);
+  --hm-paper-3: oklch(20.5% 0.01 55);
+  --hm-rule: oklch(29% 0.01 55);
+  --hm-rule-2: oklch(43% 0.01 55);
+  --hm-muted: oklch(68% 0.012 65);
+  --hm-neutral: oklch(68% 0.012 65);
+  --hm-ink-2: oklch(80% 0.012 75);
+  --hm-ink: oklch(92% 0.012 78);
+
+  --hm-accent: oklch(73% 0.15 58);
+  --hm-accent-line: oklch(74% 0.15 58);
+  --hm-accent-ink: oklch(12.5% 0.008 55);
+  --hm-cta-bg: oklch(73% 0.15 58);
+  --hm-cta-fg: oklch(12.5% 0.008 55);
+  --hm-focus: oklch(73% 0.15 58);
+
+  --hm-display: "Sofia Sans Extra Condensed", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-body: "Barlow", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Barlow", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 200;
+  --hm-tracking-display: -0.005em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   DOSE · 剂量（v2 新增材质）
+   轴：纸色 浅 · 怪诞无衬线 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="dose"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(97.6% 0.011 88);
+  --hm-paper-2: oklch(96.5% 0.02 160);
+  --hm-paper-3: oklch(93% 0.036 160);
+  --hm-rule: oklch(86.5% 0.022 140);
+  --hm-rule-2: oklch(74.5% 0.022 140);
+  --hm-muted: oklch(46% 0.024 165);
+  --hm-neutral: oklch(46% 0.024 165);
+  --hm-ink-2: oklch(31% 0.02 170);
+  --hm-ink: oklch(21% 0.025 170);
+
+  --hm-accent: oklch(50% 0.13 160);
+  --hm-accent-line: oklch(38% 0.13 160);
+  --hm-accent-ink: oklch(99% 0.006 160);
+  --hm-cta-bg: oklch(50% 0.13 160);
+  --hm-cta-fg: oklch(99% 0.006 160);
+  --hm-focus: oklch(45% 0.14 160);
+
+  --hm-display: "Schibsted Grotesk", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-body: "Instrument Sans", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Instrument Sans", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 700;
+  --hm-tracking-display: -0.03em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 14px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 1px 2px oklch(30% 0.03 165 / 0.08), 0 24px 48px -24px oklch(40% 0.08 165 / 0.35);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   DUSK · 暮色（v2 新增材质）
+   轴：纸色 深 · 怪诞无衬线 · 冷
+   ──────────────────────────────────────────────────────────── */
+[data-theme="dusk"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(17.5% 0.014 268);
+  --hm-paper-2: oklch(21% 0.016 268);
+  --hm-paper-3: oklch(25% 0.017 268);
+  --hm-rule: oklch(30% 0.016 266);
+  --hm-rule-2: oklch(44% 0.016 266);
+  --hm-muted: oklch(70% 0.016 262);
+  --hm-neutral: oklch(70% 0.016 262);
+  --hm-ink-2: oklch(85% 0.010 262);
+  --hm-ink: oklch(96% 0.006 75);
+
+  --hm-accent: oklch(77% 0.10 274);
+  --hm-accent-line: oklch(77% 0.1 274);
+  --hm-accent-ink: oklch(19% 0.035 274);
+  --hm-cta-bg: oklch(77% 0.10 274);
+  --hm-cta-fg: oklch(19% 0.035 274);
+  --hm-focus: oklch(80% 0.10 274);
+
+  --hm-display: "Wix Madefor Display", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-body: "Wix Madefor Text", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Wix Madefor Text", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 500;
+  --hm-tracking-display: -0.022em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 18px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 1px 0 oklch(100% 0 0 / 0.06) inset, 0 40px 80px -32px oklch(8% 0.02 268 / 0.7);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   FORMWORK · 模板（v2 新增材质）
+   轴：纸色 中 · 压缩展示体 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="formwork"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(74% 0.008 80);
+  --hm-paper-2: oklch(69% 0.009 80);
+  --hm-paper-3: oklch(64% 0.01 80);
+  --hm-rule: oklch(64% 0.01 80);
+  --hm-rule-2: oklch(52% 0.01 80);
+  --hm-muted: oklch(31.5% 0.008 80);
+  --hm-neutral: oklch(31.5% 0.008 80);
+  --hm-ink-2: oklch(28% 0.006 80);
+  --hm-ink: oklch(18% 0.005 270);
+
+  --hm-accent: oklch(66% 0.21 38);
+  --hm-accent-line: oklch(26% 0.14 38);
+  --hm-accent-ink: oklch(18% 0.005 270);
+  --hm-cta-bg: oklch(26% 0.14 38);
+  --hm-cta-fg: oklch(98% 0.005 0);
+  --hm-focus: oklch(42% 0.15 38);
+
+  --hm-display: "Oswald", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-body: "Archivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Archivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 700;
+  --hm-tracking-display: -0.005em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 6px 6px 0 var(--hm-ink);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   FURROW · 犁沟（v2 新增材质）
+   轴：纸色 浅 · 怪诞无衬线 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="furrow"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(96% 0.011 85);
+  --hm-paper-2: oklch(99.5% 0.005 85);
+  --hm-paper-3: oklch(92% 0.016 85);
+  --hm-rule: oklch(88% 0.013 85);
+  --hm-rule-2: oklch(76% 0.013 85);
+  --hm-muted: oklch(44% 0.012 60);
+  --hm-neutral: oklch(44% 0.012 60);
+  --hm-ink-2: oklch(28% 0.008 60);
+  --hm-ink: oklch(18% 0.006 60);
+
+  --hm-accent: oklch(70% 0.19 40);
+  --hm-accent-line: oklch(38% 0.19 40);
+  --hm-accent-ink: oklch(18% 0.006 60);
+  --hm-cta-bg: oklch(38% 0.19 40);
+  --hm-cta-fg: oklch(98% 0.005 0);
+  --hm-focus: oklch(60% 0.19 40);
+
+  --hm-display: "Red Hat Display", var(--cjk-sans), "Red Hat Text", ui-sans-serif, sans-serif;
+  --hm-body: "Red Hat Text", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Red Hat Text", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 600;
+  --hm-tracking-display: -0.035em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 10px;
+  --hm-radius-pill: 6px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 1px 2px oklch(18% 0.006 60 / 0.08), 0 14px 28px -16px oklch(18% 0.006 60 / 0.28);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   HALFTONE · 网点（v2 新增材质）
+   轴：纸色 浅 · 粗衬线 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="halftone"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(96.2% 0.032 94);
+  --hm-paper-2: oklch(92.6% 0.046 92);
+  --hm-paper-3: oklch(87.5% 0.058 90);
+  --hm-rule: oklch(82% 0.042 82);
+  --hm-rule-2: oklch(70% 0.042 82);
+  --hm-muted: oklch(44% 0.048 44);
+  --hm-neutral: oklch(44% 0.048 44);
+  --hm-ink-2: oklch(33% 0.045 40);
+  --hm-ink: oklch(23% 0.040 38);
+
+  --hm-accent: oklch(54.5% 0.215 33);
+  --hm-accent-line: oklch(38% 0.215 33);
+  --hm-accent-ink: oklch(97% 0.022 94);
+  --hm-cta-bg: oklch(38% 0.215 33);
+  --hm-cta-fg: oklch(98% 0.005 0);
+  --hm-focus: oklch(46% 0.19 31);
+
+  --hm-display: "Ultra", var(--cjk-serif), ui-serif, Georgia, serif;
+  --hm-body: "Chivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Chivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: 0.005em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   HEDGEROW · 树篱（v2 新增材质）
+   轴：纸色 深 · 高对比衬线 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="hedgerow"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(24% 0.052 158);
+  --hm-paper-2: oklch(19.5% 0.045 158);
+  --hm-paper-3: oklch(29.5% 0.05 158);
+  --hm-rule: oklch(35% 0.05 158);
+  --hm-rule-2: oklch(49% 0.05 158);
+  --hm-muted: oklch(69% 0.045 150);
+  --hm-neutral: oklch(69% 0.045 150);
+  --hm-ink-2: oklch(81% 0.035 150);
+  --hm-ink: oklch(93% 0.022 88);
+
+  --hm-accent: oklch(87% 0.19 118);
+  --hm-accent-line: oklch(87% 0.19 118);
+  --hm-accent-ink: oklch(22% 0.05 158);
+  --hm-cta-bg: oklch(87% 0.19 118);
+  --hm-cta-fg: oklch(22% 0.05 158);
+  --hm-focus: oklch(92% 0.13 118);
+
+  --hm-display: "Prata", var(--cjk-serif), Georgia, serif;
+  --hm-body: "Manrope", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Manrope", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: -0.005em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   INK · 墨水（v2 新增材质）
+   轴：纸色 浅 · 怪诞无衬线 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="ink"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(99.5% 0.003 100);
+  --hm-paper-2: oklch(97% 0.004 100);
+  --hm-paper-3: oklch(94% 0.006 100);
+  --hm-rule: oklch(89% 0.004 100);
+  --hm-rule-2: oklch(77% 0.004 100);
+  --hm-muted: oklch(44% 0 0);
+  --hm-neutral: oklch(44% 0 0);
+  --hm-ink-2: oklch(28% 0 0);
+  --hm-ink: oklch(16% 0 0);
+
+  --hm-accent: oklch(50% 0.095 188);
+  --hm-accent-line: oklch(38% 0.095 188);
+  --hm-accent-ink: oklch(99.5% 0.003 100);
+  --hm-cta-bg: oklch(50% 0.095 188);
+  --hm-cta-fg: oklch(99.5% 0.003 100);
+  --hm-focus: oklch(50% 0.095 188);
+
+  --hm-display: "Epilogue", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-body: var(--font-display), var(--cjk-sans);
+  --hm-label: var(--font-display), var(--cjk-sans);
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 700;
+  --hm-tracking-display: -0.04em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 12px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 20px 40px oklch(20% 0 0 / 0.16);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   KILN · 窑火（v2 新增材质）
+   轴：纸色 深 · 高对比衬线 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="kiln"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(13% 0.012 40);
+  --hm-paper-2: oklch(17.5% 0.016 40);
+  --hm-paper-3: oklch(22% 0.018 40);
+  --hm-rule: oklch(96% 0.01 80 / 0.12);
+  --hm-rule-2: oklch(65% 0.01 80);
+  --hm-muted: oklch(72% 0.03 60);
+  --hm-neutral: oklch(72% 0.03 60);
+  --hm-ink-2: oklch(84% 0.025 70);
+  --hm-ink: oklch(94% 0.02 80);
+
+  --hm-accent: oklch(70% 0.2 45);
+  --hm-accent-line: oklch(74% 0.2 45);
+  --hm-accent-ink: oklch(14% 0.02 40);
+  --hm-cta-bg: oklch(74% 0.2 45);
+  --hm-cta-fg: oklch(14% 0.01 0);
+  --hm-focus: oklch(76% 0.19 56);
+
+  --hm-display: "Boska", var(--cjk-serif), "Iowan Old Style", Georgia, serif;
+  --hm-body: "Geist", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Geist", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 500;
+  --hm-tracking-display: -0.02em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 28px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 50px 90px -30px oklch(8% 0.01 40 / 0.5);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   LOOM · 织机（v2 新增材质）
+   轴：纸色 浅 · 罗马衬线 · 冷
+   ──────────────────────────────────────────────────────────── */
+[data-theme="loom"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(95.5% 0.014 85);
+  --hm-paper-2: oklch(92% 0.022 84);
+  --hm-paper-3: oklch(85% 0.032 80);
+  --hm-rule: oklch(83% 0.022 84);
+  --hm-rule-2: oklch(71% 0.022 84);
+  --hm-muted: oklch(46% 0.014 62);
+  --hm-neutral: oklch(46% 0.014 62);
+  --hm-ink-2: oklch(31% 0.012 60);
+  --hm-ink: oklch(21% 0.012 60);
+
+  --hm-accent: oklch(34% 0.115 267);
+  --hm-accent-line: oklch(34% 0.115 267);
+  --hm-accent-ink: oklch(95.5% 0.014 85);
+  --hm-cta-bg: oklch(34% 0.115 267);
+  --hm-cta-fg: oklch(95.5% 0.014 85);
+  --hm-focus: oklch(43% 0.15 267);
+
+  --hm-display: "Libre Caslon Display", var(--cjk-serif), "Libre Caslon Text", ui-serif, Georgia, serif;
+  --hm-body: "Hanken Grotesk", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Hanken Grotesk", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: -0.01em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   OVERPRINT · 叠印（v2 新增材质）
+   轴：纸色 浅 · 重磅无衬线 · 冷
+   ──────────────────────────────────────────────────────────── */
+[data-theme="overprint"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(91.5% 0.014 92);
+  --hm-paper-2: oklch(87.5% 0.018 90);
+  --hm-paper-3: oklch(83% 0.021 88);
+  --hm-rule: oklch(78% 0.02 85);
+  --hm-rule-2: oklch(66% 0.02 85);
+  --hm-muted: oklch(42% 0.012 70);
+  --hm-neutral: oklch(42% 0.012 70);
+  --hm-ink-2: oklch(29% 0.01 60);
+  --hm-ink: oklch(17% 0.008 60);
+
+  --hm-accent: oklch(65% 0.12 212);
+  --hm-accent-line: oklch(38% 0.12 212);
+  --hm-accent-ink: oklch(17% 0.008 60);
+  --hm-cta-bg: oklch(38% 0.12 212);
+  --hm-cta-fg: oklch(98% 0.005 0);
+  --hm-focus: oklch(44% 0.1 220);
+
+  --hm-display: "Anybody", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-body: "Archivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Archivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 900;
+  --hm-tracking-display: -0.01em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   PASTE-UP · 拼贴（v2 新增材质）
+   轴：纸色 中 · 压缩展示体 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="pasteup"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(73% 0.068 70);
+  --hm-paper-2: oklch(66% 0.072 68);
+  --hm-paper-3: oklch(97% 0.008 90);
+  --hm-rule: oklch(50% 0.055 68);
+  --hm-rule-2: oklch(45% 0.055 68);
+  --hm-muted: oklch(28% 0.026 62);
+  --hm-neutral: oklch(28% 0.026 62);
+  --hm-ink-2: oklch(24% 0.014 60);
+  --hm-ink: oklch(17% 0.01 60);
+
+  --hm-accent: oklch(93% 0.2 112);
+  --hm-accent-line: oklch(26% 0.14 112);
+  --hm-accent-ink: oklch(17% 0.01 60);
+  --hm-cta-bg: oklch(93% 0.2 112);
+  --hm-cta-fg: oklch(17% 0.01 60);
+  --hm-focus: oklch(17% 0.01 60);
+
+  --hm-display: "League Gothic", var(--cjk-sans), Impact, sans-serif;
+  --hm-body: "Newsreader", var(--cjk-sans), Georgia, serif;
+  --hm-label: "Newsreader", var(--cjk-sans), Georgia, serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: 0.01em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 1px 0 oklch(18% 0.01 60 / 0.2), 0 4px 10px oklch(18% 0.01 60 / 0.12);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   PISTE · 雪道（v2 新增材质）
+   轴：纸色 浅 · 压缩展示体 · 冷
+   ──────────────────────────────────────────────────────────── */
+[data-theme="piste"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(98.5% 0.005 260);
+  --hm-paper-2: oklch(95.5% 0.008 260);
+  --hm-paper-3: oklch(91% 0.01 260);
+  --hm-rule: oklch(88% 0.01 260);
+  --hm-rule-2: oklch(76% 0.01 260);
+  --hm-muted: oklch(46% 0.016 260);
+  --hm-neutral: oklch(46% 0.016 260);
+  --hm-ink-2: oklch(30% 0.014 260);
+  --hm-ink: oklch(16% 0.012 260);
+
+  --hm-accent: oklch(52% 0.25 265);
+  --hm-accent-line: oklch(38% 0.25 265);
+  --hm-accent-ink: oklch(98.5% 0.004 260);
+  --hm-cta-bg: oklch(52% 0.25 265);
+  --hm-cta-fg: oklch(98.5% 0.004 260);
+  --hm-focus: oklch(58% 0.22 28);
+
+  --hm-display: "Barlow Condensed", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-body: "Barlow", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Barlow", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 800;
+  --hm-tracking-display: -0.005em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   REFRACT · 折射（v2 新增材质）
+   轴：纸色 浅 · 怪诞无衬线 · 冷
+   ──────────────────────────────────────────────────────────── */
+[data-theme="refract"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(98.2% 0.006 95);
+  --hm-paper-2: oklch(96.4% 0.006 95);
+  --hm-paper-3: oklch(93.6% 0.008 95);
+  --hm-rule: oklch(89.5% 0.008 230);
+  --hm-rule-2: oklch(77.5% 0.008 230);
+  --hm-muted: oklch(46% 0.025 240);
+  --hm-neutral: oklch(46% 0.025 240);
+  --hm-ink-2: oklch(36% 0.035 245);
+  --hm-ink: oklch(23% 0.035 245);
+
+  --hm-accent: oklch(50% 0.12 234);
+  --hm-accent-line: oklch(38% 0.12 234);
+  --hm-accent-ink: oklch(99% 0.003 95);
+  --hm-cta-bg: oklch(50% 0.12 234);
+  --hm-cta-fg: oklch(99% 0.003 95);
+  --hm-focus: oklch(56% 0.14 234);
+
+  --hm-display: "Funnel Display", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-body: "Funnel Sans", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Funnel Sans", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: -0.032em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 22px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 18px 28px 48px -26px oklch(52% 0.09 220 / 0.38), 2px 3px 6px -2px oklch(40% 0.05 230 / 0.12);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   RIBBON · 丝带（v2 新增材质）
+   轴：纸色 浅 · 怪诞无衬线 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="ribbon"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(98.2% 0.008 82);
+  --hm-paper-2: oklch(95.8% 0.011 82);
+  --hm-paper-3: oklch(92.3% 0.014 82);
+  --hm-rule: oklch(89.5% 0.011 82);
+  --hm-rule-2: oklch(77.5% 0.011 82);
+  --hm-muted: oklch(46% 0.012 80);
+  --hm-neutral: oklch(46% 0.012 80);
+  --hm-ink-2: oklch(30% 0.008 80);
+  --hm-ink: oklch(18% 0.006 80);
+
+  --hm-accent: oklch(44% 0.075 190);
+  --hm-accent-line: oklch(38% 0.075 190);
+  --hm-accent-ink: oklch(98% 0.006 85);
+  --hm-cta-bg: oklch(44% 0.075 190);
+  --hm-cta-fg: oklch(98% 0.006 85);
+  --hm-focus: oklch(52% 0.09 190);
+
+  --hm-display: "Instrument Sans", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-body: "Figtree", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Figtree", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: -0.035em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 20px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   RIM · 轮缘（v2 新增材质）
+   轴：纸色 深 · 怪诞无衬线 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="rim"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(9% 0.008 75);
+  --hm-paper-2: oklch(12.5% 0.009 75);
+  --hm-paper-3: oklch(6.5% 0.007 75);
+  --hm-rule: oklch(25% 0.010 78);
+  --hm-rule-2: oklch(39% 0.01 78);
+  --hm-muted: oklch(68% 0.012 80);
+  --hm-neutral: oklch(68% 0.012 80);
+  --hm-ink-2: oklch(84% 0.011 80);
+  --hm-ink: oklch(94% 0.010 80);
+
+  --hm-accent: oklch(72% 0.17 45);
+  --hm-accent-line: oklch(74% 0.17 45);
+  --hm-accent-ink: oklch(10% 0.02 45);
+  --hm-cta-bg: oklch(72% 0.17 45);
+  --hm-cta-fg: oklch(10% 0.02 45);
+  --hm-focus: oklch(78% 0.15 45);
+
+  --hm-display: "Switzer", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-body: var(--font-display), var(--cjk-sans);
+  --hm-label: var(--font-display), var(--cjk-sans);
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 500;
+  --hm-tracking-display: -0.04em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   SOLSTICE · 至日（v2 新增材质）
+   轴：纸色 浅 · 高对比衬线 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="solstice"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(94% 0.03 80);
+  --hm-paper-2: oklch(97% 0.02 85);
+  --hm-paper-3: oklch(89% 0.05 80);
+  --hm-rule: oklch(84% 0.06 78);
+  --hm-rule-2: oklch(72% 0.06 78);
+  --hm-muted: oklch(46% 0.06 55);
+  --hm-neutral: oklch(46% 0.06 55);
+  --hm-ink-2: oklch(36% 0.05 50);
+  --hm-ink: oklch(27% 0.05 50);
+
+  --hm-accent: oklch(54% 0.20 24);
+  --hm-accent-line: oklch(38% 0.2 24);
+  --hm-accent-ink: oklch(97% 0.02 85);
+  --hm-cta-bg: oklch(38% 0.2 24);
+  --hm-cta-fg: oklch(98% 0.005 0);
+  --hm-focus: oklch(54% 0.20 24);
+
+  --hm-display: "Yeseva One", var(--cjk-serif), ui-serif, Georgia, serif;
+  --hm-body: "Archivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Archivo", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: -0.005em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 10px 10px 0 var(--hm-paper-3);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   SPORE · 孢子（v2 新增材质）
+   轴：纸色 深 · 罗马衬线 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="spore"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(15% 0.012 60);
+  --hm-paper-2: oklch(19% 0.014 58);
+  --hm-paper-3: oklch(24% 0.02 50);
+  --hm-rule: oklch(31% 0.016 60);
+  --hm-rule-2: oklch(45% 0.016 60);
+  --hm-muted: oklch(68% 0.02 70);
+  --hm-neutral: oklch(68% 0.02 70);
+  --hm-ink-2: oklch(84% 0.022 78);
+  --hm-ink: oklch(93% 0.022 85);
+
+  --hm-accent: oklch(77% 0.09 30);
+  --hm-accent-line: oklch(77% 0.09 30);
+  --hm-accent-ink: oklch(15% 0.012 60);
+  --hm-cta-bg: oklch(77% 0.09 30);
+  --hm-cta-fg: oklch(15% 0.012 60);
+  --hm-focus: oklch(86% 0.06 30);
+
+  --hm-display: "Young Serif", var(--cjk-serif), Georgia, serif;
+  --hm-body: "Instrument Sans", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Instrument Sans", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: -0.012em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 14px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 16px 40px oklch(8% 0.01 60 / 0.4);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   SQUEEZE · 鲜榨（v2 新增材质）
+   轴：纸色 中 · 几何无衬线 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="squeeze"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(41% 0.100 154);
+  --hm-paper-2: oklch(47% 0.105 154);
+  --hm-paper-3: oklch(34% 0.090 156);
+  --hm-rule: oklch(55% 0.100 154);
+  --hm-rule-2: oklch(65% 0.1 154);
+  --hm-muted: oklch(90% 0.030 150);
+  --hm-neutral: oklch(90% 0.030 150);
+  --hm-ink-2: oklch(94% 0.020 120);
+  --hm-ink: oklch(99% 0.005 90);
+
+  --hm-accent: oklch(83% 0.115 56);
+  --hm-accent-line: oklch(94% 0.09 56);
+  --hm-accent-ink: oklch(30% 0.070 40);
+  --hm-cta-bg: oklch(83% 0.115 56);
+  --hm-cta-fg: oklch(30% 0.070 40);
+  --hm-focus: oklch(88% 0.14 85);
+
+  --hm-display: "Gabarito", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-body: "Manrope", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Manrope", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 800;
+  --hm-tracking-display: -0.025em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 24px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 14px 32px -16px oklch(22% 0.05 160 / 0.5);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   STICKER · 贴纸（v2 新增材质）
+   轴：纸色 浅 · 重磅展示体 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="sticker"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(95.7% 0.013 82);
+  --hm-paper-2: oklch(92.8% 0.021 79);
+  --hm-paper-3: oklch(99.4% 0.007 89);
+  --hm-rule: oklch(89.7% 0.02 80);
+  --hm-rule-2: oklch(77.7% 0.02 80);
+  --hm-muted: oklch(46% 0.017 64);
+  --hm-neutral: oklch(46% 0.017 64);
+  --hm-ink-2: oklch(30% 0.013 78);
+  --hm-ink: oklch(21% 0.011 81);
+
+  --hm-accent: oklch(56% 0.225 2);
+  --hm-accent-line: oklch(38% 0.225 2);
+  --hm-accent-ink: oklch(99.5% 0.003 82);
+  --hm-cta-bg: oklch(38% 0.225 2);
+  --hm-cta-fg: oklch(98% 0.005 0);
+  --hm-focus: oklch(56% 0.225 2);
+
+  --hm-display: "Bowlby One SC", var(--cjk-sans), "Arial Black", sans-serif;
+  --hm-body: "Sofia Sans", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Sofia Sans", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 400;
+  --hm-tracking-display: 0.005em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 18px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 5px 6px 0 var(--hm-ink);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   TERRAZZO · 水磨石（v2 新增材质）
+   轴：纸色 浅 · 几何无衬线 · 暖
+   ──────────────────────────────────────────────────────────── */
+[data-theme="terrazzo"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(96% 0.009 82);
+  --hm-paper-2: oklch(92% 0.012 82);
+  --hm-paper-3: oklch(87.5% 0.014 80);
+  --hm-rule: oklch(81% 0.012 80);
+  --hm-rule-2: oklch(69% 0.012 80);
+  --hm-muted: oklch(46% 0.01 60);
+  --hm-neutral: oklch(46% 0.01 60);
+  --hm-ink-2: oklch(27% 0.006 60);
+  --hm-ink: oklch(16% 0.006 60);
+
+  --hm-accent: oklch(53% 0.15 38);
+  --hm-accent-line: oklch(38% 0.15 38);
+  --hm-accent-ink: oklch(99.5% 0.003 82);
+  --hm-cta-bg: oklch(38% 0.15 38);
+  --hm-cta-fg: oklch(98% 0.005 0);
+  --hm-focus: oklch(50% 0.16 38);
+
+  --hm-display: "Syne", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-body: "Onest", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Onest", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 700;
+  --hm-tracking-display: -0.025em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 14px 14px 0 var(--hm-paper-3);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   ULTRAVIOLET · 紫外（v2 新增材质）
+   轴：纸色 浅 · 几何无衬线 · 冷
+   ──────────────────────────────────────────────────────────── */
+[data-theme="ultraviolet"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(95% 0.02 300);
+  --hm-paper-2: oklch(92% 0.03 300);
+  --hm-paper-3: oklch(89% 0.035 300);
+  --hm-rule: oklch(84% 0.04 300);
+  --hm-rule-2: oklch(72% 0.04 300);
+  --hm-muted: oklch(46% 0.05 300);
+  --hm-neutral: oklch(46% 0.05 300);
+  --hm-ink-2: oklch(28% 0.03 300);
+  --hm-ink: oklch(18% 0.02 300);
+
+  --hm-accent: oklch(50% 0.25 290);
+  --hm-accent-line: oklch(38% 0.25 290);
+  --hm-accent-ink: oklch(97% 0.01 300);
+  --hm-cta-bg: oklch(50% 0.25 290);
+  --hm-cta-fg: oklch(97% 0.01 300);
+  --hm-focus: oklch(50% 0.25 290);
+
+  --hm-display: "Outfit", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-body: "Onest", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Onest", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 500;
+  --hm-tracking-display: -0.03em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 16px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 1px 2px oklch(18% 0.02 300 / 0.06);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   VANTAGE · 制高点（v2 新增材质）
+   轴：纸色 深 · 怪诞无衬线 · 高彩
+   ──────────────────────────────────────────────────────────── */
+[data-theme="vantage"] {
+  color-scheme: dark;
+  --hm-scheme: dark;
+
+  --hm-paper: oklch(13.5% 0.012 235);
+  --hm-paper-2: oklch(17% 0.014 235);
+  --hm-paper-3: oklch(21% 0.016 235);
+  --hm-rule: oklch(27% 0.014 235);
+  --hm-rule-2: oklch(41% 0.014 235);
+  --hm-muted: oklch(68% 0.016 230);
+  --hm-neutral: oklch(68% 0.016 230);
+  --hm-ink-2: oklch(82% 0.012 230);
+  --hm-ink: oklch(95% 0.006 230);
+
+  --hm-accent: oklch(89% 0.19 126);
+  --hm-accent-line: oklch(89% 0.19 126);
+  --hm-accent-ink: oklch(19% 0.04 126);
+  --hm-cta-bg: oklch(89% 0.19 126);
+  --hm-cta-fg: oklch(19% 0.04 126);
+  --hm-focus: oklch(89% 0.19 126);
+
+  --hm-display: "Geologica", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-body: "Geologica", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Geologica", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 300;
+  --hm-tracking-display: -0.035em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 4px;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   VELLUM · 牛皮纸（v2 新增材质）
+   轴：纸色 浅 · 哥特黑体 · 冷
+   ──────────────────────────────────────────────────────────── */
+[data-theme="vellum"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(94% 0.024 82);
+  --hm-paper-2: oklch(90% 0.032 80);
+  --hm-paper-3: oklch(86% 0.036 78);
+  --hm-rule: oklch(75% 0.035 72);
+  --hm-rule-2: oklch(63% 0.035 72);
+  --hm-muted: oklch(46% 0.024 64);
+  --hm-neutral: oklch(46% 0.024 64);
+  --hm-ink-2: oklch(31% 0.024 58);
+  --hm-ink: oklch(23% 0.025 55);
+
+  --hm-accent: oklch(43% 0.17 268);
+  --hm-accent-line: oklch(38% 0.17 268);
+  --hm-accent-ink: oklch(95% 0.02 82);
+  --hm-cta-bg: oklch(43% 0.17 268);
+  --hm-cta-fg: oklch(95% 0.02 82);
+  --hm-focus: oklch(50% 0.18 268);
+
+  --hm-display: "Grenze Gotisch", var(--cjk-sans), ui-serif, Georgia, serif;
+  --hm-body: "Hanken Grotesk", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-label: "Hanken Grotesk", var(--cjk-sans), ui-sans-serif, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 600;
+  --hm-tracking-display: -0.01em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 2px;
+  --hm-radius-pill: 2px;
+  --hm-radius-input: 6px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: none;
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   WAYFIND · 导视（v2 新增材质）
+   轴：纸色 浅 · 等宽体 · 冷
+   ──────────────────────────────────────────────────────────── */
+[data-theme="wayfind"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(95.5% 0.006 250);
+  --hm-paper-2: oklch(91% 0.009 250);
+  --hm-paper-3: oklch(99.5% 0.005 250);
+  --hm-rule: oklch(80% 0.011 250);
+  --hm-rule-2: oklch(68% 0.011 250);
+  --hm-muted: oklch(46% 0.016 260);
+  --hm-neutral: oklch(46% 0.016 260);
+  --hm-ink-2: oklch(29% 0.014 262);
+  --hm-ink: oklch(16% 0.014 262);
+
+  --hm-accent: oklch(51% 0.22 264);
+  --hm-accent-line: oklch(38% 0.22 264);
+  --hm-accent-ink: oklch(99.5% 0.003 250);
+  --hm-cta-bg: oklch(51% 0.22 264);
+  --hm-cta-fg: oklch(99.5% 0.003 250);
+  --hm-focus: oklch(51% 0.22 264);
+
+  --hm-display: "Chivo Mono", var(--cjk-sans), ui-monospace, monospace;
+  --hm-body: var(--font-display), var(--cjk-sans);
+  --hm-label: "JetBrains Mono Variable", var(--cjk-sans), ui-monospace, monospace;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 800;
+  --hm-tracking-display: -0.03em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 999px;
+  --hm-radius-input: 0px;
+  --hm-rule-card: 1px;
+  --hm-shadow-card: 0 24px 40px -24px oklch(8% 0.01 260 / 0.6);
+  --hm-grain: 0;
+}
+
+/* ────────────────────────────────────────────────────────────
+   WERKSTATT · 工坊台（v2 新增材质）
+   轴：纸色 中 · 几何无衬线 · 冷
+   ──────────────────────────────────────────────────────────── */
+[data-theme="werkstatt"] {
+  color-scheme: light;
+  --hm-scheme: light;
+
+  --hm-paper: oklch(84% 0.024 82);
+  --hm-paper-2: oklch(79.5% 0.028 80);
+  --hm-paper-3: oklch(89.5% 0.018 84);
+  --hm-rule: oklch(58% 0.022 72);
+  --hm-rule-2: oklch(46% 0.022 72);
+  --hm-muted: oklch(39% 0.014 62);
+  --hm-neutral: oklch(39% 0.014 62);
+  --hm-ink-2: oklch(27% 0.01 60);
+  --hm-ink: oklch(18% 0.008 60);
+
+  --hm-accent: oklch(46% 0.2 264);
+  --hm-accent-line: oklch(38% 0.2 264);
+  --hm-accent-ink: oklch(96% 0.012 82);
+  --hm-cta-bg: oklch(46% 0.2 264);
+  --hm-cta-fg: oklch(96% 0.012 82);
+  --hm-focus: oklch(46% 0.2 264);
+
+  --hm-display: "Jost", var(--cjk-sans), "Futura", sans-serif;
+  --hm-body: "Karla", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-label: "Karla", var(--cjk-sans), ui-sans-serif, system-ui, sans-serif;
+  --hm-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --hm-display-weight: 700;
+  --hm-tracking-display: -0.005em;
+  --hm-tracking-label: 0.04em;
+
+  --hm-radius-card: 0;
+  --hm-radius-pill: 0;
+  --hm-radius-input: 0px;
   --hm-rule-card: 1px;
   --hm-shadow-card: none;
   --hm-grain: 0;
