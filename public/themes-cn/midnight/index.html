@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afterimage｜按帧计费的夜间渲染农场</title>
+<meta name="description" content="面向自由职业 3D 设计师的夜间渲染农场。入夜提交任务，天亮前收齐每一帧，低至每帧 4p。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@100,400;100,500;125,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="nav">
+  <div class="container nav__in">
+    <a class="wordmark" href="#top" aria-label="Afterimage，返回首页">Afterimage</a>
+    <div class="nav__end">
+      <a class="nav__link" href="#night">夜间流程</a>
+      <a class="nav__link" href="#price">计费</a>
+      <a class="btn btn--secondary btn--nav" href="#price">提交任务</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-head">
+  <div class="container hero__grid">
+    <div class="hero__text settle">
+      <h1 id="hero-head">天亮之前，逐帧落成。</h1>
+      <p class="lead">面向自由职业 3D 设计师的夜间渲染农场，按帧计费。</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#price">提交今夜任务</a>
+        <a class="btn btn--secondary" href="#night">查看夜间流程</a>
+      </div>
+    </div>
+
+    <div class="hero__visual" data-kind="product">
+      <div class="app" data-slot="hero" data-alt="今夜的渲染队列：正在渲染的任务、当前帧、已完成帧及排队任务">
+        <div class="app__bar">
+          <span class="app__mark">Afterimage</span>
+          <span class="app__tabs"><span class="app__tab is-on">今夜</span><span class="app__tab">已完成</span></span>
+          <span class="app__state">1 个渲染中，2 个排队</span>
+        </div>
+        <div class="app__job">
+          <figure class="frame">
+            <img class="frame__img" src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt="示例帧：一侧墙面打光的空旷白色弧形隧道" fetchpriority="high">
+            <figcaption class="frame__tag">第 183 帧，渲染中</figcaption>
+          </figure>
+          <dl class="facts">
+            <div><dt>场景</dt><dd>隧道，v12</dd></div>
+            <div><dt>帧数</dt><dd class="num">第 1 至 240 帧</dd></div>
+            <div><dt>分辨率</dt><dd class="num">3840 × 2160</dd></div>
+            <div><dt>费率</dt><dd class="num">每帧 4p</dd></div>
+            <div><dt>预计完成</dt><dd class="num">约 05:50</dd></div>
+          </dl>
+        </div>
+        <div class="app__progress">
+          <div class="meter" role="progressbar" aria-label="已渲染帧数" aria-valuemin="0" aria-valuemax="240" aria-valuenow="182"><span class="meter__fill"></span></div>
+          <span class="num">182 / 240 帧</span><span class="num app__cost">累计 £7.28</span>
+        </div>
+        <ol class="strip" aria-label="第 177 至 182 帧，已完成">
+          <li><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt=""></li>
+          <li><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt=""></li>
+          <li><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt=""></li>
+          <li><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt=""></li>
+          <li><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt=""></li>
+          <li><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt=""></li>
+        </ol>
+        <table class="queue">
+          <caption class="visually-hidden">今夜等待中的任务</caption>
+          <tbody>
+            <tr><th scope="row">大堂，旋转展示</th><td class="num">120 帧</td><td>排队中</td><td class="num">£4.80 起</td></tr>
+            <tr><th scope="row">门厅，单帧静帧</th><td class="num">1 帧</td><td>排队中</td><td class="num">4p</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="rate" aria-labelledby="rate-head">
+  <div class="container rate__grid">
+    <p class="rate__fig fig" aria-hidden="true">4p</p>
+    <div class="rate__text">
+      <h2 id="rate-head">单帧只需 4p。</h2>
+      <p class="lead">数清镜头里的帧数，发送前就能算准账单。</p>
+    </div>
+  </div>
+</section>
+
+<section class="night" id="night" aria-labelledby="night-head">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="night-head">交出任务，安心入睡。</h2>
+      <p class="lead">以一个 240 帧的示例镜头，看它如何度过一夜。</p>
+    </div>
+    <ol class="steps" data-kind="product">
+      <li class="step">
+        <div class="step__text"><h3>傍晚</h3><p>上传场景文件，开跑前即可确认费用。</p></div>
+        <div class="app app--step" data-slot="night-1" data-alt="任务提交后：场景、帧数与开跑前确认的价格">
+          <div class="job__head"><span class="job__name">隧道，v12</span><span class="chip">排队中</span></div>
+          <div class="frame frame--wait"><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt="隧道镜头第 1 帧示例" loading="lazy"><span class="frame__tag">第 1 帧，等待中</span></div>
+          <dl class="facts facts--pad">
+            <div><dt>帧数</dt><dd class="num">第 1 至 240 帧</dd></div>
+            <div><dt>价格</dt><dd class="num">£9.60 起</dd></div>
+          </dl>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__text"><h3>深夜</h3><p>你安睡时，农场整夜逐帧推进。</p></div>
+        <div class="app app--step" data-slot="night-2" data-alt="渲染进行中：每小时完成帧数与当前累计费用">
+          <div class="job__head"><span class="job__name">隧道，v12</span><span class="chip chip--on">渲染中</span></div>
+          <div class="hours" role="img" aria-label="每小时完成帧数示例：10 帧，随后 20、34 与 32 帧">
+            <span class="hours__label">每小时帧数</span>
+            <div class="hours__bars">
+              <span style="--v: 10"><b class="num">10</b><i>23:00</i></span>
+              <span style="--v: 20"><b class="num">20</b><i>00:00</i></span>
+              <span style="--v: 34"><b class="num">34</b><i>01:00</i></span>
+              <span style="--v: 32"><b class="num">32</b><i>02:00</i></span>
+            </div>
+          </div>
+          <div class="app__progress app__progress--low">
+            <div class="meter" role="progressbar" aria-label="已渲染帧数" aria-valuemin="0" aria-valuemax="240" aria-valuenow="96"><span class="meter__fill meter__fill--96"></span></div>
+            <span class="num">96 / 240</span>
+          </div>
+        </div>
+      </li>
+      <li class="step">
+        <div class="step__text"><h3>清晨</h3><p>每一帧皆已回传，随时取用。</p></div>
+        <div class="app app--step" data-slot="night-3" data-alt="已完成的任务：帧缩略图总览、总帧数与费用">
+          <div class="job__head"><span class="job__name">隧道，v12</span><span class="chip">已完成</span></div>
+          <ol class="sheet" aria-label="示例第 1 至 240 帧缩略图总览">
+            <li><span class="sheet__img"><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt="" loading="lazy"></span><span class="num">1</span></li>
+            <li><span class="sheet__img"><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt="" loading="lazy"></span><span class="num">60</span></li>
+            <li><span class="sheet__img"><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt="" loading="lazy"></span><span class="num">120</span></li>
+            <li><span class="sheet__img"><img src="photos/kings-cross-subway-tunnel-pipette-1920.jpg" width="1920" height="1074" alt="" loading="lazy"></span><span class="num">180</span></li>
+          </ol>
+          <div class="job__foot"><span class="num">240 帧，£9.60</span><span class="btnlike">下载</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="morning" aria-labelledby="morning-head">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="morning-head">在早餐桌前静候。</h2>
+      <p class="lead">直接在农场里通看整段成片，再把成帧带回本地。</p>
+    </div>
+    <div class="app app--player" data-kind="product" data-slot="morning" data-alt="播放器中的已完成镜头，停在最后一帧">
+      <div class="player__view"><img src="photos/symmetric-view-of-the-staircase-at-the-fullerton-hotel-singa-1920.jpg" width="1920" height="1080" alt="大堂旋转展示末帧示例：带双侧楼梯的酒店大堂" loading="lazy"><span class="frame__tag">大堂，旋转展示：第 120 / 120 帧</span></div>
+      <div class="player__bar">
+        <span class="btnlike">播放</span>
+        <div class="scrub" aria-hidden="true"><span class="scrub__fill"></span></div>
+        <span class="num">24 fps</span>
+        <span class="num">120 帧，£4.80</span>
+        <span class="btnlike">下载全帧</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why" aria-labelledby="why-head">
+  <div class="container why__grid">
+    <h2 id="why-head">把活儿交给夜晚。</h2>
+    <dl class="rows">
+      <div><dt>工作站重归自己</dt><dd>渲染交给农场，你的本地机器立刻腾出算力做下一个镜头。</dd></div>
+      <div><dt>账单就是算数</dt><dd>帧数乘以单价，不用再估算机器时长。</dd></div>
+      <div><dt>天亮就是死线</dt><dd>傍晚提交，清晨开工前成帧已就位。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="price" id="price" aria-labelledby="price-head">
+  <div class="container price__grid">
+    <div class="price__head">
+      <h2 id="price-head">估算今夜镜头费用。</h2>
+      <p class="lead">帧数乘以 4p，发送前心中有数。</p>
+    </div>
+
+    <form class="calc" data-endpoint="" novalidate>
+      <fieldset class="seg">
+        <legend>快捷预设</legend>
+        <div class="seg__row">
+          <input type="radio" name="preset" id="p-still" value="still"><label for="p-still">一帧静图</label>
+          <input type="radio" name="preset" id="p-ten" value="ten" checked><label for="p-ten">十秒短片</label>
+          <input type="radio" name="preset" id="p-two" value="two"><label for="p-two">两分钟长镜</label>
+        </div>
+      </fieldset>
+      <div class="calc__fields">
+        <div class="field"><label for="len">时长（秒）</label><input class="input" id="len" name="length" type="number" inputmode="numeric" min="0" max="3600" step="1" value="10"></div>
+        <div class="field"><label for="fps">帧率</label><div class="select"><select class="input" id="fps" name="fps"><option value="24" selected>24 fps</option><option value="25">25 fps</option><option value="30">30 fps</option></select></div></div>
+      </div>
+      <output class="calc__out" for="len fps" aria-live="polite"><span class="calc__frames num" data-frames>共 240 帧，预计</span><span class="calc__price fig" data-price>£9.60</span></output>
+      <div class="calc__send">
+        <label for="email">账户邮箱</label>
+        <div class="calc__row"><input class="input" id="email" name="email" type="email" autocomplete="email" required><button class="btn btn--primary" type="submit">提交今夜任务</button></div>
+        <p class="calc__help" id="email-help" aria-live="polite"></p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__say">晚安。</p>
+    <div class="foot__row">
+      <nav class="foot__links" aria-label="页脚导航">
+        <a href="#night">夜间流程</a>
+        <a href="#price">计费</a>
+      </nav>
+      <p class="foot__legal">Afterimage，面向自由职业 3D 设计师的夜间渲染农场。</p>
+    </div>
+    <p class="foot__credit" data-credits>摄影：<a href="https://commons.wikimedia.org/wiki/File:Kings_Cross_Subway_Tunnel_%22Pipette%22.jpg">Colin</a>（CC&nbsp;BY-SA&nbsp;4.0）、<a href="https://commons.wikimedia.org/wiki/File:Symmetric_view_of_the_staircase_at_The_Fullerton_Hotel_Singapore.jpg">Basile Morin</a>（CC&nbsp;BY-SA&nbsp;4.0），均来自 Wikimedia Commons。</p>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function () {
+  var form = document.querySelector('.calc');
+  if (!form) return;
+  var len = form.querySelector('#len'), fps = form.querySelector('#fps');
+  var outF = form.querySelector('[data-frames]'), outP = form.querySelector('[data-price]');
+  var presets = { still: [0, 24], ten: [10, 24], two: [120, 25] };
+  function money(frames) { var p = frames * 4; return p < 100 ? p + 'p' : '£' + (p / 100).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+  function update() {
+    var s = Math.max(0, Math.min(3600, Number(len.value) || 0));
+    var frames = s === 0 ? 1 : Math.round(s * Number(fps.value));
+    outF.textContent = '共 ' + frames.toLocaleString('zh-CN') + ' 帧，预计';
+    outP.textContent = money(frames);
+  }
+  form.querySelectorAll('input[name="preset"]').forEach(function (r) {
+    r.addEventListener('change', function () { var v = presets[r.value]; len.value = v[0]; fps.value = String(v[1]); update(); });
+  });
+  [len, fps].forEach(function (el) { el.addEventListener('input', function () { form.querySelectorAll('input[name="preset"]').forEach(function (r) { r.checked = false; }); update(); }); });
+  update();
+  var email = form.querySelector('#email'), help = form.querySelector('#email-help');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var ok = email.checkValidity();
+    email.toggleAttribute('aria-invalid', !ok);
+    if (!ok) { email.setAttribute('aria-describedby', help.id); help.textContent = '邮箱格式似乎不完整，请按 name@example.com 格式填写。'; email.focus(); return; }
+    if (!form.dataset.endpoint) { help.textContent = '未发送任何数据：此表单尚未接入后台。'; return; }
+  });
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

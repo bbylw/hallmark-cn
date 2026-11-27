@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cold Comfort 辣酱：烟熏辣椒与血橙风味</title>
+<meta name="description" content="Cold Comfort 是一款以烟熏辣椒和血橙调制的精酿辣酱，共三档辣度，150ml 装每瓶 £9。首批次限量 1,200 瓶。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800&family=Golos+Text:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="mast">
+  <div class="container mast__in">
+    <nav class="mast__side" aria-label="关于辣酱">
+      <a href="#label">瓶标参数</a>
+      <a href="#inside">原料风味</a>
+    </nav>
+    <a class="mast__mark" href="#top" aria-label="Cold Comfort，回到顶部">Cold Comfort</a>
+    <nav class="mast__side mast__side--end" aria-label="购买">
+      <a href="#batch">第一批次</a>
+      <a href="#order">立即下单</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-head">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-head">火辣滋味。<br>冷峻慰藉。</h1>
+      <p class="lead">烟熏辣椒撞上鲜榨血橙，三档辣度装瓶。</p>
+      <div class="hero__acts">
+        <a class="btn btn--primary" href="#order">订购一瓶</a>
+        <a class="btn" href="#inside">看看原料</a>
+      </div>
+    </div>
+    <div class="hero__pin">
+      <figure class="hero__photo photo" data-slot="hero" data-alt="一瓶 Cold Comfort 辣酱置于烟熏辣椒与切开的血橙之间">
+        <img src="photos/vitorjubini-mercadodavilarubim-vitoria-es-39182859020-square-1920.jpg" width="1920" height="1920" fetchpriority="high" style="object-position: 50% 45%" alt="蓝色陶碗周围堆满新鲜红指天椒">
+      </figure>
+      <p class="hero__tag">每瓶 £9</p>
+    </div>
+  </div>
+</section>
+
+<section class="label" id="label" aria-labelledby="label-head">
+  <div class="container">
+    <h2 id="label-head">看瓶标数字。</h2>
+    <dl class="figs">
+      <div><dt>单瓶净含量</dt><dd class="fig">150<span>ml</span></dd></div>
+      <div><dt>单瓶售价</dt><dd class="fig">£9</dd></div>
+      <div><dt>辣度分级</dt><dd class="fig">3</dd></div>
+      <div><dt>首批次产量</dt><dd class="fig">1,200</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="inside" id="inside" aria-labelledby="inside-head">
+  <div class="container">
+    <div class="ask">
+      <h2 id="inside-head">烟火气与血橙香。</h2>
+      <p class="lead">烟熏辣椒打底醇厚，血橙带来一记清冽酸爽。</p>
+    </div>
+    <div class="pair">
+      <div class="pin pair__a">
+        <figure class="photo" data-slot="smoked" data-alt="Cold Comfort 所用烟熏干辣椒近景">
+          <img src="photos/dried-chillies-2-1920.jpg" width="1920" height="1280" loading="lazy" style="object-position: 50% 50%" alt="厚厚堆叠的红干辣椒特写">
+        </figure>
+        <p class="flag flag--cherry">烟熏辣椒</p>
+      </div>
+      <div class="pin pair__b">
+        <figure class="photo" data-slot="orange" data-alt="切开的血橙果肉近景">
+          <img src="photos/blood-orange-slice-1920.jpg" width="1920" height="1001" loading="lazy" style="object-position: 42% 50%" alt="一瓣切开的血橙，果肉呈深邃鲜红色">
+        </figure>
+        <p class="flag flag--navy">鲜切血橙</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="heats" id="heats" aria-labelledby="heats-head">
+  <div class="container">
+    <div class="ask">
+      <h2 id="heats-head">选你的辣度。</h2>
+      <p class="lead">单带一瓶，或三档一字排开。</p>
+    </div>
+    <form class="order" id="order" data-endpoint="" novalidate aria-label="订购 Cold Comfort">
+      <fieldset class="heat3">
+        <legend class="visually-hidden">选择辣度</legend>
+        <input type="radio" name="heat" id="heat-1" value="1">
+        <label class="hrow" for="heat-1"><span class="hrow__name">1 度微辣</span><span class="hrow__line">煎蛋绝配。</span></label>
+        <input type="radio" name="heat" id="heat-2" value="2" checked>
+        <label class="hrow" for="heat-2"><span class="hrow__name">2 度中辣</span><span class="hrow__line">百搭万物。</span></label>
+        <input type="radio" name="heat" id="heat-3" value="3">
+        <label class="hrow" for="heat-3"><span class="hrow__name">3 度极辣</span><span class="hrow__line">留作收藏。</span></label>
+      </fieldset>
+      <div class="order__row">
+        <div class="qty">
+          <span class="qty__label" id="qty-label">150ml 瓶数</span>
+          <div class="qty__box" role="group" aria-labelledby="qty-label">
+            <button type="button" class="qty__btn" data-step="-1" aria-label="减少一瓶">&minus;</button>
+            <input id="bottles" name="bottles" type="number" inputmode="numeric" min="1" value="1" aria-labelledby="qty-label">
+            <button type="button" class="qty__btn" data-step="1" aria-label="增加一瓶">+</button>
+          </div>
+        </div>
+        <p class="order__total"><span>合计</span> <b class="fig" data-total>£9</b></p>
+        <button class="btn btn--primary order__buy" type="submit" data-buy>订购 1 瓶，£9</button>
+      </div>
+      <p class="order__help" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="asked" id="asked" aria-labelledby="asked-head">
+  <div class="container asked__grid">
+    <h2 id="asked-head">藏家常问。</h2>
+    <dl class="qa">
+      <div><dt>会毁了我的煎蛋吗？</dt><dd>只会让它更惊艳。建议买两瓶：一瓶摆上藏架，一瓶佐餐煎蛋。</dd></div>
+      <div><dt>哪一档适合摆上藏架？</dt><dd>3 度极辣。它生来就是为了收藏。</dd></div>
+      <div><dt>三档可以全收吗？</dt><dd>当然。按辣度一字排开，最辣的放最末。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="batch" id="batch" aria-labelledby="batch-head">
+  <div class="container batch__in">
+    <h2 id="batch-head">第 1,200 瓶售罄之后呢？</h2>
+    <p class="batch__answer">第一批次就此收官。</p>
+    <div class="batch__foot">
+      <p class="lead">老藏家都懂的规矩。</p>
+      <a class="btn btn--primary" href="#order">立即下单</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="run" data-loop>
+    <p class="visually-hidden">火辣滋味。冷峻慰藉。</p>
+    <div class="run__track" aria-hidden="true">
+      <span>火辣滋味。冷峻慰藉。</span><span>火辣滋味。冷峻慰藉。</span><span>火辣滋味。冷峻慰藉。</span><span>火辣滋味。冷峻慰藉。</span>
+    </div>
+    <div class="container run__ctl"><button class="btn btn--s" type="button" data-loop-toggle>暂停</button></div>
+  </div>
+  <div class="container foot__row">
+    <nav class="foot__links" aria-label="页脚导航">
+      <a href="#label">瓶标参数</a>
+      <a href="#inside">原料风味</a>
+      <a href="#heats">辣度分级</a>
+      <a href="#batch">第一批次</a>
+      <a href="#order">立即下单</a>
+    </nav>
+    <p class="foot__legal">Cold Comfort 精酿辣酱 · 第一批次</p>
+    <p class="foot__credit" data-credits>摄影署名：<a href="https://commons.wikimedia.org/wiki/File:VitorJubini_MercadoDaVilaRubim_Vitoria_ES_(39182859020)_(square_crop).jpg">MTur Destinos</a> <span>（公有领域）</span>、<a href="https://commons.wikimedia.org/wiki/File:Dried_chillies_2.jpg">Richard Mortel</a> <span>（<abbr>CC BY 2.0</abbr>）</span> 与 <a href="https://commons.wikimedia.org/wiki/File:Blood_orange_slice.jpg">Rhododendrites</a> <span>（<abbr>CC BY-SA 4.0</abbr>）</span>，均来自 Wikimedia Commons。</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const order = document.querySelector('form.order');
+  if (order) {
+    const qty = order.querySelector('#bottles'), total = order.querySelector('[data-total]'), buy = order.querySelector('[data-buy]');
+    const sync = () => {
+      const n = Math.max(1, Math.round(Number(qty.value) || 1)); qty.value = n;
+      total.textContent = `£${9 * n}`;
+      buy.textContent = `订购 ${n} 瓶，£${9 * n}`;
+    };
+    order.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { qty.value = (Number(qty.value) || 1) + Number(b.dataset.step); sync(); }));
+    qty.addEventListener('input', sync);
+    const help = order.querySelector('.order__help');
+    order.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!order.dataset.endpoint) { help.textContent = '尚未提交：订购系统暂未接入。'; return; }
+      fetch(order.dataset.endpoint, { method: 'POST', body: new FormData(order) })
+        .then((r) => { if (!r.ok) help.textContent = '提交未成功，请稍后再试。'; })
+        .catch(() => { help.textContent = '提交未成功，请稍后再试。'; });
+    });
+  }
+  document.querySelectorAll('[data-loop]').forEach((el) => {
+    const btn = el.querySelector('[data-loop-toggle]');
+    const s = { seen: false, hover: false, focus: false, held: matchMedia('(prefers-reduced-motion: reduce)').matches };
+    const sync = () => { el.classList.toggle('is-running', s.seen && !s.hover && !s.focus && !s.held); btn.textContent = s.held ? '播放' : '暂停'; };
+    btn.addEventListener('click', () => { s.held = !s.held; sync(); });
+    [['pointerenter', 'hover', true], ['pointerleave', 'hover', false], ['focusin', 'focus', true], ['focusout', 'focus', false]].forEach(([t, k, v]) => el.addEventListener(t, () => { s[k] = v; sync(); }));
+    new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; sync(); }).observe(el);
+  });
+})();
+</script>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

@@ -2,9 +2,9 @@ import { Link, useLocation } from 'react-router'
 import { useThemeSwitch } from '../hooks/use-theme-switch'
 
 const links = [
-  { href: '/', label: '索引' },
-  { href: '/about', label: '关于' },
-  { href: '/custom', label: 'Custom 分支' },
+  { href: '/', label: '首页' },
+  { href: '/about', label: '关于与结构' },
+  { href: '/custom', label: 'Custom 调色台' },
 ]
 
 /**
@@ -28,7 +28,7 @@ export function SiteNav() {
           <span className="display text-lg transition-colors duration-200 group-hover:text-accent-line">
             Hallmark
           </span>
-          <span className="meta hidden text-muted min-[420px]:inline">53 页</span>
+          <span className="meta hidden text-muted min-[420px]:inline">v2.7.0</span>
         </Link>
         <nav
           aria-label="站内导航"

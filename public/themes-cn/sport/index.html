@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>卡尔德山谷半程马拉松 · 4 月 19 日周日</title>
+<meta name="description" content="卡尔德山谷半程马拉松：4 月 19 日周日开跑，全长 13.1 英里，限量 1,800 个参赛名额，全程芯片计时并实时发布分段成绩。报名费 £34。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@800&family=Albert+Sans:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="bar">
+  <div class="container bar__in">
+    <a class="bar__mark" href="#top" aria-label="卡尔德山谷半程马拉松，返回顶部">卡尔德山谷半马</a>
+    <form class="bar__find" role="search" action="#live" data-find>
+      <label class="visually-hidden" for="find">按参赛号或姓名查找跑者</label>
+      <input id="find" name="runner" type="search" placeholder="查找跑者：参赛号或姓名" autocomplete="off" enterkeyhint="search">
+    </form>
+    <nav class="bar__links" aria-label="页面导航">
+      <a href="#pace">配速规划</a>
+      <a href="#enter">立即报名</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-head">
+  <figure class="hero__photo" data-slot="hero" data-alt="比赛日清晨卡尔德山谷赛道上的跑者队列，从后方低机位拍摄">
+    <img src="photos/human-running-gait-terminal-swing-to-heel-strike-runner-with-1920.jpg" width="1920" height="1260" alt="穿压缩袜与竞速跑鞋的跑者双腿，正大步迈向赛道前方" style="object-position: 50% 70%" fetchpriority="high">
+  </figure>
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="container hero__in">
+    <h1 id="hero-head">奔跑在<br>卡尔德山谷</h1>
+    <p class="lead hero__lead">4 月 19 日周日开跑。全程芯片计时，分段成绩实时更新。</p>
+    <div class="hero__acts">
+      <a class="btn btn--primary" href="#enter">报名参赛，£34</a>
+      <a class="btn btn--ghost" href="#live">追踪跑者动态</a>
+    </div>
+  </div>
+</section>
+
+<section class="race" id="race" aria-labelledby="race-head">
+  <div class="container">
+    <h2 id="race-head" class="visually-hidden">赛事四项核心数据</h2>
+    <dl class="figs">
+      <div><dt>英里</dt><dd>13.1</dd></div>
+      <div><dt>公里</dt><dd>21.1</dd></div>
+      <div><dt>名额</dt><dd>1,800</dd></div>
+      <div><dt>报名费</dt><dd>£34</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="timing" id="timing" aria-labelledby="timing-head">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="timing-head">踏上计时毯，秒表即刻开启</h2>
+      <p class="lead">芯片精准感应，按你实际过线顺序记录净成绩。</p>
+    </div>
+    <ol class="stages">
+      <li><h3>佩戴计时芯片</h3><p>只记录你的真实时间，不被前方人潮拖慢。</p></li>
+      <li><h3>起点计时毯</h3><p>双脚跨过起跑线那一刻，计时开始。</p></li>
+      <li class="stages__live"><h3>分段实时发布</h3><p>每跑完一程，分段用时即刻上线。</p></li>
+      <li><h3>终点计时毯</h3><p>冲过终点线瞬间，定格你的完赛成绩。</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="valley" id="valley" aria-labelledby="valley-head">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="valley-head">山谷里的一个周日</h2>
+      <p class="lead">赛道穿行于西约克郡同名的卡尔德山谷之间。</p>
+    </div>
+    <figure class="valley__photo" data-slot="valley" data-alt="沿着卡尔德山谷蜿蜒攀升的宽阔赛道公路">
+      <img src="photos/2014-track-on-fremington-edge-1920.jpg" width="1920" height="1440" alt="一条沙土小径穿过石楠荒原与孤树，下方是绵延山谷" style="object-position: 50% 62%" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="pace" id="pace" aria-labelledby="pace-head">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="pace-head">按你的配速跑完每一英里</h2>
+      <p class="lead">设定目标完赛时间，自动拆解每一英里分段节点。</p>
+    </div>
+    <div class="planner" data-planner>
+      <div class="planner__time">
+        <label class="planner__label" for="finish">目标完赛时间</label>
+        <output class="fig planner__out" for="finish" id="finish-out">2:00:00</output>
+        <p class="planner__pace">每英里 <span class="fig" data-pace-mile>9:09</span>，每公里 <span class="fig" data-pace-km>5:41</span></p>
+      </div>
+      <div class="planner__range">
+        <input type="range" id="finish" name="finish" min="65" max="210" step="1" value="120" aria-valuetext="2 小时" aria-describedby="finish-ends">
+        <p class="planner__ends" id="finish-ends"><span class="fig">1:05</span><span class="fig">3:30</span></p>
+      </div>
+      <ol class="splits" aria-label="各英里累计用时">
+        <li><span>第 1 英里</span><span class="fig" data-mile="1">9:09</span></li>
+        <li><span>第 2 英里</span><span class="fig" data-mile="2">18:18</span></li>
+        <li><span>第 3 英里</span><span class="fig" data-mile="3">27:28</span></li>
+        <li><span>第 4 英里</span><span class="fig" data-mile="4">36:37</span></li>
+        <li><span>第 5 英里</span><span class="fig" data-mile="5">45:46</span></li>
+        <li><span>第 6 英里</span><span class="fig" data-mile="6">54:55</span></li>
+        <li><span>第 7 英里</span><span class="fig" data-mile="7">1:04:05</span></li>
+        <li><span>第 8 英里</span><span class="fig" data-mile="8">1:13:14</span></li>
+        <li><span>第 9 英里</span><span class="fig" data-mile="9">1:22:23</span></li>
+        <li><span>第 10 英里</span><span class="fig" data-mile="10">1:31:32</span></li>
+        <li><span>第 11 英里</span><span class="fig" data-mile="11">1:40:41</span></li>
+        <li><span>第 12 英里</span><span class="fig" data-mile="12">1:49:51</span></li>
+        <li><span>第 13 英里</span><span class="fig" data-mile="13">1:59:00</span></li>
+        <li class="splits__finish"><span>终点 · 13.1</span><span class="fig" data-mile="finish">2:00:00</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="live" id="live" aria-labelledby="live-head">
+  <div class="container">
+    <div class="split-head">
+      <h2 id="live-head">实时追踪 1,800 位跑者</h2>
+      <p class="lead">输入参赛号码或姓名即可查询。</p>
+    </div>
+    <div class="tracker" data-slot="tracker" data-alt="比赛日清晨的实时成绩面板，追踪单名跑者动态">
+      <div class="tracker__top">
+        <form class="tracker__find" role="search" data-endpoint="" data-tracker novalidate>
+          <label class="visually-hidden" for="runner">参赛号或姓名</label>
+          <input id="runner" name="runner" type="search" value="1042" autocomplete="off" enterkeyhint="search" aria-describedby="runner-help">
+          <button class="btn btn--secondary btn--s" type="submit">查询</button>
+          <p class="tracker__help" id="runner-help" aria-live="polite"></p>
+        </form>
+        <p class="tracker__status" role="status">进行中，20 秒前更新</p>
+      </div>
+      <div class="tracker__who">
+        <h3>示例跑者</h3>
+        <p>参赛号 <span class="fig">1042</span></p>
+      </div>
+      <dl class="tracker__figs">
+        <div><dt>已用时</dt><dd class="fig">1:02:14</dd></div>
+        <div><dt>第 7 英里分段</dt><dd class="fig">8:41</dd></div>
+        <div><dt>平均英里配速</dt><dd class="fig">8:53</dd></div>
+        <div class="tracker__proj"><dt>预计完赛</dt><dd class="fig">1:56:33</dd></div>
+      </dl>
+      <div class="course">
+        <p class="course__label">第 <span class="fig">7</span> / <span class="fig">13.1</span> 英里</p>
+        <div class="course__bar" role="img" aria-label="赛道进度：第 7 / 13.1 英里"><span class="course__done"></span></div>
+        <p class="course__ends" aria-hidden="true"><span>起点</span><span class="fig">5</span><span class="fig">10</span><span class="fig">13.1</span></p>
+      </div>
+      <table class="tracker__splits">
+        <caption class="visually-hidden">1042 号跑者最新分段成绩</caption>
+        <thead><tr><th scope="col">英里</th><th scope="col">分段用时</th><th scope="col">累计用时</th></tr></thead>
+        <tbody>
+          <tr><td class="fig">3</td><td class="fig">8:55</td><td class="fig">26:48</td></tr>
+          <tr><td class="fig">4</td><td class="fig">9:02</td><td class="fig">35:50</td></tr>
+          <tr><td class="fig">5</td><td class="fig">8:58</td><td class="fig">44:48</td></tr>
+          <tr><td class="fig">6</td><td class="fig">8:45</td><td class="fig">53:33</td></tr>
+          <tr class="is-latest"><td class="fig">7</td><td class="fig">8:41</td><td class="fig">1:02:14</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="enter" id="enter" aria-labelledby="enter-head">
+  <div class="container grid">
+    <figure class="enter__photo" data-slot="enter" data-alt="晨曦初现时站在卡尔德山谷山巅的跑者剪影">
+      <img src="photos/jogging-20210116-161032-1920.jpg" width="1920" height="1080" alt="微白晨空下山脊上一名独行跑者的剪影" style="object-position: 64% 50%" loading="lazy">
+    </figure>
+    <div class="enter__text">
+      <h2 id="enter-head">报名参赛，£34</h2>
+      <p class="lead">共 1,800 个席位，报满即止。</p>
+    <form class="entry" data-endpoint="" novalidate>
+      <div class="entry__field">
+        <label for="name">姓名</label>
+        <input id="name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="entry__field">
+        <label for="email">电子邮箱</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+      </div>
+      <div class="entry__field entry__field--wide">
+        <label for="target">预计完赛时间（选填）</label>
+        <select id="target" name="target">
+          <option value="">暂不确定</option>
+          <option>1:30 以内</option>
+          <option>1:30 至 2:00</option>
+          <option>2:00 至 2:30</option>
+          <option>2:30 以上</option>
+        </select>
+      </div>
+      <div class="entry__go">
+        <button class="btn btn--primary" type="submit">锁定参赛名额</button>
+        <p class="entry__help" id="entry-help" aria-live="polite"></p>
+      </div>
+    </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__line">起点计时毯见。</p>
+    <div class="foot__row">
+      <nav class="foot__links" aria-label="页脚导航">
+        <a href="#timing">芯片计时</a>
+        <a href="#pace">配速规划</a>
+        <a href="#live">追踪跑者</a>
+        <a href="#enter">报名参赛</a>
+      </nav>
+      <p class="foot__legal">卡尔德山谷半程马拉松</p>
+    </div>
+    <p class="foot__credits" data-credits>摄影：<a href="https://commons.wikimedia.org/wiki/File:Human_running_gait_-_terminal_swing_to_heel_strike_(runner_with_Asics_Metaspeed_Edge_Paris_-_2024_Ljubljana_Marathon).jpg">Petar Milošević</a>（CC BY-SA 4.0）、<a href="https://commons.wikimedia.org/wiki/File:Jogging_20210116_161032.jpg">Ka23 13</a>（CC BY-SA 4.0）、<a href="https://commons.wikimedia.org/wiki/File:2014_Track_on_Fremington_Edge.jpg">Kreuzschnabel</a>（CC BY-SA 3.0），均来自 Wikimedia Commons。</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const HALF = 13.1094, KM = 21.0975;
+  const fmt = (s) => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
+  const planner = document.querySelector('[data-planner]');
+  if (planner) {
+    const range = planner.querySelector('#finish'), out = planner.querySelector('#finish-out');
+    const update = () => {
+      const t = Number(range.value) * 60, pace = t / HALF;
+      out.textContent = fmt(t);
+      const h = Math.floor(range.value / 60), m = range.value % 60;
+      range.setAttribute('aria-valuetext', `${h} 小时${m ? ` ${m} 分钟` : ''}`);
+      planner.querySelector('[data-pace-mile]').textContent = fmt(pace);
+      planner.querySelector('[data-pace-km]').textContent = fmt(t / KM);
+      planner.querySelectorAll('[data-mile]').forEach((el) => { const n = el.dataset.mile; el.textContent = fmt(n === 'finish' ? t : Number(n) * pace); });
+    };
+    range.addEventListener('input', update);
+  }
+  const tracker = document.querySelector('[data-tracker]'), runner = document.querySelector('#runner');
+  const find = document.querySelector('[data-find]');
+  if (find && runner) find.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = find.querySelector('input').value.trim();
+    if (q) runner.value = q;
+    document.querySelector('#live').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    runner.focus({ preventScroll: true });
+  });
+  if (tracker) tracker.addEventListener('submit', (e) => {
+    e.preventDefault();
+    tracker.querySelector('[aria-live]').textContent = '实时成绩接口尚未接入：当前面板展示的是示例跑者数据。';
+  });
+  document.querySelectorAll('form.entry[data-endpoint]').forEach((form) => {
+    const help = form.querySelector('[aria-live]');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const bad = [...form.querySelectorAll('input[required]')].find((i) => !i.checkValidity());
+      form.querySelectorAll('input').forEach((i) => i.toggleAttribute('aria-invalid', !i.checkValidity()));
+      if (bad) { bad.setAttribute('aria-describedby', help.id); help.textContent = bad.type === 'email' ? '邮箱格式似乎不完整，请按 name@example.com 格式填写。' : '请填写将显示在成绩单上的真实姓名。'; bad.focus(); return; }
+      if (!form.dataset.endpoint) { help.textContent = '未能提交：报名通道尚未接入后台服务。'; return; }
+      fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+        .then((r) => { help.textContent = r.ok ? '已收到你的报名信息。' : '提交未成功，请稍后再试。'; })
+        .catch(() => { help.textContent = '提交未成功，请稍后再试。'; });
+    });
+  });
+})();
+</script>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

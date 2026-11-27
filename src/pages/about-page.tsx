@@ -1,24 +1,85 @@
+import { Link } from 'react-router'
 import { ExampleGallery } from '../components/example-gallery'
 import { Footer } from '../components/footer'
+import { GateScale } from '../components/gate-scale'
 import { MacroRail } from '../components/macro-rail'
-import { Reveal } from '../components/ui/reveal'
 import { SiteNav } from '../components/site-nav'
+import { Reveal } from '../components/ui/reveal'
+import { GENRE_FILTERS } from '../data/v2-home'
 import { useThemeAttr } from '../theme-attr'
 
 const SPEC = [
-  ['上游版本', 'Nutlope/hallmark v2.0.0', '50 套材质主题 · 三层关卡 · 755 张开源实拍'],
-  ['主题色值', 'references/themes/*.md', '50 套 OKLCH 纸墨信号、字体与圆角逐条同步'],
-  ['宏观结构', 'references/macrostructures.md', '21 种结构骨架 + 材质范围（Range）自由组合'],
-  ['三层关卡', 'references/gates.md', 'Floor 16 条硬底线 + Reflex 反射门 + Finish 检查'],
-  ['案例截图', 'docs/screenshots', '14 张高清样张，压成 webp 并留 jpg 兜底'],
-  ['技术栈', 'Vite 8 · React 19 · TS 7 · Tailwind 4', 'Motion 13，Bun 驱动依赖'],
-  ['字体矩阵', 'Fontsource + Google Fonts', '本地变量字体与 v2 主题按需字体并行加载'],
+  [
+    '上游版本',
+    'Nutlope/hallmark v2.7.0',
+    '50 套材质主题 · 4 大体裁 · 先设计后写码四步工作流',
+  ],
+  [
+    '中文主题站',
+    'public/themes-cn/<slug>/',
+    '50 套全屏独立中文交互站，1:1 承接上游结构、实拍摄影与交互装置，支持原版对照',
+  ],
+  [
+    '宏观结构',
+    '21 种宏观结构骨架',
+    '先依内容使命定版式骨架与叙事节奏，再匹配材质皮肤与字体矩阵',
+  ],
+  [
+    '质量关卡',
+    '三层关卡 + sloplint',
+    'Floor 16 条硬底线 + Reflex 反射门 + Finish 检查，8 宽度真机验证与独立上下文终审',
+  ],
+  [
+    '真实案例库',
+    'public/made/ · 21 套样站',
+    '14 套真实商业与独立项目案例 + 7 套核心主题样板 + 3 组裸奔对比',
+  ],
+  [
+    '自定义分支',
+    '/custom · OKLCH 调色台',
+    '需求超出 50 套目录时自动触发，实时推导纸墨强调色并导出 CSS 令牌',
+  ],
+  [
+    '技术栈',
+    'Vite 8 · React 19 · TS 7 · Tailwind 4',
+    'React Router 8 · Motion 13 · Bun 驱动构建与 Playwright 全站审计',
+  ],
 ]
 
+const WORKFLOW_STEPS = [
+  ['01', '先向你索要真实素材', '向用户索取真实产品截图、经营数字或开源实拍，拒绝编造假数据、假客户 Logo 墙或空洞渐变占位。'],
+  ['02', '50 套主题发牌或 Custom 定制', '按体裁与气质从 50 套纸墨字体配方中抽取三套不重复候选；若超出目录范围，则进入 Custom 从零计算色相。'],
+  ['03', '每次从零编排宏观骨架', '材质只决定纸张、墨色与字体，页面区块顺序、Hero 构图、导航与页脚形态均根据内容使命重新抽取。'],
+  ['04', '真机检验与独立上下文终审', '通过 sloplint --render 跑遍 8 个常见视口宽度排查溢出与对比度问题，再交由新上下文子代理冷静终审。'],
+]
+
+const GENRE_SAMPLES: Record<string, Array<{ id: string; label: string }>> = {
+  editorial: [
+    { id: 'editorial', label: 'Editorial · 编辑' },
+    { id: 'studio', label: 'Studio · 工作室' },
+    { id: 'atelier', label: 'Atelier · 工坊' },
+  ],
+  'modern-minimal': [
+    { id: 'cobalt', label: 'Cobalt · 钴蓝' },
+    { id: 'dusk', label: 'Dusk · 暮色' },
+    { id: 'dose', label: 'Dose · 剂量' },
+  ],
+  atmospheric: [
+    { id: 'refract', label: 'Refract · 折射' },
+    { id: 'ribbon', label: 'Ribbon · 丝带' },
+    { id: 'kiln', label: 'Kiln · 窑火' },
+  ],
+  playful: [
+    { id: 'hum', label: 'Hum · 嗡鸣' },
+    { id: 'arcade', label: 'Arcade · 街机' },
+    { id: 'sticker', label: 'Sticker · 贴纸' },
+  ],
+}
+
 /**
- * 关于页（02/24）：
- * 宏观结构采用 Long Document / Colophon（出版物末尾技术规格与版权页）。
- * 左侧为设计哲学论述与验收规范，右侧为等宽技术矩阵与统计总览，中间贯穿发丝分割线。
+ * 关于与结构页（Colophon / Architecture）：
+ * 同步至 Hallmark v2.7.0，完整呈现设计理念、四步工作流、7 项核心规格、
+ * 三层关卡刻度尺（GateScale）、21 种宏观结构导轨（MacroRail）及 21 套本地实景案例（ExampleGallery）。
  */
 export function AboutPage() {
   useThemeAttr('almanac')
@@ -32,21 +93,21 @@ export function AboutPage() {
         style={{ maxWidth: 'var(--page-max)' }}
       >
         <Reveal>
-          <div className="meta text-accent-line">Colophon · 出版版权页与技术规范</div>
+          <div className="meta text-accent-line">Colophon · v2.7.0 架构档案与技术规格</div>
           <h1
             className="display mt-2 text-ink"
             style={{
               fontSize: 'clamp(2.4rem, 5vw, 4rem)',
-              lineHeight: 1.06,
+              lineHeight: 1.08,
               letterSpacing: 'var(--hm-tracking-display)',
             }}
           >
-            关于这个站
+            关于与结构
           </h1>
         </Reveal>
 
         <div className="mt-14 grid gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* 左栏：哲学与验收 */}
+          {/* 左栏：理念、四步工作流与验收底线 */}
           <div
             className="lg:col-span-6 lg:border-r lg:pr-12"
             style={{ borderColor: 'var(--hm-rule)' }}
@@ -56,17 +117,21 @@ export function AboutPage() {
                 className="text-md text-ink-2"
                 style={{ lineHeight: 'var(--lh-relaxed)' }}
               >
-                这是一个用来展示 Hallmark v2 设计哲学的站。它没有把 50 套主题塞进一个下拉菜单里敷衍切换，
-                而是给每套材质都开了独立 URL：其中 20 套保留了深度定制的专属交互装置页，另外 30 套 v2 新增材质配齐了 OKLCH 令牌实验室与排印档案页。
+                这是同步自 <strong>Nutlope/hallmark v2.7.0</strong> 的中文展示站。我们没有把 50 套主题做成千篇一律的说明卡片，
+                而是将上游 50 个真实独立的主题站点完整引入 <code className="rounded bg-paper-3 px-1.5 py-0.5 font-mono text-xs text-ink">/themes/:id</code>，
+                在保留原本结构骨架、实拍摄影与全部交互装置的前提下，完成逐页中文排印与交互脚本汉化。
               </p>
               <p
                 className="mt-5 text-md text-ink-2"
                 style={{ lineHeight: 'var(--lh-relaxed)' }}
               >
-                每页换的不只是颜色。标题放在哪、正文怎么组织、分隔线用什么语言、
-                按钮怎么说话、导航和页脚长什么样，全都不同。每页还带一个只属于它的装置，
-                比如种苗目录用的是一条耐寒温度轴，孔版印刷展可以拖着看套印错位，
-                可变字体那一页拖滑块时字重和圆头半径会一起走。
+                每一页换掉的不止是皮肤：比如 Closewise 夜间银行对账控制台（<Link to="/themes/dusk" className="underline decoration-rule underline-offset-4 hover:text-accent-line">Dusk</Link>）、
+                Relay Webhook 类型流与事件重放面板（<Link to="/themes/cobalt" className="underline decoration-rule underline-offset-4 hover:text-accent-line">Cobalt</Link>）、
+                Tandem 可拨动 3D 周药盒（<Link to="/themes/dose" className="underline decoration-rule underline-offset-4 hover:text-accent-line">Dose</Link>）、
+                Lull 三路雨夜白噪音推子（<Link to="/themes/ribbon" className="underline decoration-rule underline-offset-4 hover:text-accent-line">Ribbon</Link>）、
+                Sprout 中文朗读拼词花园（<Link to="/themes/hum" className="underline decoration-rule underline-offset-4 hover:text-accent-line">Hum</Link>）
+                以及 Fieldbook 农场测绘账本（<Link to="/themes/furrow" className="underline decoration-rule underline-offset-4 hover:text-accent-line">Furrow</Link>），
+                右上与底部浮条还可随时对照官网英文原版。
               </p>
             </Reveal>
 
@@ -75,15 +140,33 @@ export function AboutPage() {
                 className="display text-ink"
                 style={{ fontSize: 'var(--text-xl)' }}
               >
-                为什么不做简单配色切换器
+                为什么先定骨架、再谈皮肤
               </h2>
               <p
                 className="mt-4 text-md text-ink-2"
                 style={{ lineHeight: 'var(--lh-relaxed)' }}
               >
-                切换器换的只有配色，结构没动，看不出 Hallmark 真正在做的事。
-                Hallmark 的区别是「两个需求长出两个完全不同的站点」，那就必须真的是两个站点。
+                只换颜色和字体的「换肤切换器」无法体现 Hallmark 的本质。同样套用 Kiln 窑火主题，陶艺夜校与器皿商店会长出截然不同的信息顺序；
+                同样用 Midnight 午夜，AI 视频切片工具与地下爵士俱乐部也是完全不同的网站形态。
               </p>
+              <ol className="mt-6 space-y-4">
+                {WORKFLOW_STEPS.map(([no, title, desc]) => (
+                  <li key={no} className="hairline flex gap-4 pt-4">
+                    <span className="font-mono text-xs font-bold text-accent-line shrink-0 pt-0.5">
+                      {no}
+                    </span>
+                    <div>
+                      <div className="text-sm font-semibold text-ink">{title}</div>
+                      <p
+                        className="mt-1 text-xs text-ink-2"
+                        style={{ lineHeight: 'var(--lh-relaxed)' }}
+                      >
+                        {desc}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
             </Reveal>
 
             <Reveal className="mt-12" delay={0.08}>
@@ -97,16 +180,21 @@ export function AboutPage() {
                 className="mt-4 text-md text-ink-2"
                 style={{ lineHeight: 'var(--lh-relaxed)' }}
               >
+                每次构建后都会执行{' '}
                 <code className="rounded bg-paper-3 px-1.5 py-0.5 font-mono text-xs text-ink">
-                  npm run verify
+                  bun run build
                 </code>{' '}
-                会启动真实环境将 53 条独立路由逐页跑一遍：WCAG 对比度、横向溢出、
-                控件折行、图片加载、控制台报错、单一 h1 语义层级，以及 reduced-motion 下的可访问性。
+                与{' '}
+                <code className="rounded bg-paper-3 px-1.5 py-0.5 font-mono text-xs text-ink">
+                  node .smoke/audit_full_site.mjs
+                </code>
+                ：在真实浏览器与四个视口宽度（320 / 375 / 768 / 1280px）下遍历全部 53 条站内路由，
+                并对全部 50 个独立中文主题站校验 <code className="rounded bg-paper-3 px-1 py-0.5 font-mono text-xs text-ink">zh-CN</code> 文本完整度、图片可用性、横向零溢出与零控制台报错。
               </p>
             </Reveal>
           </div>
 
-          {/* 右栏：技术规格表 */}
+          {/* 右栏：技术规格表、规模与四大体裁 */}
           <div className="lg:col-span-6">
             <Reveal delay={0.05}>
               <div className="meta text-muted">技术规格 · Spec Matrix</div>
@@ -121,7 +209,10 @@ export function AboutPage() {
                     </dt>
                     <dd>
                       <span className="block text-sm text-ink">{v}</span>
-                      <span className="mt-1 block text-xs text-muted" style={{ lineHeight: 'var(--lh-relaxed)' }}>
+                      <span
+                        className="mt-1 block text-xs text-muted"
+                        style={{ lineHeight: 'var(--lh-relaxed)' }}
+                      >
                         {d}
                       </span>
                     </dd>
@@ -131,23 +222,70 @@ export function AboutPage() {
             </Reveal>
 
             <Reveal className="mt-12" delay={0.08}>
-              <div className="meta text-muted">全站页面规模</div>
-              <div className="mt-4 flex flex-wrap items-baseline gap-x-8 gap-y-4">
+              <div className="meta text-muted">全站资源规模 · v2.7.0</div>
+              <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
                 {[
-                  ['20', '深度交互主题页'],
-                  ['30', 'v2 材质档案页'],
-                  ['3', '索引 / 关于 / Custom'],
+                  ['50', '独立中文主题站'],
+                  ['21', '本地案例 (/made/)'],
+                  ['21', '宏观结构骨架'],
+                  ['4', '核心体裁分类'],
                 ].map(([n, label]) => (
-                  <span key={label} className="flex items-baseline gap-2.5">
+                  <div key={label} className="flex flex-col">
                     <span className="display text-3xl font-semibold text-ink">
                       {n}
                     </span>
-                    <span className="text-xs text-muted">{label}</span>
-                  </span>
+                    <span className="mt-1 text-xs text-muted">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </Reveal>
+
+            <Reveal className="mt-12" delay={0.1}>
+              <div className="meta text-muted">四大体裁分布 · 按内容语境直达</div>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {GENRE_FILTERS.filter((g) => g.id !== 'all').map((g) => (
+                  <div
+                    key={g.id}
+                    className="rounded-lg p-3.5"
+                    style={{
+                      backgroundColor: 'var(--hm-paper-2)',
+                      border: 'var(--hm-rule-card) solid var(--hm-rule)',
+                    }}
+                  >
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="text-sm font-semibold text-ink">{g.label}</span>
+                      <span className="font-mono text-xs text-accent-line">{g.count} 套</span>
+                    </div>
+                    <div className="mt-2.5 flex flex-wrap gap-1.5">
+                      {(GENRE_SAMPLES[g.id] ?? []).map((item) => (
+                        <Link
+                          key={item.id}
+                          to={`/themes/${item.id}`}
+                          className="rounded border border-rule bg-paper px-2 py-0.5 font-mono text-[11px] text-ink-2 transition-colors hover:border-accent-line hover:text-ink"
+                        >
+                          {item.label}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             </Reveal>
           </div>
+        </div>
+
+        {/* 三层关卡刻度尺 */}
+        <div className="hairline mt-20 pt-20 sm:pt-24">
+          <div className="mb-8">
+            <div className="meta text-accent-line">Quality Gates · 三层防线与硬底线</div>
+            <h2
+              className="display mt-1 text-ink"
+              style={{ fontSize: 'var(--text-2xl)' }}
+            >
+              不依赖主观感觉的交付标准
+            </h2>
+          </div>
+          <GateScale />
         </div>
 
         <div className="hairline mt-20">

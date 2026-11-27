@@ -3,7 +3,7 @@ import { GENRE_FILTERS, THEME_GALLERY } from '../../data/v2-home'
 import type { GenreId } from '../../data/themes'
 
 type GenreFilter = 'all' | GenreId
-type PreviewSource = 'official' | 'cn'
+type PreviewSource = 'cn' | 'official'
 
 export function V2ThemeGallery({
   externalOpenSlug,
@@ -15,7 +15,7 @@ export function V2ThemeGallery({
   const [genre, setGenre] = useState<GenreFilter>('all')
   const [showAll, setShowAll] = useState(false)
   const [activeSlug, setActiveSlug] = useState<string | null>(null)
-  const [sourceMode, setSourceMode] = useState<PreviewSource>('official')
+  const [sourceMode, setSourceMode] = useState<PreviewSource>('cn')
   const [iframeLoading, setIframeLoading] = useState(false)
 
   const dlgRef = useRef<HTMLDialogElement>(null)
@@ -103,9 +103,9 @@ export function V2ThemeGallery({
   }, [])
 
   const iframeSrc = activeTheme
-    ? sourceMode === 'official'
-      ? `https://www.usehallmark.com/themes/${activeTheme.slug}/`
-      : `/themes/${activeTheme.slug}`
+    ? sourceMode === 'cn'
+      ? `/themes-cn/${activeTheme.slug}/index.html`
+      : `https://www.usehallmark.com/themes/${activeTheme.slug}/`
     : undefined
 
   return (
@@ -229,19 +229,6 @@ export function V2ThemeGallery({
                 <button
                   type="button"
                   className="pill"
-                  aria-pressed={sourceMode === 'official'}
-                  onClick={() => {
-                    if (sourceMode !== 'official') {
-                      setIframeLoading(true)
-                      setSourceMode('official')
-                    }
-                  }}
-                >
-                  官方实景
-                </button>
-                <button
-                  type="button"
-                  className="pill"
                   aria-pressed={sourceMode === 'cn'}
                   onClick={() => {
                     if (sourceMode !== 'cn') {
@@ -250,7 +237,20 @@ export function V2ThemeGallery({
                     }
                   }}
                 >
-                  中文交互页
+                  中文实景页
+                </button>
+                <button
+                  type="button"
+                  className="pill"
+                  aria-pressed={sourceMode === 'official'}
+                  onClick={() => {
+                    if (sourceMode !== 'official') {
+                      setIframeLoading(true)
+                      setSourceMode('official')
+                    }
+                  }}
+                >
+                  官方英文原版
                 </button>
               </div>
               <a

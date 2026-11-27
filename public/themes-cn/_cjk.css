@@ -1,0 +1,17 @@
+/* Hallmark 中文站：中文字体回退栈与排印微调 */
+:root {
+  --cjk-sans: "PingFang SC", "HarmonyOS Sans SC", "Source Han Sans SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  --cjk-serif: "Songti SC", "Source Han Serif SC", "Noto Serif SC", "SimSun", serif;
+}
+
+html[lang="zh-CN"] body {
+  word-break: normal;
+  overflow-wrap: break-word;
+  font-synthesis-weight: none;
+}
+
+html[lang="zh-CN"] h1,
+html[lang="zh-CN"] h2,
+html[lang="zh-CN"] h3 {
+  text-wrap: balance;
+}

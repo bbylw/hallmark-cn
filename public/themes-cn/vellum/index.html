@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fenwick and Daughters — 自 1921 年在约克烘焙的手工咖啡</title>
+<meta name="description" content="Fenwick and Daughters 每周在约克烘焙六款精品咖啡，提供 250 克单袋选购或周期订阅。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Grenze:wght@400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="mast">
+  <div class="container mast__bar">
+    <a class="mast__link" href="#week">本周豆单</a>
+    <a class="wordmark" href="#top" aria-label="Fenwick and Daughters，返回顶部">Fenwick and Daughters</a>
+    <a class="mast__link mast__link--end" href="#order">立即下单</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <figure class="hero__photo" data-slot="roaster" data-alt="约克烘豆机正在作业，新鲜烘焙的咖啡豆正倾入冷却盘">
+      <img src="photos/cooling-time-for-coffee-1920.jpg" width="1920" height="1348" fetchpriority="high"
+           alt="新鲜烘焙的咖啡豆正被搅拌桨扫过冷却盘">
+    </figure>
+    <div class="container hero__inner">
+      <div class="plate fibre">
+        <h1 id="hero-h">自 1921 年起<br>在约克烘焙</h1>
+        <p class="lead">每周六款鲜烘咖啡，250&nbsp;g 单袋零售，亦可按期订阅。</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#order">订购一袋</a>
+          <a class="btn" href="#week">查看本周六款</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="week" id="week" aria-labelledby="week-h">
+    <div class="container">
+      <div class="split week__head">
+        <h2 id="week-h">本周精选六款</h2>
+        <p class="lead">本周于约克新鲜烘焙。点选任意一行即可下单。</p>
+      </div>
+      <div class="ledger-wrap">
+        <table class="ledger">
+          <thead>
+            <tr><th scope="col" class="idx">编号</th><th scope="col">咖啡豆</th><th scope="col">处理法</th><th scope="col">烘焙度</th><th scope="col">适用冲煮</th><th scope="col" class="r"><span class="visually-hidden">订购</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="idx">1</td><th scope="row">耶加雪菲 · 埃塞俄比亚</th><td>水洗</td><td>浅烘</td><td>手冲滤泡</td><td class="r"><a class="pick" href="#order" data-coffee="1">订购<span class="visually-hidden"> 耶加雪菲 · 埃塞俄比亚</span></a></td></tr>
+            <tr><td class="idx">2</td><th scope="row">慧兰 · 哥伦比亚</th><td>水洗</td><td>中烘</td><td>手冲滤泡</td><td class="r"><a class="pick" href="#order" data-coffee="2">订购<span class="visually-hidden"> 慧兰 · 哥伦比亚</span></a></td></tr>
+            <tr><td class="idx">3</td><th scope="row">喜拉多 · 巴西</th><td>日晒</td><td>中烘</td><td>意式浓缩</td><td class="r"><a class="pick" href="#order" data-coffee="3">订购<span class="visually-hidden"> 喜拉多 · 巴西</span></a></td></tr>
+            <tr><td class="idx">4</td><th scope="row">安提瓜 · 危地马拉</th><td>水洗</td><td>中烘</td><td>手冲滤泡</td><td class="r"><a class="pick" href="#order" data-coffee="4">订购<span class="visually-hidden"> 安提瓜 · 危地马拉</span></a></td></tr>
+            <tr><td class="idx">5</td><th scope="row">基安布 · 肯尼亚</th><td>水洗</td><td>浅烘</td><td>手冲滤泡</td><td class="r"><a class="pick" href="#order" data-coffee="5">订购<span class="visually-hidden"> 基安布 · 肯尼亚</span></a></td></tr>
+            <tr><td class="idx">6</td><th scope="row">约克经典拼配</th><td>水洗与日晒拼配</td><td>深烘</td><td>意式浓缩</td><td class="r"><a class="pick" href="#order" data-coffee="6">订购<span class="visually-hidden"> 约克经典拼配</span></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="drum" aria-labelledby="drum-h">
+    <div class="container split drum__grid">
+      <figure class="photo drum__photo" data-slot="drum" data-alt="烘焙间隙的约克烘豆机，滚筒悬于冷却盘上方">
+        <img src="photos/coffee-roasting-machine-the-roastery-coaltown-coffee-ammanfo-1920.jpg" width="1920" height="2560" loading="lazy"
+             alt="铜质冷却盘上方的滚筒式咖啡烘焙机" style="object-position: 50% 62%">
+      </figure>
+      <div class="drum__text">
+        <h2 id="drum-h">每一袋，皆在约克入炉</h2>
+        <p class="lead">每周六款咖啡在此进出滚筒，随即装袋封存。</p>
+        <dl class="facts">
+          <div><dt>烘焙工坊</dt><dd>英国约克</dd></div>
+          <div><dt>始于</dt><dd>1921 年</dd></div>
+          <div><dt>每周供应</dt><dd>上方所列六款咖啡</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="ways band fibre" aria-labelledby="ways-h">
+    <div class="container">
+      <p class="statement">两种买法，装的都是同样的本周六款。</p>
+      <h2 id="ways-h" class="visually-hidden">购买方式</h2>
+      <ol class="ways__rows" role="list">
+        <li><h3 class="ways__title">单袋购买</h3><p>任选本周六款之一，买一袋、两袋或三袋都行。</p><a class="ways__go" href="#order" data-kind="bag">订购一袋</a></li>
+        <li><h3 class="ways__title">周期订阅</h3><p>同样的豆子，按你设定的节奏定期送达。</p><a class="ways__go" href="#order" data-kind="subscription">开启订阅</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="cup" id="cup" aria-labelledby="cup-h">
+    <div class="container">
+      <div class="split cup__head">
+        <h2 id="cup-h">从麻袋生豆到手中一杯</h2>
+        <p class="lead">生豆入炉，六款出锅，余下的冲煮交给你。</p>
+      </div>
+      <div class="split cup__pair">
+        <figure class="cup__a">
+          <div class="photo" data-slot="green" data-alt="烘焙前装在麻袋中的咖啡生豆">
+            <img src="photos/green-bean-coffee-1920.jpg" width="1920" height="1277" loading="lazy"
+                 alt="木桌上一只倾洒出咖啡生豆的粗麻袋" style="object-position: 55% 60%">
+          </div>
+          <figcaption>入炉前的咖啡生豆</figcaption>
+        </figure>
+        <figure class="cup__b">
+          <div class="photo" data-slot="cup" data-alt="本周咖啡冲煮出杯">
+            <img src="photos/espresso-coffee-pouring-from-retro-espresso-machine-1920.jpg" width="1920" height="2876" loading="lazy"
+                 alt="意式浓缩咖啡正从镀铬咖啡机注入两只玻璃杯" style="object-position: 50% 62%">
+          </div>
+          <figcaption>出炉后的杯中风味</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="order-band" id="order" aria-labelledby="order-h">
+    <div class="container">
+      <form class="split order" data-endpoint="" novalidate>
+        <div class="order__text">
+          <h2 id="order-h">选购本周豆单</h2>
+          <fieldset class="cells" data-group="coffee">
+            <legend>咖啡豆</legend>
+            <div class="cells__row cells__row--3">
+              <input type="radio" name="coffee" id="coffee-1" value="耶加雪菲 · 埃塞俄比亚" checked><label for="coffee-1"><span class="cells__no">1</span> 耶加雪菲</label>
+              <input type="radio" name="coffee" id="coffee-2" value="慧兰 · 哥伦比亚"><label for="coffee-2"><span class="cells__no">2</span> 慧兰</label>
+              <input type="radio" name="coffee" id="coffee-3" value="喜拉多 · 巴西"><label for="coffee-3"><span class="cells__no">3</span> 喜拉多</label>
+              <input type="radio" name="coffee" id="coffee-4" value="安提瓜 · 危地马拉"><label for="coffee-4"><span class="cells__no">4</span> 安提瓜</label>
+              <input type="radio" name="coffee" id="coffee-5" value="基安布 · 肯尼亚"><label for="coffee-5"><span class="cells__no">5</span> 基安布</label>
+              <input type="radio" name="coffee" id="coffee-6" value="约克经典拼配"><label for="coffee-6"><span class="cells__no">6</span> 约克拼配</label>
+            </div>
+          </fieldset>
+          <fieldset class="cells" data-group="kind">
+            <legend>购买方式</legend>
+            <div class="cells__row cells__row--2">
+              <input type="radio" name="kind" id="kind-bag" value="bag" checked><label for="kind-bag">单袋购买</label>
+              <input type="radio" name="kind" id="kind-sub" value="subscription"><label for="kind-sub">周期订阅</label>
+            </div>
+          </fieldset>
+          <div class="cells__pair">
+            <fieldset class="cells" data-group="bags">
+              <legend>每次袋数</legend>
+              <div class="cells__row cells__row--3">
+                <input type="radio" name="bags" id="bags-1" value="1" checked><label for="bags-1">1</label>
+                <input type="radio" name="bags" id="bags-2" value="2"><label for="bags-2">2</label>
+                <input type="radio" name="bags" id="bags-3" value="3"><label for="bags-3">3</label>
+              </div>
+            </fieldset>
+            <fieldset class="cells" data-group="often" disabled>
+              <legend>配送频率</legend>
+              <div class="cells__row cells__row--3">
+                <input type="radio" name="often" id="often-w" value="每周一次" checked><label for="often-w">每周</label>
+                <input type="radio" name="often" id="often-f" value="每两周一次"><label for="often-f">每两周</label>
+                <input type="radio" name="often" id="often-m" value="每月一次"><label for="often-m">每月</label>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <div class="order__sum">
+          <p class="order__label">订单明细</p>
+          <p class="tally" aria-live="polite"><span class="tally__g">250&nbsp;g</span> <span class="tally__of">· <span class="tally__coffee">耶加雪菲 · 埃塞俄比亚</span></span> <span class="tally__when">单次购买</span></p>
+          <dl class="order__terms">
+            <div><dt>规格</dt><dd>250&nbsp;g，约克烘焙</dd></div>
+            <div><dt>价格</dt><dd><span class="fill" data-fill="price">待定价格</span></dd></div>
+          </dl>
+          <button class="btn btn--on-field" type="submit">提交订单</button>
+          <p class="help" id="order-help" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<aside class="buybar" aria-label="快速下单" hidden>
+  <div class="container buybar__inner">
+    <p class="buybar__text"><span class="buybar__name">本周精选六款</span> <span class="buybar__terms">支持单袋购或周期订阅</span></p>
+    <a class="btn btn--primary" href="#order">订购一袋</a>
+  </div>
+</aside>
+
+<footer class="letter">
+  <div class="container letter__inner">
+    <p class="letter__sign">烘焙坊谨致谢忱，</p>
+    <p class="letter__name">Fenwick and Daughters</p>
+    <div class="letter__foot">
+      <nav class="letter__nav" aria-label="页脚导航">
+        <a href="#week">本周六款</a>
+        <a href="#cup">从麻袋到杯中</a>
+        <a href="#order">立即下单</a>
+      </nav>
+      <p class="legal">约克 · 始于 1921 年</p>
+      <p class="letter__credit" data-credits>摄影署名：<a href="https://commons.wikimedia.org/wiki/File:Cooling_time_for_coffee.jpg">Jameswasswa</a>（CC&nbsp;BY-SA&nbsp;4.0）、<a href="https://commons.wikimedia.org/wiki/File:Coffee_roasting_machine,_The_Roastery,_Coaltown_Coffee,_Ammanford,_Wales.jpg">Vouliagmeni</a>（CC&nbsp;BY-SA&nbsp;4.0）、<a href="https://commons.wikimedia.org/wiki/File:Green_Bean_Coffee.jpg">DeaPeaJay</a>（CC&nbsp;BY-SA&nbsp;2.0）、<a href="https://commons.wikimedia.org/wiki/File:Espresso_coffee_pouring_from_retro_espresso_machine.jpg">Shixart1985</a>（CC&nbsp;BY&nbsp;2.0），均来源 Wikimedia Commons。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+(() => {
+  const form = document.querySelector('form.order');
+  const often = form.querySelector('[data-group="often"]');
+  const g = form.querySelector('.tally__g'), when = form.querySelector('.tally__when'), coffee = form.querySelector('.tally__coffee');
+  const submit = form.querySelector('button[type="submit"]');
+  const tally = () => {
+    const sub = form.elements.kind.value === 'subscription';
+    often.disabled = !sub;
+    const grams = 250 * Number(form.elements.bags.value);
+    g.textContent = grams >= 1000 ? `${grams / 1000} kg` : `${grams} g`;
+    coffee.textContent = form.elements.coffee.value;
+    when.textContent = sub ? form.elements.often.value : '单次购买';
+    submit.textContent = sub ? '开启周期订阅' : '提交订单';
+  };
+  form.addEventListener('change', tally);
+  document.querySelectorAll('[data-kind]').forEach((a) => a.addEventListener('click', () => { form.elements.kind.value = a.dataset.kind; tally(); }));
+  document.querySelectorAll('[data-coffee]').forEach((a) => a.addEventListener('click', () => { form.elements.coffee.value = form.querySelector(`#coffee-${a.dataset.coffee}`).value; tally(); }));
+  tally();
+  const help = form.querySelector('#order-help');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.dataset.endpoint) { help.textContent = '暂未提交：订单系统尚未接入商店后台。'; return; }
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+      .then((r) => { help.textContent = r.ok ? '烘焙坊已收到您的订单。' : '提交未能成功，请稍后再试。'; })
+      .catch(() => { help.textContent = '提交未能成功，请稍后再试。'; });
+  });
+  const bar = document.querySelector('.buybar'), hero = document.querySelector('.hero'), order = document.getElementById('order');
+  if (bar && 'IntersectionObserver' in window) {
+    bar.hidden = false;
+    const seen = { hero: true, order: false };
+    const sync = () => bar.classList.toggle('is-up', !seen.hero && !seen.order);
+    new IntersectionObserver(([e]) => { seen.hero = e.isIntersecting; sync(); }).observe(hero);
+    new IntersectionObserver(([e]) => { seen.order = e.isIntersecting; sync(); }, { rootMargin: '0px 0px -20% 0px' }).observe(order);
+  }
+})();
+</script>
+</body>
+</html>

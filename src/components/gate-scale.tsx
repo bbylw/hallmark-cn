@@ -20,7 +20,7 @@ export function GateScale() {
   return (
     <div>
       <div className="meta flex items-baseline justify-between text-muted">
-        <span>检验关卡 · v2 三层体系</span>
+        <span>检验关卡 · v2.7.0 三层体系</span>
         <span>Floor 16 + Reflex / Finish ({totalGates})</span>
       </div>
 
@@ -127,7 +127,7 @@ export function GateScale() {
         className="mt-2.5 text-xs text-muted font-mono"
         style={{ lineHeight: 1.75 }}
       >
-        v2 将关卡分为 Floor（不可豁免）、Reflex（需说明理由才可放行）与 Finish 三层，通过 sloplint --render 八宽度实机验证。
+        v2.7.0 将关卡分为 Floor（不可豁免）、Reflex（需说明理由才可放行）与 Finish 三层，通过 sloplint --render 八宽度实机验证。
       </p>
     </div>
   )

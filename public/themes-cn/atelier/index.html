@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maison Orla · 根特手工香氛工作室</title>
+<meta name="description" content="Maison Orla 位于比利时根特，制作四款手工香氛，每款每批限量 300 瓶。周二至周六实行预约到访试香。">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=sentient@300,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<div class="air" aria-hidden="true"><canvas class="air__field" data-air></canvas></div>
+
+<header class="mast">
+  <div class="container mast__in">
+    <nav class="mast__start" aria-label="页面导航">
+      <ul>
+        <li><a href="#four">四款香氛</a></li>
+        <li><a href="#room">试香室</a></li>
+      </ul>
+    </nav>
+    <a class="wordmark" href="#top" aria-label="Maison Orla，返回顶部">Maison Orla</a>
+    <a class="btn btn--nav mast__end" href="#visit">预约到访</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title" data-air-zone>
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-title">四缕香气，制于根特。</h1>
+        <p class="lead">每款每批限量调配 300 瓶，仅限预约到访品闻。</p>
+        <div class="actions">
+          <a class="btn" href="#visit">预约到访</a>
+          <p class="actions__days">周二至周六</p>
+        </div>
+      </div>
+
+      <div class="hero__art">
+        <figure class="hero__print">
+          <div class="photo hero__photo" data-slot="hero" data-alt="工作室自然光下，置身石台或灰泥墙边的四款香水瓶之一">
+            <img src="photos/perfume-glass-bottle-1920.jpg" width="1920" height="1440" fetchpriority="high" style="object-position: 49% 62%"
+                 alt="一瓶带黑色瓶盖的罗纹玻璃香水瓶，静置于石灰水粉刷墙前的浅色木架上">
+          </div>
+          <figcaption class="edition">
+            <span class="edition__no" aria-hidden="true"><span class="edition__blank"></span>/300</span>
+            <span class="visually-hidden">同批次 300 瓶中的一瓶。</span>
+            <span class="edition__by">Maison Orla，根特</span>
+          </figcaption>
+        </figure>
+
+        <div class="fan" data-plume=".blotter__stain" data-plume-r="360" role="group" aria-label="置于试香纸上的四款香氛；任选其一，让香气漫入空气">
+          <button class="blotter" type="button" data-scent="1" aria-pressed="false" style="--i: 0">
+            <span class="blotter__paper"><span class="blotter__stain"></span><span class="blotter__name"><span class="blotter__no">No. 1</span>犬蔷薇</span></span>
+          </button>
+          <button class="blotter" type="button" data-scent="2" aria-pressed="false" style="--i: 1">
+            <span class="blotter__paper"><span class="blotter__stain"></span><span class="blotter__name"><span class="blotter__no">No. 2</span>迷迭香</span></span>
+          </button>
+          <button class="blotter" type="button" data-scent="3" aria-pressed="false" style="--i: 2">
+            <span class="blotter__paper"><span class="blotter__stain"></span><span class="blotter__name"><span class="blotter__no">No. 3</span>丁香</span></span>
+          </button>
+          <button class="blotter" type="button" data-scent="4" aria-pressed="false" style="--i: 3">
+            <span class="blotter__paper"><span class="blotter__stain"></span><span class="blotter__name"><span class="blotter__no">No. 4</span>尤加利</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="four" id="four" aria-labelledby="four-title" data-air-zone>
+    <div class="container">
+      <div class="head-split">
+        <h2 id="four-title">四款香氛</h2>
+        <p class="lead">一批一香，同炉共酿。预约到访，并列细品。</p>
+      </div>
+      <div class="switch" data-switch>
+        <div class="rack" data-plume="[aria-selected=&quot;true&quot;] .blotter__stain" data-plume-end="bottom" data-plume-r="240" data-plume-s="0.8" role="tablist" aria-label="四款香氛">
+          <button class="blotter blotter--tall" role="tab" id="t1" data-scent="1" aria-controls="s1" aria-selected="true">
+            <span class="blotter__paper"><span class="blotter__stain"></span><span class="blotter__name"><span class="blotter__no">No. 1</span>犬蔷薇</span></span>
+          </button>
+          <button class="blotter blotter--tall" role="tab" id="t2" data-scent="2" aria-controls="s2" aria-selected="false" tabindex="-1">
+            <span class="blotter__paper"><span class="blotter__stain"></span><span class="blotter__name"><span class="blotter__no">No. 2</span>迷迭香</span></span>
+          </button>
+          <button class="blotter blotter--tall" role="tab" id="t3" data-scent="3" aria-controls="s3" aria-selected="false" tabindex="-1">
+            <span class="blotter__paper"><span class="blotter__stain"></span><span class="blotter__name"><span class="blotter__no">No. 3</span>丁香</span></span>
+          </button>
+          <button class="blotter blotter--tall" role="tab" id="t4" data-scent="4" aria-controls="s4" aria-selected="false" tabindex="-1">
+            <span class="blotter__paper"><span class="blotter__stain"></span><span class="blotter__name"><span class="blotter__no">No. 4</span>尤加利</span></span>
+          </button>
+        </div>
+
+        <div class="scent" role="tabpanel" id="s1" aria-labelledby="t1">
+          <figure class="photo scent__photo" data-slot="scent-1" data-alt="第一款香氛或其原料在自然光下的静物">
+            <img src="photos/rosa-canina-focus-stacked-20220522-rm-123334-1920.jpg" width="1920" height="1440" loading="lazy" decoding="async" style="object-position: 50% 45%"
+                 alt="深绿背景下一朵单瓣淡粉犬蔷薇与金色花蕊">
+          </figure>
+          <div class="scent__text">
+            <p class="scent__no">No. 1</p>
+            <h3>犬蔷薇</h3>
+            <p>花瓣与青茎，克制而沉静。</p>
+            <a class="textlink" href="#visit">预约试香</a>
+          </div>
+        </div>
+
+        <div class="scent" role="tabpanel" id="s2" aria-labelledby="t2">
+          <figure class="photo scent__photo" data-slot="scent-2" data-alt="第二款香氛或其原料在自然光下的静物">
+            <img src="photos/rosemary-oil-in-a-bottle-and-rosemary-herb-1920.jpg" width="1920" height="1280" loading="lazy" decoding="async" style="object-position: 50% 60%"
+                 alt="木桌上迷迭香枝叶间一只未贴标的琥珀色滴管瓶">
+          </figure>
+          <div class="scent__text">
+            <p class="scent__no">No. 2</p>
+            <h3>迷迭香</h3>
+            <p>揉碎的草叶，佐以一丝木香。</p>
+            <a class="textlink" href="#visit">预约试香</a>
+          </div>
+        </div>
+
+        <div class="scent" role="tabpanel" id="s3" aria-labelledby="t3">
+          <figure class="photo scent__photo" data-slot="scent-3" data-alt="第三款香氛或其原料在自然光下的静物">
+            <img src="photos/gewuerze-004-2024-08-10-1920.jpg" width="1920" height="1295" loading="lazy" decoding="async" style="object-position: 50% 50%"
+                 alt="白底上散落的八角、肉桂卷与丁香">
+          </figure>
+          <div class="scent__text">
+            <p class="scent__no">No. 3</p>
+            <h3>丁香</h3>
+            <p>丁香与肉桂皮，干燥而温煦。</p>
+            <a class="textlink" href="#visit">预约试香</a>
+          </div>
+        </div>
+
+        <div class="scent" role="tabpanel" id="s4" aria-labelledby="t4">
+          <figure class="photo scent__photo" data-slot="scent-4" data-alt="第四款香氛或其原料在自然光下的静物">
+            <img src="photos/eucalypt-oils-1-1920.jpg" width="1920" height="1440" loading="lazy" decoding="async" style="object-position: 50% 58%"
+                 alt="白色工作台上一排盛着琥珀色与金色精油的高瘦玻璃量筒">
+          </figure>
+          <div class="scent__text">
+            <p class="scent__no">No. 4</p>
+            <h3>尤加利</h3>
+            <p>清冽叶片，覆于琥珀精油之上。</p>
+            <a class="textlink" href="#visit">预约试香</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="entry" aria-labelledby="entry-title">
+    <div class="container entry__grid">
+      <h2 id="entry-title" class="visually-hidden">批次制香方式</h2>
+      <p class="statement">每次仅调配三百瓶，献给不急着买香水的人。</p>
+      <div class="entry__foot">
+        <p class="edition edition--line" aria-hidden="true"><span class="edition__no"><span class="edition__blank"></span>/300</span><span class="edition__by">单一批次，单一香气</span></p>
+        <p class="dropcap">每一批次只做一款香氛，确保同批每一瓶气味别无二致。下一款香氛，须等工作台彻底净空后再行调配。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="room" id="room" aria-labelledby="room-title">
+    <div class="container room__grid">
+      <figure class="room__photo">
+        <div class="photo room__slot" data-slot="room" data-alt="自然光下的工作室试香间，访客在此坐下品闻四款香氛">
+          <img src="photos/lobby-lounge-of-amantaka-suite-amantaka-luxury-resort-hotel--1920.jpg" width="1920" height="1280" loading="lazy" decoding="async" style="object-position: 62% 66%"
+               alt="一间安静的室内，摆放着柚木躺椅、藤编扶手椅与高大的百叶门">
+        </div>
+        <figcaption class="label"><b>试香室</b>位于根特工作室</figcaption>
+      </figure>
+      <div class="room__text">
+        <h2 id="room-title">一间专为拣选而设的房间</h2>
+        <p class="lead">实行预约制，选香的时光里，整间屋子只属于你。</p>
+        <ol class="steps">
+          <li><h3>选定日期</h3><p>周二至周六，任选一日。</p></li>
+          <li><h3>静候回信</h3><p>确认邮件中会附上具体时段与街道地址。</p></li>
+          <li><h3>细品四款</h3><p>四香并置，无人催促，从容落定。</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="visit" id="visit" aria-labelledby="visit-title" data-air-zone>
+    <div class="container visit__grid">
+      <div class="visit__info">
+        <h2 id="visit-title">预约到访</h2>
+        <p class="lead">周二至周六接受预约，具体街道地址随回信附上。</p>
+        <table class="timetable">
+          <caption class="visually-hidden">可预约日期</caption>
+          <tbody>
+            <tr class="off"><th scope="row">周一</th><td>不开放</td></tr>
+            <tr data-row="Tuesday"><th scope="row">周二</th><td>预约到访</td></tr>
+            <tr data-row="Wednesday"><th scope="row">周三</th><td>预约到访</td></tr>
+            <tr data-row="Thursday"><th scope="row">周四</th><td>预约到访</td></tr>
+            <tr data-row="Friday"><th scope="row">周五</th><td>预约到访</td></tr>
+            <tr data-row="Saturday"><th scope="row">周六</th><td>预约到访</td></tr>
+            <tr class="off"><th scope="row">周日</th><td>不开放</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="invite">
+        <div class="invite__strips" data-plume=".blotter__stain" data-plume-r="260" data-plume-s="0.85" aria-hidden="true">
+          <span class="blotter blotter--strip" data-scent="1" style="--i: 0"><span class="blotter__paper"><span class="blotter__stain"></span></span></span>
+          <span class="blotter blotter--strip" data-scent="2" style="--i: 1"><span class="blotter__paper"><span class="blotter__stain"></span></span></span>
+          <span class="blotter blotter--strip" data-scent="3" style="--i: 2"><span class="blotter__paper"><span class="blotter__stain"></span></span></span>
+          <span class="blotter blotter--strip" data-scent="4" style="--i: 3"><span class="blotter__paper"><span class="blotter__stain"></span></span></span>
+        </div>
+        <form class="card" data-endpoint="" novalidate aria-labelledby="card-title">
+          <p class="card__house">Maison Orla</p>
+          <p class="card__title" id="card-title">一小时，与四款香气独处</p>
+
+          <fieldset class="days">
+            <legend>日期</legend>
+            <div class="days__row">
+              <input type="radio" name="day" id="day-tuesday" value="Tuesday" checked><label for="day-tuesday">周二<span class="visually-hidden">（星期二）</span></label>
+              <input type="radio" name="day" id="day-wednesday" value="Wednesday"><label for="day-wednesday">周三<span class="visually-hidden">（星期三）</span></label>
+              <input type="radio" name="day" id="day-thursday" value="Thursday"><label for="day-thursday">周四<span class="visually-hidden">（星期四）</span></label>
+              <input type="radio" name="day" id="day-friday" value="Friday"><label for="day-friday">周五<span class="visually-hidden">（星期五）</span></label>
+              <input type="radio" name="day" id="day-saturday" value="Saturday"><label for="day-saturday">周六<span class="visually-hidden">（星期六）</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="hours">
+            <legend>时段 <span class="hours__note">可选时段示例</span></legend>
+            <div class="hours__row">
+              <input type="radio" name="hour" id="h-1030" value="10:30"><label for="h-1030">10:30</label>
+              <input type="radio" name="hour" id="h-1200" value="12:00"><label for="h-1200">12:00</label>
+              <input type="radio" name="hour" id="h-1400" value="14:00" checked><label for="h-1400">14:00</label>
+              <input type="radio" name="hour" id="h-1530" value="15:30"><label for="h-1530">15:30</label>
+              <input type="radio" name="hour" id="h-1700" value="17:00"><label for="h-1700">17:00</label>
+            </div>
+          </fieldset>
+
+          <div class="lines">
+            <div class="line">
+              <label for="name">称呼</label>
+              <input id="name" name="name" type="text" autocomplete="name" required aria-required="true">
+            </div>
+            <div class="line">
+              <label for="email">邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-required="true">
+            </div>
+            <div class="line">
+              <label for="note">备注</label>
+              <input id="note" name="note" type="text" autocomplete="off" aria-describedby="note-hint"><span class="line__hint" id="note-hint">选填</span>
+            </div>
+          </div>
+
+          <div class="send">
+            <button class="btn" type="submit"><span>预约 <span data-day-out>周二</span> <span data-hour-out>14:00</span></span></button>
+            <p class="help" id="form-help" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p class="foot__line">四款香氛，与一段从容抉择的时光。</p>
+    <div class="foot__base">
+      <p class="foot__name">Maison Orla<br><span>手工香氛工作室，根特</span></p>
+      <nav aria-label="页脚导航">
+        <ul>
+          <li><a href="#four">四款香氛</a></li>
+          <li><a href="#room">试香室</a></li>
+          <li><a href="#visit">预约到访</a></li>
+        </ul>
+      </nav>
+      <p class="legal">© 2026 Maison Orla</p>
+    </div>
+    <p class="credits" data-credits>摄影署名：<a href="https://commons.wikimedia.org/wiki/File:Perfume_glass_bottle.jpg">Santeri Viinamäki</a>（CC BY-SA 4.0），<a href="https://commons.wikimedia.org/wiki/File:Rosa_canina_focus_stacked-20220522-RM-123334.jpg">Ermell</a>（CC BY-SA 4.0），<a href="https://commons.wikimedia.org/wiki/File:Rosemary_Oil_in_a_bottle_and_rosemary_herb.jpg">formulatehealth</a>（CC BY 2.0），<a href="https://commons.wikimedia.org/wiki/File:Gewuerze_004_2024_08_10.jpg">Friedrich Haag</a>（CC BY-SA 4.0），<a href="https://commons.wikimedia.org/wiki/File:Eucalypt_oils_1.jpg">Mx. Granger</a>（CC0），<a href="https://commons.wikimedia.org/wiki/File:Lobby_lounge_of_Amantaka_Suite_Amantaka_luxury_Resort_%26_Hotel_Luang_Prabang_Laos.jpg">Basile Morin</a>（CC BY-SA 4.0），均来自 Wikimedia Commons。</p>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="air.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>维修权联盟：供应零件，公开手册</title>
+  <meta name="description" content="向所有电子设备厂商提出的五项诉求，从最基础的两条开始：供应零件、公开手册。请在 3 月 12 日表决前加入联署。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="slab">
+    <div class="container slab__in">
+      <a class="wordmark" href="#top" aria-label="维修权联盟，返回顶部">维修权联盟</a>
+      <nav class="slab__nav" aria-label="页面导航">
+        <a class="slab__link" href="#demands">五项诉求</a>
+        <a class="slab__link" href="#vote">表决日程</a>
+        <a class="btn btn--primary btn--sm" href="#sign" data-focus="p-name">加入联署</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-head">
+      <div class="container hero__in">
+        <h1 class="display hero__head" id="hero-head"><span class="reveal" style="--i: 0">供应零件。</span><span class="reveal" style="--i: 1">公开维修<span class="hot">手册</span>。</span></h1>
+        <form class="pledge" id="sign" data-endpoint="" novalidate>
+          <h2 class="visually-hidden">签署请愿书</h2>
+          <p class="pledge__line">
+            <span aria-hidden="true">本人</span>
+            <label class="visually-hidden" for="p-name">你的名字</label>
+            <input class="pledge__name" id="p-name" name="name" type="text" autocomplete="name" required placeholder="你的名字"><span aria-hidden="true">，支持五项诉求。</span>
+          </p>
+          <div class="pledge__field">
+            <label for="p-email">电子邮箱</label>
+            <div class="pledge__row">
+              <input class="pledge__email" id="p-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+              <button class="btn btn--sign" type="submit">加入联署</button>
+            </div>
+            <p class="pledge__help" id="pledge-help" aria-live="polite">请愿书将于 3 月 12 日交付表决。</p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section class="demands" id="demands" aria-labelledby="demands-head">
+      <div class="container">
+        <div class="demands__head">
+          <h2 id="demands-head">五项诉求。</h2>
+          <p class="lead">面向所有制造我们手中机器的企业。</p>
+        </div>
+        <ol class="record">
+          <li class="record__row">
+            <span class="record__no" aria-hidden="true">1</span>
+            <h3 class="record__head">供应零件。</h3>
+            <p class="record__line">为人们已经拥有的设备提供替换零件。</p>
+          </li>
+          <li class="record__row">
+            <span class="record__no" aria-hidden="true">2</span>
+            <h3 class="record__head">公开手册。</h3>
+            <p class="record__line">公布如何拆解机器、定位故障与修复的指引。</p>
+          </li>
+          <li class="record__row record__row--open">
+            <span class="record__no" aria-hidden="true">3 至 5</span>
+            <p class="record__line"><span class="fill" data-fill="demands-3-5">第三、四、五项诉求，依联盟正式文本</span></p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="creed" aria-labelledby="creed-head">
+      <div class="container">
+        <h2 class="display creed__head" id="creed-head"><span>无零件。</span><span>无手册。</span><span>无维修。</span></h2>
+      </div>
+    </section>
+
+    <section class="board" aria-labelledby="board-head">
+      <div class="container board__head">
+        <h2 id="board-head">打开机器</h2>
+        <p class="lead">一枚备件、一份手册，就能让报废的主板重新运转。</p>
+      </div>
+      <figure class="photo board__photo" data-slot="board" data-alt="可替换为你自己的待修设备照片：拆开的手机、空焊盘的主板，或摆满备件的工作台">
+        <img src="photos/canoscan-5600f-main-pcb-top-view-1920.jpg" width="1920" height="1401" loading="lazy" decoding="async" style="object-position: 46% 52%"
+             alt="俯拍的扫描仪主板，芯片与电容排列整齐">
+      </figure>
+    </section>
+
+    <section class="vote" id="vote" aria-labelledby="vote-head">
+      <div class="container">
+        <h2 class="display vote__date" id="vote-head"><span>3月12日</span></h2>
+        <ol class="timeline">
+          <li class="is-now"><p class="timeline__when">截至目前</p><p class="timeline__what">每一个签名都会记入请愿书。</p></li>
+          <li><p class="timeline__when">3 月 12 日</p><p class="timeline__what">请愿书正式交付表决。</p></li>
+        </ol>
+        <div class="vote__acts">
+          <a class="btn btn--primary" href="#sign" data-focus="p-name">加入联署</a>
+          <button class="btn btn--secondary" type="button" data-copy>复制链接，转发扩散</button>
+        </div>
+        <p class="vote__help" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="mast">
+    <div class="container">
+      <p class="display mast__name" aria-hidden="true"><span>维修权联盟</span></p>
+      <div class="mast__row">
+        <nav class="mast__links" aria-label="页脚导航">
+          <a href="#demands">五项诉求</a>
+          <a href="#vote">3 月 12 日表决</a>
+          <a href="#sign">加入联署</a>
+        </nav>
+        <small>© 2026 维修权联盟</small>
+      </div>
+      <p class="mast__credits" data-credits>摄影：<a href="https://commons.wikimedia.org/wiki/File:CanoScan_5600F_main_PCB_top_view.jpg">Mister rf</a>（CC BY-SA 4.0），来自 Wikimedia Commons。</p>
+    </div>
+  </footer>
+
+  <script>
+document.querySelectorAll('[data-focus]').forEach((a) => a.addEventListener('click', () => { const t = document.getElementById(a.dataset.focus); if (t) setTimeout(() => t.focus({ preventScroll: true }), 300); }));
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  const out = b.closest('.container').querySelector('.vote__help');
+  try { await navigator.clipboard.writeText(location.href.split('#')[0]); out.textContent = '链接已复制，请转发给手头有待修设备的人。'; }
+  catch { out.textContent = '请复制此链接：' + location.href.split('#')[0]; }
+}));
+document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+  const help = form.querySelector('[aria-live]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('input[required]')].find((i) => !i.checkValidity());
+    form.querySelectorAll('input[required]').forEach((i) => i.toggleAttribute('aria-invalid', !i.checkValidity()));
+    if (bad) { bad.setAttribute('aria-describedby', help.id); help.textContent = bad.type === 'email' ? '邮箱格式似乎不完整，请按 name@example.com 格式填写。' : '请在横线上填写你的名字后再提交。'; bad.focus(); return; }
+    if (!form.dataset.endpoint) { help.textContent = '未发送任何数据：此表单尚未接入联署系统。'; return; }
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+      .then((r) => { help.textContent = r.ok ? '你的名字已加入联署名单。' : '提交未成功，请稍后再试。'; })
+      .catch(() => { help.textContent = '提交未成功，请稍后再试。'; });
+  });
+});
+  </script>
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

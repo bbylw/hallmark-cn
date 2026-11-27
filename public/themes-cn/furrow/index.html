@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldbook 田野手账 — 手机随手记的牧场台账</title>
+<meta name="description" content="Fieldbook 田野手账专为小型畜牧牧场打造：牲畜转群、用药与田间作业手机随手记录，随时可导出迎检，每座牧场每月 £12。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600&amp;family=Red+Hat+Text:wght@400;500&amp;family=Red+Hat+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js'); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { document.documentElement.classList.add('stage'); setTimeout(() => { if (!window.__fieldbookMap) document.documentElement.classList.remove('stage'); }, 2500); } let tick = 0; addEventListener('resize', () => document.documentElement.style.setProperty('--tick', String(tick ^= 1)));</script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="bar">
+  <div class="container bar__in">
+    <a class="wordmark" href="#top" aria-label="Fieldbook 田野手账，返回顶部">Fieldbook 田野账</a>
+    <nav class="bar__links" aria-label="页面导航"><a href="#book">总账本</a><a href="#day">单日记录</a><a href="#inspection">迎检导出</a><a href="#start">定价</a></nav>
+    <div class="bar__end">
+      <p class="bar__price">每座牧场每月 <span class="num">£12</span></p>
+      <a class="btn btn--sm" href="#start">开通牧场账本</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-head">
+    <div class="hero__ground" aria-hidden="true"><canvas class="hero__canvas"></canvas></div>
+    <canvas class="loupe" aria-hidden="true"></canvas>
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-head">牧场台账，栅栏边随手记好。</h1>
+        <p class="lead">转群、用药与田间作业，手机随时记录，迎检随时可查。</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#start">开通牧场账本</a>
+          <a class="btn" href="#book">查看账本</a>
+        </div>
+        <p class="hero__terms">每座牧场每月 <span class="num">£12</span>。</p>
+      </div>
+      <div class="hero__map" role="group" aria-label="示例牧场地图上的今日记录">
+        <div class="farm">
+          <svg class="route" viewBox="0 0 1250 1000" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <defs><mask id="route-draw" maskUnits="userSpaceOnUse" x="0" y="0" width="1250" height="1000"><path class="route__reveal" pathLength="1" d="M525 170 C 470 210 330 280 262 346 S 180 440 162 480"/></mask></defs>
+            <path class="route__line" mask="url(#route-draw)" d="M525 170 C 470 210 330 280 262 346 S 180 440 162 480"/>
+            <circle class="route__start" cx="525" cy="170" r="6"/>
+          </svg>
+          <button class="pin" type="button" data-entry="fld" style="--u: 0.47; --v: 0.44" aria-controls="entry" aria-pressed="false"><span class="pin__dot" aria-hidden="true"></span><span class="pin__tag"><span class="num">06:10</span> 田间作业</span></button>
+          <button class="pin" type="button" data-entry="med" style="--u: 0.31; --v: 0.69" aria-controls="entry" aria-pressed="false"><span class="pin__dot" aria-hidden="true"></span><span class="pin__tag"><span class="num">06:55</span> 用药记录</span></button>
+          <button class="pin is-on" type="button" data-entry="mov" style="--u: 0.13; --v: 0.48" aria-controls="entry" aria-pressed="true"><span class="pin__dot" aria-hidden="true"></span><span class="pin__tag"><span class="num">07:40</span> 牲畜转群</span></button>
+        </div>
+        <div class="entry hero__entry" id="entry" data-slot="demo-1" data-alt="点击牧场地图图钉展开的一条记录" data-keep>
+          <article class="entry__page" data-entry="mov" aria-label="07:40 牲畜转群示例">
+            <header class="entry__head"><span class="entry__kind"><i class="mark" data-kind="mov" aria-hidden="true"></i>牲畜转群</span><span class="entry__date num">10月8日 周四</span><time class="entry__time num" datetime="2026-10-08T07:40">07:40</time></header>
+            <dl class="entry__cells">
+              <div><dt>牲畜</dt><dd><span class="num">24</span> 只母羊</dd></div>
+              <div><dt>记录人</dt><dd>本人</dd></div>
+              <div><dt>转出</dt><dd>山坡草场</dd></div>
+              <div><dt>转入</dt><dd>宅旁围栏</dd></div>
+            </dl>
+          </article>
+          <article class="entry__page" data-entry="med" aria-label="06:55 用药记录示例" hidden>
+            <header class="entry__head"><span class="entry__kind"><i class="mark" data-kind="med" aria-hidden="true"></i>用药记录</span><span class="entry__date num">10月8日 周四</span><time class="entry__time num" datetime="2026-10-08T06:55">06:55</time></header>
+            <dl class="entry__cells">
+              <div><dt>个体</dt><dd>母羊 <span class="num">0417</span></dd></div>
+              <div><dt>剂量</dt><dd><span class="num">10</span> ml</dd></div>
+              <div><dt>药品</dt><dd>驱虫剂</dd></div>
+              <div><dt>批号</dt><dd class="num">B2241</dd></div>
+            </dl>
+          </article>
+          <article class="entry__page" data-entry="fld" aria-label="06:10 田间作业示例" hidden>
+            <header class="entry__head"><span class="entry__kind"><i class="mark" data-kind="fld" aria-hidden="true"></i>田间作业</span><span class="entry__date num">10月8日 周四</span><time class="entry__time num" datetime="2026-10-08T06:10">06:10</time></header>
+            <dl class="entry__cells">
+              <div><dt>地块</dt><dd>长亩地</dd></div>
+              <div><dt>面积</dt><dd><span class="num">3.6</span> 公顷</dd></div>
+              <div><dt>作业</dt><dd>镇压滚平</dd></div>
+              <div><dt>记录人</dt><dd>本人</dd></div>
+            </dl>
+          </article>
+          <div class="entry__foot">
+            <button class="entry__step entry__step--prev" type="button" aria-label="上一条较早记录" disabled></button>
+            <p class="entry__state"><i class="chip chip--ok" data-entry="mov">已入账</i><i class="chip chip--held" data-entry="med" hidden>休药期至 <span class="num">11月5日</span></i><i class="chip chip--ok" data-entry="fld" hidden>已入账</i></p>
+            <button class="entry__step entry__step--next" type="button" aria-label="下一条较晚记录" disabled></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book" aria-labelledby="book-head">
+    <div class="container">
+      <div class="sheet index" data-slot="demo-2" data-alt="您的牧场总账：转群、用药与田间作业按最新时间倒序排列">
+        <div class="index__top">
+          <div class="index__title">
+            <h2 id="book-head">牧场总账</h2>
+            <p class="index__farm">示例牧场，登记号 <span class="num">12/345/6789</span></p>
+          </div>
+          <div class="seg" role="group" aria-label="按台账类别筛选">
+            <button class="seg__tab" type="button" aria-pressed="true" data-log="all">全部记录</button>
+            <button class="seg__tab" type="button" aria-pressed="false" data-log="mov">牲畜转群</button>
+            <button class="seg__tab" type="button" aria-pressed="false" data-log="med">用药记录</button>
+            <button class="seg__tab" type="button" aria-pressed="false" data-log="fld">田间作业</button>
+          </div>
+        </div>
+        <table class="tbl">
+          <caption class="visually-hidden">牧场总账示例记录，按时间倒序排列</caption>
+          <thead><tr><th scope="col">日期</th><th scope="col">类别</th><th scope="col">记录详情</th><th scope="col" class="r">数量 / 面积</th><th scope="col">休药期</th><th scope="col">经手人</th></tr></thead>
+          <tbody>
+            <tr data-log="mov" class="is-lead"><td class="num">10/08 <span class="t">07:40</span></td><td><i class="chip chip--kind" data-kind="mov">转群</i></td><th scope="row">母羊群，山坡草场 → 宅旁围栏</th><td class="num r">24 只</td><td></td><td>本人</td></tr>
+            <tr data-log="med"><td class="num">10/08 <span class="t">06:55</span></td><td><i class="chip chip--kind" data-kind="med">用药</i></td><th scope="row">母羊 <span class="num">0417</span>，驱虫剂，批号 <span class="num">B2241</span></th><td class="num r">10 ml</td><td><i class="chip chip--held">至 <span class="num">11/05</span></i></td><td>本人</td></tr>
+            <tr data-log="fld"><td class="num">10/08 <span class="t">06:10</span></td><td><i class="chip chip--kind" data-kind="fld">田间</i></td><th scope="row">长亩地，镇压滚平</th><td class="num r">3.6 公顷</td><td></td><td>本人</td></tr>
+            <tr data-log="fld"><td class="num">10/06 <span class="t">10:00</span></td><td><i class="chip chip--kind" data-kind="fld">田间</i></td><th scope="row">山坡草场，割草修整</th><td class="num r">5.2 公顷</td><td></td><td>外包农机手</td></tr>
+            <tr data-log="mov"><td class="num">10/05 <span class="t">14:15</span></td><td><i class="chip chip--kind" data-kind="mov">转群</i></td><th scope="row">羔羊群，出栏送往交易市场</th><td class="num r">30 只</td><td></td><td>牧场帮工</td></tr>
+            <tr data-log="med"><td class="num">10/01 <span class="t">08:45</span></td><td><i class="chip chip--kind" data-kind="med">用药</i></td><th scope="row">羔羊群，疫苗接种，批号 <span class="num">V0918</span></th><td class="num r">每只 2 ml</td><td><i class="chip chip--ok">已过休药期</i></td><td>牧场帮工</td></tr>
+            <tr data-log="med"><td class="num">09/24 <span class="t">17:05</span></td><td><i class="chip chip--kind" data-kind="med">用药</i></td><th scope="row">种公羊 <span class="num">0033</span>，抗生素，批号 <span class="num">A7730</span></th><td class="num r">5 ml</td><td><i class="chip chip--held">至 <span class="num">10/22</span></i></td><td>兽医</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="field-band" id="field" aria-labelledby="field-head">
+    <div class="field-band__pic">
+      <figure class="field-band__photo" data-slot="photo-2" data-alt="您自己的草场、石墙与谷仓">
+        <img src="photos/2014-fields-swaledale-gunnerside-1920.jpg" width="1920" height="1440" loading="lazy" decoding="async" alt="绿色山谷草甸间点缀着干砌石墙与石砌牧场谷仓" style="object-position: 60% 62%">
+      </figure>
+      <div class="container field-band__in">
+        <h2 id="field-head">就在田间随手记，不用回家再补</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="day" aria-labelledby="day-head">
+    <div class="container">
+      <div class="day__head">
+        <h2 id="day-head">一日农事，按小时排布</h2>
+        <p class="day__date"><span class="num">10月8日</span> 星期四 · 示例牧场</p>
+      </div>
+      <div class="sched" role="table" aria-label="10月8日星期四按类别与时间排列的示例记录">
+        <div class="sched__scale" role="row" aria-hidden="true"><span class="sched__name"></span><span class="sched__hours"><span class="num" style="--t:0">05:00</span><span class="num" style="--t:2">07:00</span><span class="num" style="--t:4">09:00</span><span class="num" style="--t:6">11:00</span><span class="num" style="--t:8">13:00</span><span class="num" style="--t:10">15:00</span><span class="num" style="--t:12">17:00</span></span></div>
+        <div class="sched__row" role="row">
+          <span class="sched__name" role="rowheader">牲畜转群</span>
+          <span class="sched__track" role="cell">
+            <span data-kind="mov" class="ev" style="--t:2.67"><time class="num" datetime="2026-10-08T07:40">07:40</time><b>母羊转入宅旁围栏</b><small class="num">24 只</small></span>
+          </span>
+        </div>
+        <div class="sched__row" role="row">
+          <span class="sched__name" role="rowheader">用药记录</span>
+          <span class="sched__track" role="cell">
+            <span data-kind="med" class="ev ev--med" style="--t:1.92"><time class="num" datetime="2026-10-08T06:55">06:55</time><b>母羊 <span class="num">0417</span>，驱虫</b><small class="num">10 ml</small></span>
+          </span>
+        </div>
+        <div class="sched__row" role="row">
+          <span class="sched__name" role="rowheader">田间作业</span>
+          <span class="sched__track" role="cell">
+            <span data-kind="fld" class="ev" style="--t:1.17"><time class="num" datetime="2026-10-08T06:10">06:10</time><b>长亩地，镇压滚平</b><small class="num">3.6 公顷</small></span>
+            <span data-kind="fld" class="ev ev--last ev--end" style="--t:10.5"><time class="num" datetime="2026-10-08T15:30">15:30</time><b>高地牧场，耙地松土</b><small class="num">4.0 公顷</small></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="inspect" id="inspection" aria-labelledby="inspect-head">
+    <div class="container inspect__grid">
+      <div class="inspect__text">
+        <h2 id="inspect-head">迎检随时就绪</h2>
+        <p class="lead">检查官必查的三项核心台账，日常作业顺手记齐。</p>
+        <dl class="logs">
+          <div><dt><i class="mark" data-kind="mov" aria-hidden="true"></i>牲畜转群</dt><dd>每一笔进出牧场记录，头数清清楚楚。</dd></div>
+          <div><dt><i class="mark" data-kind="med" aria-hidden="true"></i>用药记录</dt><dd>每一次剂量、药品批号与休药期完整可溯。</dd></div>
+          <div><dt><i class="mark" data-kind="fld" aria-hidden="true"></i>田间作业</dt><dd>按地块归档，精确到公顷面积。</dd></div>
+        </dl>
+      </div>
+      <div class="grid-page">
+        <div class="entry entry--still inspect__entry" data-slot="demo-3" data-alt="包含批号与休药期的用药记录卡片" data-keep>
+          <article class="entry__page" aria-label="9月24日 17:05 用药记录示例">
+            <header class="entry__head"><span class="entry__kind"><i class="mark" data-kind="med" aria-hidden="true"></i>用药记录</span><span class="entry__date num">9月24日 周三</span><time class="entry__time num" datetime="2026-09-24T17:05">17:05</time></header>
+            <dl class="entry__cells entry__cells--six">
+              <div><dt>个体</dt><dd>种公羊 <span class="num">0033</span></dd></div>
+              <div><dt>剂量</dt><dd><span class="num">5</span> ml</dd></div>
+              <div><dt>药品</dt><dd>抗生素</dd></div>
+              <div><dt>批号</dt><dd class="num">A7730</dd></div>
+              <div><dt>休药期</dt><dd><span class="num">28</span> 天</dd></div>
+              <div><dt>执行人</dt><dd>兽医</dd></div>
+            </dl>
+            <p class="entry__state"><i class="chip chip--held">休药期至 <span class="num">10月22日</span></i></p>
+          </article>
+          <div class="entry__foot entry__foot--save"><span class="entry__save">存入牧场账本</span></div>
+        </div>
+        <figure class="doc" data-slot="demo-4" data-alt="折叠装订好的迎检导出台账单" data-keep>
+          <div class="doc__sheet">
+            <span class="doc__crease" style="top: 33.33%" aria-hidden="true"></span><span class="doc__crease" style="top: 66.67%" aria-hidden="true"></span>
+            <div class="doc__top">
+              <p class="doc__title">迎检台账导出单</p>
+              <p class="doc__farm">示例牧场，登记号 <span class="num">12/345/6789</span></p>
+            </div>
+            <p class="doc__sub">用药记录</p>
+            <table class="doc__tbl">
+              <caption class="visually-hidden">用药记录示例</caption>
+              <thead><tr><th scope="col">日期</th><th scope="col">个体</th><th scope="col">剂量</th><th scope="col">批号</th><th scope="col">停药达标</th></tr></thead>
+              <tbody>
+                <tr><td class="num">10/08</td><td class="num">母羊 0417</td><td class="num">10 ml</td><td class="num">B2241</td><td class="num">11/05</td></tr>
+                <tr><td class="num">10/01</td><td>羔羊群</td><td class="num">2 ml</td><td class="num">V0918</td><td class="num">10/01</td></tr>
+                <tr><td class="num">09/24</td><td class="num">公羊 0033</td><td class="num">5 ml</td><td class="num">A7730</td><td class="num">10/22</td></tr>
+              </tbody>
+            </table>
+            <p class="doc__sub">牲畜转群</p>
+            <table class="doc__tbl">
+              <caption class="visually-hidden">牲畜转群示例</caption>
+              <tbody>
+                <tr><td class="num">10/08</td><td>母羊，山坡草场 → 宅旁围栏</td><td class="num r">24</td></tr>
+              </tbody>
+            </table>
+            <p class="doc__sub">田间作业</p>
+            <table class="doc__tbl">
+              <caption class="visually-hidden">田间作业示例</caption>
+              <tbody>
+                <tr><td class="num">10/08</td><td>长亩地，镇压滚平</td><td class="num r">3.6 公顷</td></tr>
+                <tr><td class="num">10/06</td><td>山坡草场，割草修整</td><td class="num r">5.2 公顷</td></tr>
+              </tbody>
+            </table>
+            <p class="doc__foot"><i class="chip chip--ok">已达迎检标准</i><span class="num">10月08日 08:02</span></p>
+          </div>
+          <figcaption class="visually-hidden">导出的迎检台账：包含示例牧场的用药、转群与田间作业记录。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band offer" id="start" aria-labelledby="start-head">
+    <canvas class="band__map" aria-hidden="true"></canvas>
+    <div class="container band__grid">
+      <div class="band__text">
+        <h2 id="start-head">单一透明定价，账本全功能</h2>
+        <p class="lead">按牧场计费，从每天清晨第一桩农事起为您记录。</p>
+      </div>
+      <p class="band__pin" aria-hidden="true"><span class="pin__dot"></span><span class="pin__tag">记下您的第一条</span></p>
+      <div class="sheet offer__sheet">
+        <div class="offer__bill">
+        <ol class="bill">
+          <li><span>牲畜转群台账</span><span>已包含</span></li>
+          <li><span>用药与休药期台账</span><span>已包含</span></li>
+          <li><span>田间作业台账</span><span>已包含</span></li>
+          <li><span>一键导出迎检清单</span><span>已包含</span></li>
+        </ol>
+        <div class="offer__foot">
+          <p class="offer__price"><b>£12</b><span>每月 / 每座牧场</span></p>
+        </div>
+        </div>
+      <form class="open" data-endpoint="" novalidate aria-labelledby="open-head">
+        <p class="open__head" id="open-head">开通您的牧场账本</p>
+        <div class="field"><label for="farm">牧场名称</label><input id="farm" name="farm" type="text" autocomplete="organization" required></div>
+        <div class="field"><label for="cph">牧场登记号</label><input class="num" id="cph" name="cph" type="text" inputmode="numeric" placeholder="12/345/6789" pattern="[0-9]{2}/[0-9]{3}/[0-9]{4}" required></div>
+        <div class="field"><label for="email">电子邮箱</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+        <button class="btn btn--primary" type="submit">开通牧场账本</button>
+        <p class="open__help" id="open-help" aria-live="polite"></p>
+      </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="close">
+  <div class="container">
+    <p class="close__line">人还没进屋，今日台账已记齐。</p>
+    <div class="close__row">
+      <nav class="close__links" aria-label="页脚导航"><a href="#book">总账本</a><a href="#day">单日记录</a><a href="#inspection">迎检导出</a><a href="#start">定价</a></nav>
+      <p class="close__legal">© 2026 Fieldbook 田野手账 · 专为小型畜牧牧场打造。</p>
+    </div>
+    <p class="close__credits" data-credits>摄影署名：<a href="https://commons.wikimedia.org/wiki/File:Swaledale_Sheep,_Lake_District,_England_-_June_2009.jpg">Diliff</a> (CC BY-SA 3.0)、<a href="https://commons.wikimedia.org/wiki/File:2014_Fields_Swaledale_Gunnerside.jpg">Kreuzschnabel</a> (CC BY-SA 3.0)，均源自维基共享资源（Wikimedia Commons）。</p>
+  </div>
+</footer>
+
+<script src="map.js" defer></script>
+<script>
+window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+  const help = form.querySelector('[aria-live]');
+  const say = { farm: '请填写您的牧场名称。', cph: '请按 12/345/6789 格式填写牧场登记号。', email: '邮箱格式似乎有误，请按 name@example.com 格式填写。' };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const bad = [...form.querySelectorAll('input')].filter((i) => { const ok = i.checkValidity(); i.toggleAttribute('aria-invalid', !ok); if (!ok) i.setAttribute('aria-describedby', help.id); else i.removeAttribute('aria-describedby'); return !ok; });
+    if (bad.length) { help.textContent = say[bad[0].name]; bad[0].focus(); return; }
+    if (!form.dataset.endpoint) { help.textContent = '未发送：当前表单暂未接入提交接口。'; return; }
+  });
+});
+(() => {
+  const btns = [...document.querySelectorAll('[data-log][aria-pressed]')];
+  const rows = [...document.querySelectorAll('tr[data-log]')];
+  btns.forEach((b) => b.addEventListener('click', () => {
+    btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    rows.forEach((r) => { r.hidden = b.dataset.log !== 'all' && r.dataset.log !== b.dataset.log; });
+  }));
+})();
+</script>
+</body>
+</html>

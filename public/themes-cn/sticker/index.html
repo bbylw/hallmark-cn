@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pip and Pocket：五枚模切贴纸，每包六镑</title>
+  <meta name="description" content="Pip and Pocket 是一家两人贴纸工作室，专售模切乙烯基贴纸，五枚一包 6 英镑，满 20 英镑免运费。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Sofia+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+
+  <header class="slab">
+    <div class="container slab__in">
+      <a class="wordmark" href="#top" aria-label="Pip and Pocket，首页">Pip and Pocket</a>
+      <nav class="slab__links" aria-label="主导航">
+        <a href="#pack">套装一览</a>
+        <a href="#how">下单流程</a>
+        <a class="basket" href="#order"><span>购物袋</span> <b role="status" aria-live="polite" id="basket-count">0</b></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-head">
+      <div class="container hero__grid">
+        <figure class="hero__figure">
+          <div class="diecut hero__photo" data-slot="hero" data-alt="你自己的 Pip and Pocket 贴纸实拍，或贴满贴纸的笔记本电脑顶盖，在自然光下拍摄">
+            <img src="photos/abziehen-der-r-ckseite-eines-geschlitzten-Stickers-1920.jpg" width="4000" height="3000" fetchpriority="high" alt="双手正撕开一张白色模切贴纸的背纸" style="object-position: 45% 45%">
+          </div>
+          <span class="tag tag--price" aria-hidden="true">5枚 £6</span>
+        </figure>
+        <div class="hero__text">
+          <h1 id="hero-head">五枚<span class="nb">模切</span>贴纸，六镑一包。</h1>
+          <p class="lead">来自两人独立工作室的乙烯基贴纸，整包发售。</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#order">选购贴纸包</a>
+            <a class="btn" href="#how">下单流程</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pack" id="pack" aria-labelledby="pack-head">
+      <div class="container">
+        <div class="split-head">
+          <h2 id="pack-head">一包里有什么。</h2>
+          <p class="split-head__line">五枚独立模切贴纸，撕下即贴。</p>
+        </div>
+        <ul class="bento" role="list">
+          <li class="fact fact--lead">
+            <p class="fact__big" aria-hidden="true">5</p>
+            <p class="fact__name">枚入一包</p>
+            <p class="fact__line">五枚全套一口价。</p>
+          </li>
+          <li class="fact fact--lime">
+            <p class="fact__word">模切</p>
+            <p class="fact__line">每枚沿图案轮廓独立裁切，绝非方框敷衍。</p>
+          </li>
+          <li class="fact fact--ink">
+            <p class="fact__word">乙烯基</p>
+            <p class="fact__line">一撕一贴，压平服帖。</p>
+          </li>
+          <li class="fact fact--white">
+            <p class="fact__word">£6</p>
+            <p class="fact__line">均一价，每包六镑。</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="studio" aria-labelledby="studio-head">
+      <div class="container studio__in">
+        <h2 id="studio-head" class="statement">每一包贴纸，都由我们两人亲手出品。</h2>
+        <span class="tag tag--mark studio__tag" aria-hidden="true">两人独立工作室</span>
+      </div>
+    </section>
+
+    <section class="how" id="how" aria-labelledby="how-head">
+      <div class="container">
+        <div class="split-head">
+          <h2 id="how-head">下单只需三步。</h2>
+          <p class="split-head__line">从挑选到收货，简简单单。</p>
+        </div>
+        <ol class="steps" role="list">
+          <li class="step"><span class="step__n" aria-hidden="true">1</span><h3>挑选包数</h3><p>在下方柜台添加包数，每包内含五枚贴纸。</p></li>
+          <li class="step"><span class="step__n" aria-hidden="true">2</span><h3>凑满 £20</h3><p>订单满二十英镑，邮费我们全包。</p></li>
+          <li class="step"><span class="step__n" aria-hidden="true">3</span><h3>我们寄出</h3><p>由我们其中一人亲手清点、封装并寄出。</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="order" id="order" aria-labelledby="order-head">
+      <div class="container order__grid">
+        <div class="order__text">
+          <h2 id="order-head">四包起即可免邮。</h2>
+          <table class="ladder">
+            <caption class="visually-hidden">不同包数的价格阶梯</caption>
+            <thead><tr><th scope="col">包数</th><th scope="col">贴纸数</th><th scope="col">总价</th></tr></thead>
+            <tbody>
+              <tr data-row="1"><th scope="row">1</th><td>5</td><td class="ladder__price">£6</td></tr>
+              <tr data-row="2"><th scope="row">2</th><td>10</td><td class="ladder__price">£12</td></tr>
+              <tr data-row="3"><th scope="row">3</th><td>15</td><td class="ladder__price">£18</td></tr>
+              <tr data-row="4"><th scope="row">4</th><td>20</td><td class="ladder__price">£24 <span class="ladder__free">免邮</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <form class="counter diecut" data-endpoint="" novalidate aria-labelledby="order-head">
+          <div class="counter__row">
+            <span class="counter__label" id="packs-label">购买包数</span>
+            <div class="stepper" role="group" aria-labelledby="packs-label">
+              <button class="stepper__btn" type="button" data-step="-1" aria-label="减少一包">&minus;</button>
+              <output class="stepper__value" id="packs" aria-live="polite">0</output>
+              <button class="stepper__btn" type="button" data-step="1" aria-label="增加一包">+</button>
+            </div>
+          </div>
+          <p class="counter__total"><span id="total">£0</span><small id="count">0 枚贴纸</small></p>
+          <div class="meter" role="img" aria-label="当前订单金额与 £20 免邮门槛对比">
+            <span class="meter__fill" id="meter-fill" style="--fill: 0"></span>
+            <span class="meter__mark">免邮</span>
+          </div>
+          <p class="counter__note" id="note" aria-live="polite">买满四包即可免邮。</p>
+          <button class="btn btn--primary" type="submit" aria-disabled="true">去结算</button>
+          <p class="counter__help" id="order-help" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="close">
+    <div class="container">
+      <p class="close__line">感谢支持小众独立创作。</p>
+      <p class="close__sign"><a class="close__mark" href="#top" aria-label="Pip and Pocket，返回顶部">Pip and Pocket</a></p>
+      <div class="close__row">
+        <nav class="close__links" aria-label="页脚导航">
+          <a href="#pack">套装一览</a>
+          <a href="#how">下单流程</a>
+          <a href="#order">立即下单</a>
+        </nav>
+        <small>© 2026 Pip and Pocket</small>
+      </div>
+      <p class="close__credits" data-credits>摄影署名：<a href="https://commons.wikimedia.org/wiki/File:Abziehen_der_R%C3%BCckseite_eines_geschlitzten_Stickers.jpg">.viviwords</a> <span>（CC0）</span>，源自 Wikimedia Commons。</p>
+    </div>
+  </footer>
+
+  <script>
+(() => {
+  const PRICE = 6, FREE = 20;
+  const $ = (id) => document.getElementById(id);
+  const packs = $('packs'), total = $('total'), count = $('count'), note = $('note'), fill = $('meter-fill'), basket = $('basket-count');
+  const form = document.querySelector('form.counter'), submit = form.querySelector('[type="submit"]'), help = $('order-help');
+  const rows = document.querySelectorAll('.ladder tbody tr');
+  let n = 0;
+  const render = () => {
+    const sum = n * PRICE, short = Math.ceil((FREE - sum) / PRICE);
+    packs.textContent = n; basket.textContent = n; total.textContent = '£' + sum; count.textContent = (n * 5) + ' 枚贴纸';
+    fill.style.setProperty('--fill', Math.min(sum / FREE, 1).toFixed(3));
+    note.textContent = n === 0 ? '买满四包即可免邮。' : sum >= FREE ? '已享免邮。' : '再加 ' + short + ' 包即可免邮。';
+    rows.forEach((r) => r.classList.toggle('is-on', Number(r.dataset.row) === Math.min(n, 4)));
+    submit.setAttribute('aria-disabled', String(n === 0));
+    if (n > 0) help.textContent = '';
+  };
+  document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { n = Math.min(20, Math.max(0, n + Number(b.dataset.step))); render(); }));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (n === 0) { help.textContent = '请先点加号添加贴纸包。'; return; }
+    help.textContent = form.dataset.endpoint ? '' : '暂未提交：当前演示版本尚未接入结算系统。';
+  });
+  render();
+})();
+  </script>
+
+  <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

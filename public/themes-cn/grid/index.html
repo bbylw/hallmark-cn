@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kessler 档案馆 — 七十年瑞士海报在线索引</title>
+<meta name="description" content="Kessler 档案馆在线索引收录 1920 至 1990 年间 9,400 张瑞士海报，支持按设计师、年份与印刷厂检索。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;700&family=Radio+Canada:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="top" id="top">
+  <div class="container top__in">
+    <a class="wordmark" href="#top" aria-label="Kessler 档案馆首页"><span class="wordmark__a">Kessler</span> <span class="wordmark__b">档案馆</span></a>
+    <nav class="top__links" aria-label="索引入口">
+      <a href="#designers">设计师</a>
+      <a href="#years">年份</a>
+      <a href="#printers">印刷厂</a>
+      <a href="#search">检索</a>
+    </nav>
+    <details class="menu">
+      <summary>目录</summary>
+      <nav aria-label="移动端索引入口">
+        <a href="#designers">设计师</a>
+        <a href="#years">年份</a>
+        <a href="#printers">印刷厂</a>
+        <a href="#search">检索</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="container hero__in">
+      <div class="hero__type">
+        <h1 id="hero-h" class="hero__head">七十年瑞士海报</h1>
+        <div class="hero__knock" aria-hidden="true">七十年瑞士海报</div>
+      </div>
+      <div class="hero__foot">
+        <p class="lead">Kessler 档案馆在线索引：按设计师、年份或印刷厂检索馆藏。</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#search">检索索引</a>
+          <a class="btn btn--secondary" href="#designers">设计师 A–Z</a>
+        </div>
+      </div>
+      <figure class="hero__figure"><p class="figure">9,400</p><figcaption>张馆藏海报，一物一档</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="statement" aria-label="索引编目方式">
+    <div class="container">
+      <p class="statement__text">每张海报均按三种维度编目：绘制它的<a href="#designers">设计师</a>、张贴它的<a href="#years">年份</a>，以及印制它的<a href="#printers">印刷厂</a>。</p>
+    </div>
+  </section>
+
+  <section class="designers" id="designers" aria-labelledby="designers-h">
+    <div class="container">
+      <div class="head head--split head--late">
+        <h2 id="designers-h">设计师 A–Z</h2>
+        <p class="lead">点选首字母，检索所有以该字母开头的姓氏。</p>
+      </div>
+      <div class="az">
+        <div class="az__letters" role="group" aria-label="姓氏首字母">
+          <button type="button" data-letter="A">A</button><button type="button" data-letter="B">B</button><button type="button" data-letter="C">C</button><button type="button" data-letter="D">D</button><button type="button" data-letter="E">E</button><button type="button" data-letter="F">F</button><button type="button" data-letter="G">G</button><button type="button" data-letter="H">H</button><button type="button" data-letter="I">I</button><button type="button" data-letter="J">J</button><button type="button" data-letter="K" aria-pressed="true">K</button><button type="button" data-letter="L">L</button><button type="button" data-letter="M">M</button><button type="button" data-letter="N">N</button><button type="button" data-letter="O">O</button><button type="button" data-letter="P">P</button><button type="button" data-letter="Q">Q</button><button type="button" data-letter="R">R</button><button type="button" data-letter="S">S</button><button type="button" data-letter="T">T</button><button type="button" data-letter="U">U</button><button type="button" data-letter="V">V</button><button type="button" data-letter="W">W</button><button type="button" data-letter="X">X</button><button type="button" data-letter="Y">Y</button><button type="button" data-letter="Z">Z</button>
+        </div>
+        <div class="az__pick" aria-live="polite">
+          <p class="az__glyph" aria-hidden="true">K</p>
+          <a class="btn btn--secondary az__go" href="#search" data-prefill="designer" data-value="K"><span>检索 <span class="az__l">K</span> 开头姓氏</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="years field--mark" id="years" aria-labelledby="years-h">
+    <div class="container years__in">
+      <div class="head years__head">
+        <h2 id="years-h">1920 至 1990，任选一年</h2>
+        <p class="lead">拖动滑块选定年份，查看当年全部馆藏海报。</p>
+        <a class="btn btn--primary years__go" href="#search" data-prefill="year" data-value="1957"><span>查看 <span class="years__y">1957</span> 年海报</span></a>
+      </div>
+      <output class="years__value figure" for="year-range" aria-live="polite">1957</output>
+      <div class="years__scale">
+        <label class="visually-hidden" for="year-range">年份</label>
+        <input id="year-range" type="range" min="1920" max="1990" step="1" value="1957">
+        <div class="years__decades" role="group" aria-label="跳转至年代">
+          <button type="button" data-year="1920">1920</button>
+          <button type="button" data-year="1930">1930</button>
+          <button type="button" data-year="1940">1940</button>
+          <button type="button" data-year="1950" aria-pressed="true">1950</button>
+          <button type="button" data-year="1960">1960</button>
+          <button type="button" data-year="1970">1970</button>
+          <button type="button" data-year="1980">1980</button>
+          <button type="button" data-year="1990">1990</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="printers" id="printers" aria-labelledby="printers-h">
+    <div class="container printers__grid">
+      <figure class="printers__fig">
+        <div class="photo" data-slot="press" data-alt="Kessler 档案馆馆藏印张或均匀光照下平拍的活字版模">
+          <img src="photos/wood-type-close-up-1920.jpg" width="1920" height="1280" loading="lazy" alt="反字排版的古老木刻凸版活字特写" style="object-position: 46% 48%">
+        </div>
+      </figure>
+      <div class="printers__text">
+        <h2 id="printers-h">按承印工坊检索</h2>
+        <p class="lead">追踪同一家印刷厂跨越七十年的印品脉络。</p>
+        <form class="inline-form" data-endpoint="" data-jump="printer" novalidate>
+          <label for="q-printer-quick">印刷厂</label>
+          <div class="inline-form__row">
+            <input id="q-printer-quick" name="printer" type="text" autocomplete="off" placeholder="印刷厂名或所在城镇">
+            <button class="btn btn--primary" type="submit">查找印刷厂</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="search field" id="search" aria-labelledby="search-h">
+    <div class="container">
+      <div class="head head--split">
+        <h2 id="search-h">检索全部馆藏索引</h2>
+        <p class="lead">填写一项、两项或全部三项即可检索。</p>
+      </div>
+      <form class="search__form" data-endpoint="" novalidate>
+        <div class="search__fields">
+          <div class="q">
+            <label for="q-designer">设计师</label>
+            <input id="q-designer" name="designer" type="text" autocomplete="off" placeholder="输入姓氏">
+          </div>
+          <div class="q">
+            <label for="q-year">年份</label>
+            <input id="q-year" name="year" type="text" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1920 至 1990" aria-describedby="q-year-help">
+            <p class="q__help" id="q-year-help"></p>
+          </div>
+          <div class="q">
+            <label for="q-printer">印刷厂</label>
+            <input id="q-printer" name="printer" type="text" autocomplete="off" placeholder="输入厂名">
+          </div>
+        </div>
+        <div class="search__foot">
+          <p class="search__reads" aria-live="polite">当前显示索引中的全部海报。</p>
+          <button class="btn btn--primary" type="submit">检索索引</button>
+        </div>
+        <p class="search__status" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <a class="foot__mark" href="#top" aria-label="Kessler 档案馆，返回顶部"><span class="wordmark__a">Kessler</span> <span class="wordmark__b">档案馆</span></a>
+    <div class="foot__grid">
+      <p class="foot__line">1920 至 1990 年瑞士海报设计总目，专为设计师与研究者编纂。</p>
+      <nav class="foot__nav" aria-label="索引导航">
+        <a href="#designers">设计师</a>
+        <a href="#years">年份</a>
+        <a href="#printers">印刷厂</a>
+        <a href="#search">检索</a>
+      </nav>
+      <div class="foot__legal">
+        <p>© 2026 Kessler 档案馆</p>
+        <p class="foot__credits" data-credits>摄影署名：<a href="https://commons.wikimedia.org/wiki/File:Wood_Type_close-up.jpg">Adam Lusch</a>（CC BY-SA 2.0，维基共享资源）。</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const form = $('.search__form');
+  const fD = $('#q-designer'), fY = $('#q-year'), fP = $('#q-printer');
+  const help = $('#q-year-help'), reads = $('.search__reads'), status = $('.search__status');
+
+  // 字母索引
+  const glyph = $('.az__glyph'), go = $('.az__go'), goL = $('.az__l');
+  $$('.az__letters button').forEach((b) => b.addEventListener('click', () => {
+    $$('.az__letters button').forEach((o) => o.removeAttribute('aria-pressed'));
+    b.setAttribute('aria-pressed', 'true');
+    const l = b.dataset.letter;
+    glyph.textContent = l; goL.textContent = l; go.dataset.value = l;
+  }));
+
+  // 年份滑块
+  const range = $('#year-range'), out = $('.years__value'), yGo = $('.years__go'), yY = $('.years__y');
+  const setYear = (y) => {
+    range.value = y; out.textContent = y; yY.textContent = y; yGo.dataset.value = y;
+    const d = Math.min(1990, Math.floor(y / 10) * 10);
+    $$('.years__decades button').forEach((b) => { if (+b.dataset.year !== d) b.removeAttribute('aria-pressed'); else b.setAttribute('aria-pressed', 'true'); });
+  };
+  range.addEventListener('input', () => setYear(+range.value));
+  $$('.years__decades button').forEach((b) => b.addEventListener('click', () => setYear(+b.dataset.year)));
+
+  // 检索条件即时播报
+  const yearOk = (v) => /^\d{4}$/.test(v) && +v >= 1920 && +v <= 1990;
+  const read = () => {
+    const d = fD.value.trim(), y = fY.value.trim(), p = fP.value.trim();
+    const bad = !!y && !yearOk(y);
+    help.textContent = bad ? '索引收录年份范围为 1920 至 1990 年。' : '';
+    if (bad) fY.setAttribute('aria-invalid', 'true'); else fY.removeAttribute('aria-invalid');
+    if (!d && !y && !p) { reads.textContent = '当前显示索引中的全部海报。'; return; }
+    const parts = [];
+    if (d) parts.push(`设计师 ${d}`);
+    if (y && yearOk(y)) parts.push(`${y} 年`);
+    if (p) parts.push(`印刷厂 ${p}`);
+    reads.textContent = '检索条件：' + parts.join('，') + '的海报。';
+  };
+  [fD, fY, fP].forEach((f) => f.addEventListener('input', () => { status.textContent = ''; read(); }));
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const y = fY.value.trim();
+    if (y && !yearOk(y)) { help.textContent = '索引收录年份范围为 1920 至 1990 年。'; fY.focus(); return; }
+    status.textContent = '当前页面暂未接入索引数据库，未执行实际检索。';
+  });
+
+  // 快捷入口回填至检索框
+  const fill = (k, v) => { ({ designer: fD, year: fY, printer: fP })[k].value = v; read(); };
+  $$('[data-prefill]').forEach((a) => a.addEventListener('click', () => { fill(a.dataset.prefill, a.dataset.value); }));
+  $('.inline-form').addEventListener('submit', (e) => {
+    e.preventDefault();
+    fill('printer', $('#q-printer-quick').value.trim());
+    $('#search').scrollIntoView({ block: 'start' });
+    fP.focus({ preventScroll: true });
+  });
+})();
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

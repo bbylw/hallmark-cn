@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>quarry｜独占 GPU 开源模型推理</title>
+<meta name="description" content="Quarry 在独占 GPU 上运行开源模型，按百万 token 固定计价，彻底告别冷启动。">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Geist:wght@400;500&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="bar">
+  <div class="bar__pill">
+    <a class="bar__mark" href="#top">quarry</a>
+    <nav class="bar__links" aria-label="页面导航">
+      <a href="#warm">控制台</a>
+      <a href="#rate">定价</a>
+      <a href="#key">发起请求</a>
+    </nav>
+    <a class="btn btn--primary btn--sm" href="#key">获取 API 密钥</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="container hero__in">
+      <figure class="diagram well blueprint hero__field" aria-label="两条请求路径对比图：按需缩容归零，以及 Quarry 独占常驻">
+        <div class="track track--slow">
+          <p class="track__name">缩容归零</p>
+          <ol class="track__nodes">
+            <li>发起请求</li>
+            <li>寻找空闲 GPU</li>
+            <li>加载模型权重</li>
+            <li>推理预热</li>
+            <li class="track__end">输出首字</li>
+          </ol>
+        </div>
+        <div class="track track--fast">
+          <p class="track__name">quarry 独占常驻</p>
+          <ol class="track__nodes">
+            <li>发起请求</li>
+            <li class="track__skip" aria-label="零等待：模型已常驻你的专属 GPU"><span>已常驻专属 GPU，无需等待</span></li>
+            <li class="track__end">输出首字</li>
+          </ol>
+        </div>
+        <figcaption><span>缩容归零 vs 独占常驻：</span>每个方框都是一段请求等待。独占路径只需两步。</figcaption>
+      </figure>
+      <div class="hero__foot">
+        <h1 id="hero-title">模型<span class="nb"><span class="verb">等你</span>，</span>而非你等它。</h1>
+        <div class="hero__side">
+          <p class="lead">开源模型跑在独占 GPU 上，按百万 token 固定计价。</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#key">获取 API 密钥</a>
+            <a class="btn btn--secondary" href="#warm">查看控制台</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="warm" id="warm" aria-labelledby="warm-title">
+    <div class="container warm__grid">
+      <div class="warm__text">
+        <h2 id="warm-title">每次调用，皆已预热。</h2>
+        <p class="lead">每项部署都将模型常驻于专属 GPU，首条请求与第百条同样迅速。</p>
+      </div>
+      <div class="console" data-slot="console" data-kind="product" data-alt="Quarry 控制台：单次部署、模型、独占 GPU 及实时请求">
+        <div class="console__bar">
+          <span class="readout">示例项目 / 部署列表</span>
+          <span class="console__live"><span class="live-dot" aria-hidden="true"></span>运行中</span>
+        </div>
+        <div class="console__body">
+          <ul class="console__list" aria-label="部署列表">
+            <li class="is-on"><b>support-bot</b><span class="readout">已预热</span></li>
+            <li><b>search-rerank</b><span class="readout">已预热</span></li>
+            <li><b>draft-writer</b><span class="readout">已预热</span></li>
+            <li class="console__new"><span>新建部署</span></li>
+          </ul>
+          <div class="console__main">
+            <div class="console__head">
+              <p class="console__name">support-bot</p>
+              <span class="state"><span class="live-dot" aria-hidden="true"></span>已预热</span>
+            </div>
+            <dl class="readouts">
+              <div><dt>模型</dt><dd>open-model-70b</dd></div>
+              <div><dt>GPU</dt><dd>4 张独占</dd></div>
+              <div><dt>冷启动</dt><dd class="is-brass">0 秒</dd></div>
+              <div><dt>费率</dt><dd>百万 token 固定计价</dd></div>
+            </dl>
+            <div class="stream" aria-label="已预热部署响应的实时请求">
+              <p class="stream__q"><span>提示词</span>我的订单到哪了？</p>
+              <p class="stream__a" data-stream>今早已经发出，物流单号已发送至你的邮箱。</p>
+            </div>
+            <table class="log">
+              <caption class="visually-hidden">support-bot 最近请求（示例）</caption>
+              <thead><tr><th scope="col">时间</th><th scope="col">输入 token</th><th scope="col">输出 token</th><th scope="col">状态</th></tr></thead>
+              <tbody>
+                <tr><td>09:41:07</td><td>212</td><td>58</td><td>200</td></tr>
+                <tr><td>09:41:03</td><td>188</td><td>41</td><td>200</td></tr>
+                <tr><td>09:40:52</td><td>304</td><td>96</td><td>200</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rate" id="rate" aria-labelledby="rate-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="rate-title">凌晨三点，费率不变。</h2>
+        <p class="lead">流量会有起伏，每百万 token 的价格始终如一。</p>
+      </div>
+      <div class="bento">
+        <figure class="tile tile--chart well blueprint" aria-label="全天样本曲线图：流量起伏变化，费率线始终平直">
+          <div class="chart__plot" data-day></div>
+          <div class="chart__axis readout" aria-hidden="true"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+          <figcaption><span class="legend"><span class="key key--load"></span>全天典型流量曲线</span><span class="legend"><span class="key key--rate"></span>每百万 token 固定费率</span></figcaption>
+        </figure>
+        <div class="tile tile--fig well">
+          <p class="tile__label readout">冷启动</p>
+          <p class="tile__fig">0<span class="tile__unit">秒</span></p>
+          <p class="tile__line">权重在调用间隙保持常驻，请求永不等待 GPU 调度。</p>
+        </div>
+        <div class="tile tile--fig well">
+          <p class="tile__label readout">每百万 token 单价</p>
+          <p class="tile__fig">恒定</p>
+          <p class="tile__line">无论流量如何波动，每个 token 始终同一价格。</p>
+        </div>
+        <figure class="tile tile--photo">
+          <div class="aisle__photo" data-slot="aisle" data-alt="Quarry 独占 GPU 所在的服务器机柜">
+            <img src="photos/virginia-tech-data-center-1920.jpg" width="1920" height="1440" loading="lazy" decoding="async" style="object-position: 50% 58%"
+                 alt="数据中心白色天花板下，一排黑色服务器机柜之间的长通道">
+          </div>
+          <figcaption>独占部署，绝不共享：GPU 只装载你的模型，不服务任何他人。</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="request" id="key" aria-labelledby="req-title">
+    <div class="container">
+      <div class="head">
+        <h2 id="req-title">一次请求，标准 HTTPS。</h2>
+        <p class="lead">直连你的已预热部署，无需安装客户端库。</p>
+      </div>
+      <div class="code well">
+        <div class="code__tabs" role="tablist" aria-label="编程语言">
+          <button role="tab" aria-selected="true" aria-controls="c-curl" id="t-curl">curl</button>
+          <button role="tab" aria-selected="false" aria-controls="c-py" id="t-py" tabindex="-1">python</button>
+          <button role="tab" aria-selected="false" aria-controls="c-js" id="t-js" tabindex="-1">javascript</button>
+          <button class="copy" type="button" data-copy aria-label="复制请求代码"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="5.25" y="5.25" width="8" height="8" rx="2"/><path d="M10.75 5.25V4.5a1.75 1.75 0 0 0-1.75-1.75H4.5A1.75 1.75 0 0 0 2.75 4.5V9a1.75 1.75 0 0 0 1.75 1.75h.75"/></svg></button>
+        </div>
+        <div class="code__body">
+<pre role="tabpanel" id="c-curl" aria-labelledby="t-curl" tabindex="0"><code>curl https://api.example.com/v1/generate \
+  -H <s>"Authorization: Bearer $QUARRY_API_KEY"</s> \
+  -d <s>'{ "deployment": "support-bot",
+        "prompt": "我的订单到哪了？" }'</s></code></pre>
+<pre role="tabpanel" id="c-py" aria-labelledby="t-py" tabindex="0" hidden><code><i>import</i> os, requests
+
+r = requests.post(
+    <s>"https://api.example.com/v1/generate"</s>,
+    headers={<s>"Authorization"</s>: <s>f"Bearer {os.environ['QUARRY_API_KEY']}"</s>},
+    json={<s>"deployment"</s>: <s>"support-bot"</s>, <s>"prompt"</s>: <s>"我的订单到哪了？"</s>},
+)
+print(r.json()[<s>"output"</s>])</code></pre>
+<pre role="tabpanel" id="c-js" aria-labelledby="t-js" tabindex="0" hidden><code><i>const</i> r = <i>await</i> fetch(<s>"https://api.example.com/v1/generate"</s>, {
+  method: <s>"POST"</s>,
+  headers: { Authorization: <s>`Bearer ${process.env.QUARRY_API_KEY}`</s> },
+  body: JSON.stringify({ deployment: <s>"support-bot"</s>, prompt: <s>"我的订单到哪了？"</s> }),
+});
+console.log((<i>await</i> r.json()).output);</code></pre>
+          <div class="code__out">
+            <p class="code__label">响应结果</p>
+<pre><code>{ <s>"output"</s>: <s>"今早已经发出，物流单号已发送至你的邮箱。"</s>,
+  <s>"usage"</s>: { <s>"input_tokens"</s>: 212, <s>"output_tokens"</s>: 58 } }</code></pre>
+            <dl class="code__status"><div><dt>状态</dt><dd>200</dd></div><div><dt>部署</dt><dd>已预热</dd></div><div><dt>冷启动</dt><dd>0 秒</dd></div></dl>
+          </div>
+        </div>
+      </div>
+      <div class="request__go">
+        <a class="btn btn--primary" href="#key" data-needs-url="signup">获取 API 密钥</a>
+        <a class="btn btn--secondary" href="#top">返回路径图</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot__in">
+    <p class="foot__mark">quarry</p>
+    <p class="foot__line">面向开源模型的独占 GPU 推理 API，按百万 token 固定计价。</p>
+    <nav aria-label="页脚导航"><a href="#top">请求路径</a><a href="#warm">控制台</a><a href="#rate">定价</a><a href="#key">发起请求</a></nav>
+    <p class="foot__legal">© 2026 quarry</p>
+    <p class="foot__credits" data-credits>摄影：<a href="https://commons.wikimedia.org/wiki/File:Virginia_Tech_-_data_center.jpg">Christopher Bowns</a>（CC BY-SA 2.0），来自 Wikimedia Commons。</p>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="page.js"></script>
+</body>
+</html>

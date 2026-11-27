@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off Register 孔版印社：利斯双色 Risograph 印刷，每张 40 便士起</title>
+<meta name="description" content="Off Register 是位于爱丁堡利斯的孔版（Risograph）印刷工作室：双色印刷每张 40 便士起，定期举办开放日，每周日推出独立小志（Zine）书桌。">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header>
+  <div class="banner grained">
+    <div class="container banner__inner">
+      <a href="#sundays">每周日小志书桌准时开张。</a>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="container bar__inner">
+      <a class="wordmark" href="#main" aria-label="Off Register 首页">Off Register</a>
+      <nav aria-label="主导航">
+        <ul class="bar__links">
+          <li><a href="#passes">印制工艺</a></li>
+          <li><a href="#price">价格估算</a></li>
+          <li><a href="#open-days">开放日</a></li>
+          <li><a href="#sundays">周日小志</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="hero-head">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-head"><span class="misreg" data-text="双色">双色</span>叠印，微毫错版。</h1>
+        <p class="lead">位于利斯的孔版印刷工作室：<span class="keep">双色</span>印品，每张 40 便士起。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#price">测算印制价格</a>
+          <a class="btn btn--secondary" href="#open-days">预约工作室开放日</a>
+        </div>
+      </div>
+      <div class="hero__visual">
+        <figure class="photo grained" data-slot="hero" data-alt="刚从工作室滚筒印出的新鲜双色印品，纸张在工作台上扇形摊开">
+          <img src="photos/oscal-2017-silkscreen-printed-materials-29-1920.jpg" width="2400" height="1600" fetchpriority="high" alt="铰链式丝印框抬起，下方放着刚印好的纸张" style="object-position: 40% 50%">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="passes" class="passes" aria-labelledby="passes-head">
+    <div class="container">
+      <div class="head-row">
+        <h2 id="passes-head">一张纸，两次过版</h2>
+        <p class="lead">每种颜色独占一个油墨滚筒。第二色落在第一色之上时，交叠处便免费生出第三种色彩。</p>
+      </div>
+      <ol class="plates">
+        <li class="plate">
+          <div class="plate__sheet" aria-hidden="true">
+            <span class="plate__type">周日<br>小志<br>开张</span>
+          </div>
+          <h3>第一色版</h3>
+          <p>蓝色滚筒先印出文字。</p>
+        </li>
+        <li class="plate">
+          <div class="plate__sheet" aria-hidden="true">
+            <span class="plate__disc"></span>
+          </div>
+          <h3>第二色版</h3>
+          <p>粉色滚筒铺上色块。</p>
+        </li>
+        <li class="plate">
+          <div class="plate__sheet grained" aria-hidden="true">
+            <span class="plate__type">周日<br>小志<br>开张</span>
+            <span class="plate__disc plate__disc--over"></span>
+          </div>
+          <h3>最终成片</h3>
+          <p>双色交叠处，自然透出紫色。</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="price" class="price grained" aria-labelledby="price-head">
+    <div class="container price__grid">
+      <div class="price__text">
+        <h2 id="price-head">测算印制价格</h2>
+        <p class="lead">每张固定双色叠印，印数由你自定。</p>
+        <dl class="price__facts">
+          <div><dt>色彩</dt><dd>双色，每色独立滚筒</dd></div>
+          <div><dt>稿件</dt><dd>双图层分色，每色对应一层</dd></div>
+          <div><dt>单价</dt><dd>每张 40 便士起</dd></div>
+        </dl>
+      </div>
+      <form class="calc" data-endpoint="" aria-labelledby="price-head" onsubmit="return false">
+        <label class="calc__label" for="sheets">印制张数</label>
+        <div class="calc__row">
+          <button class="calc__step" type="button" data-step="-50" aria-label="减少 50 张">−</button>
+          <input id="sheets" name="sheets" type="number" inputmode="numeric" min="1" max="5000" step="1" value="100">
+          <button class="calc__step" type="button" data-step="50" aria-label="增加 50 张">+</button>
+        </div>
+        <p class="calc__label" id="total-label">预估起价</p>
+        <output class="calc__total num" for="sheets" aria-labelledby="total-label" aria-live="polite">£40.00</output>
+        <p class="calc__note">此为起步参考价，最终报价以工作室查看分色稿件后确认为准。</p>
+        <a class="btn btn--primary" href="#visit">提交印制稿件</a>
+      </form>
+    </div>
+  </section>
+
+  <section id="open-days" class="open" aria-labelledby="open-head">
+    <div class="container">
+      <div class="head-row">
+        <h2 id="open-head">工作室开放日</h2>
+        <p class="lead">大门敞开，滚筒正在运转。欢迎来店里看一版印品如何落墨。</p>
+      </div>
+      <figure class="photo open__wide grained" data-slot="open" data-alt="Off Register 工作室开放日：室内空间、油墨滚筒与墙上钉满的印品">
+        <img src="photos/studio-andrea-marescalchi-1920.jpg" width="4554" height="3036" loading="lazy" alt="一间刷白的工作室，墙面上钉着大尺寸版画印品" style="object-position: 50% 58%">
+      </figure>
+      <div class="open__foot">
+        <p class="open__next">下期开放日：<span class="fill" data-fill="open-day">日期待定</span></p>
+        <a class="btn btn--secondary" href="#visit">查看工作室地址</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="sundays" class="sundays grained" aria-labelledby="sundays-head">
+    <span class="sundays__disc" aria-hidden="true"></span>
+    <div class="container sundays__grid">
+      <h2 id="sundays-head" class="sundays__line">每个周日，小志书桌准时出摊。</h2>
+      <div class="sundays__foot">
+        <p>就在利斯工作室内的长桌上。</p>
+        <a class="btn btn--primary" href="#visit">查看工作室地址</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="visit" class="colophon">
+  <div class="container">
+    <p class="colophon__mark" aria-hidden="true">Off Register</p>
+    <div class="colophon__body">
+      <p class="colophon__text">位于利斯的孔版印刷工作室，双色印制每张 40 便士起，地址：<span class="fill" data-fill="address">具体门牌待公布</span>。</p>
+      <ul class="colophon__links">
+        <li><a href="#passes">印制工艺</a></li>
+        <li><a href="#price">价格估算</a></li>
+        <li><a href="#open-days">开放日</a></li>
+        <li><a href="#sundays">周日小志</a></li>
+      </ul>
+    </div>
+    <p class="colophon__credits" data-credits>摄影：<a href="https://commons.wikimedia.org/wiki/File:OSCAL_2017_silkscreen_printed_materials_29.jpg">Manolis Angelakis</a>（CC BY 4.0）、<a href="https://commons.wikimedia.org/wiki/File:Studio_Andrea_Marescalchi.jpg">Andrea Marescalchi</a>（CC BY-SA 4.0），来自 Wikimedia Commons。</p>
+    <p class="colophon__legal">© 2026 Off Register，利斯</p>
+  </div>
+</footer>
+
+<script>
+window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+(() => {
+  const input = document.getElementById('sheets'); const out = document.querySelector('.calc__total');
+  if (!input || !out) return;
+  const fmt = new Intl.NumberFormat('en-GB', { style: 'currency', currency: 'GBP' });
+  const render = () => { const n = Math.max(1, Math.min(5000, Math.round(Number(input.value) || 0))); out.textContent = fmt.format(n * 0.4); out.toggleAttribute('data-long', out.textContent.length > 7); };
+  input.addEventListener('input', render);
+  document.querySelectorAll('.calc__step').forEach((b) => b.addEventListener('click', () => { const n = Math.max(1, Math.min(5000, (Number(input.value) || 0) + Number(b.dataset.step))); input.value = n; render(); }));
+  render();
+})();
+</script>
+</body>
+</html>

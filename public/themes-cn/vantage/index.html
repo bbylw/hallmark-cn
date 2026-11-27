@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swath：每一份工地扫描，坐在办公室即可精准量测</title>
+<meta name="description" content="Swath 将无人机与三脚架激光雷达扫描转化为可测量、可切剖面、可对比的工地三维现场，无需反复跑工地。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="scene.js" defer></script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="nav" data-nav>
+  <div class="container nav__in">
+    <a class="wordmark" href="#top" aria-label="Swath，返回顶部"><span class="wordmark__mark" aria-hidden="true"><i></i><i></i><i></i></span>Swath</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#layers">图层控制</a>
+      <a href="#cut">剖面切线</a>
+      <a href="#scans">扫描日志</a>
+      <a href="#pricing">版本定价</a>
+    </nav>
+    <div class="nav__end">
+      <a class="nav__login" href="#demo">登录</a>
+      <a class="btn btn--sm" href="#demo">预约演示</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-head">
+  <div class="hero__still" aria-hidden="true"></div>
+  <canvas class="hero__cloud" data-cloud="hero" aria-hidden="true"></canvas>
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-head">坐在办公室，量测整座工地。</h1>
+      <p class="lead">把每一次无人机或三脚架扫描，变成随时可测量的数字现场。</p>
+      <div class="hero__actions">
+        <a class="btn" href="#demo">预约演示</a>
+        <a class="btn btn--line" href="#layers">打开示例扫描</a>
+      </div>
+      <dl class="readout ticks" aria-label="本次扫描参数">
+        <div><dt>扫描轮次</dt><dd class="num">14</dd></div>
+        <div><dt>点云数量</dt><dd class="num">2,160<span class="u"> 万</span></dd></div>
+        <div><dt>扫描面积</dt><dd class="num">4.3<span class="u"> 公顷</span></dd></div>
+        <div><dt>量测精度</dt><dd class="num">±12<span class="u"> mm</span></dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="hero__callouts" aria-hidden="true">
+    <div class="callout callout--found" data-at="pile"><span class="callout__dot"></span><span class="callout__leader"></span><span class="callout__note"><span>第 13 次扫描后新增土方</span><b class="num">1,760<span class="u"> m³</span></b></span></div>
+    <div class="callout" data-at="slab"><span class="callout__dot"></span><span class="callout__leader"></span><span class="callout__note"><span>三层楼板高程</span><b class="num">52.050<span class="u"> m</span></b></span></div>
+  </div>
+</section>
+
+<section class="layers" id="layers" aria-labelledby="layers-head">
+  <div class="container layers__grid">
+    <div class="layers__text">
+      <h2 id="layers-head">只看眼下要测的那一层。</h2>
+      <p class="lead">点云落盘即自动分类，每个图层只需一键开关。</p>
+      <ul class="switches" role="list">
+        <li><label class="switch"><span class="switch__name"><b>地面</b><span>地形、场地垫层与道路</span></span><span class="num switch__n">1,620<span class="u"> 万</span></span><input type="checkbox" data-layer="0" checked><span class="switch__track" aria-hidden="true"></span></label></li>
+        <li><label class="switch"><span class="switch__name"><b>主体结构</b><span>框架、核心筒与塔吊</span></span><span class="num switch__n">390<span class="u"> 万</span></span><input type="checkbox" data-layer="1" checked><span class="switch__track" aria-hidden="true"></span></label></li>
+        <li><label class="switch"><span class="switch__name"><b>植被树冠</b><span>场地边界树木</span></span><span class="num switch__n">150<span class="u"> 万</span></span><input type="checkbox" data-layer="2" checked><span class="switch__track" aria-hidden="true"></span></label></li>
+        <li><label class="switch switch--found"><span class="switch__name"><b>第 13 次后变化</b><span>位移超过 50 mm</span></span><span class="num switch__n">1<span class="u"> 处区域</span></span><input type="checkbox" data-layer="lime" checked><span class="switch__track" aria-hidden="true"></span></label></li>
+      </ul>
+    </div>
+    <figure class="layers__view ticks">
+      <canvas data-cloud="layers" aria-label="从斜上方俯瞰的示例工地点云模型"></canvas>
+      <figcaption><span>示例工地 · 第 14 次扫描</span><span>实时渲染，每两分钟旋转一周</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="accuracy" aria-labelledby="acc-head">
+  <div class="container accuracy__grid">
+    <p class="accuracy__figure ticks num" aria-hidden="true">±12<span class="u">mm</span></p>
+    <div class="accuracy__text">
+      <h2 id="acc-head">每次扫描，都对照控制点校验。</h2>
+      <dl class="facts">
+        <div><dt>无人机扫描</dt><dd class="num">±12<span class="u"> mm</span></dd></div>
+        <div><dt>三脚架站扫描</dt><dd class="num">±4<span class="u"> mm</span></dd></div>
+        <div><dt>单工地控制点</dt><dd class="num">6<span class="u"> 个及以上</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="cut" id="cut" aria-labelledby="cut-head" data-cut>
+  <div class="container">
+    <div class="cut__head">
+      <h2 id="cut-head">任意切剖，读出每一处标高。</h2>
+      <p class="lead">在平面图上拖动剖切线，截面点云即时重绘。</p>
+    </div>
+    <div class="cut__body">
+      <div class="cut__stage">
+        <canvas class="cut__points" aria-label="所选剖切线处的示例工地横截面"></canvas>
+        <div class="mark" data-mark="top" hidden><span class="mark__dot"></span><span class="mark__label"><span>最高结构</span><b class="num"></b><span class="u"> m</span></span></div>
+        <div class="mark" data-mark="pad" hidden><span class="mark__dot"></span><span class="mark__label"><span>垫层标高</span><b class="num"></b><span class="u"> m</span></span></div>
+        <div class="mark mark--found" data-mark="pile" hidden><span class="mark__dot"></span><span class="mark__label"><span>土方堆高</span><b class="num"></b><span class="u"> m</span></span></div>
+      </div>
+      <div class="cut__key">
+        <canvas class="cut__plan" aria-hidden="true"></canvas>
+        <label class="cut__range"><span>剖切线位置</span><output class="num" data-cut-at>以南 16.0 m</output><input type="range" min="-86" max="86" step="0.5" value="-16" aria-label="剖切线位置，距工地中心的米数"></label>
+        <p class="cut__note">横纵坐标采用 1:1 等比比例。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="compare" id="compare" aria-labelledby="cmp-head">
+  <div class="container">
+    <div class="compare__head">
+      <h2 id="cmp-head">与上周二相比，工地多了什么。</h2>
+      <dl class="delta">
+        <div class="delta__lead"><dt>新增土方</dt><dd class="num">1,760<span class="u"> m³</span></dd></div>
+        <div><dt>三层楼板</dt><dd class="num">1,008<span class="u"> m²</span></dd></div>
+        <div><dt>位移小于 50 mm</dt><dd>其余全部区域</dd></div>
+      </dl>
+    </div>
+    <div class="compare__stage ticks" data-compare>
+      <canvas aria-label="左侧为第 13 次扫描、右侧为第 14 次扫描的对比视图，新增部分以亮青柠色标出"></canvas>
+      <span class="compare__tag compare__tag--a">第 13 次扫描</span>
+      <span class="compare__tag compare__tag--b"><i aria-hidden="true"></i>第 14 次扫描</span>
+      <div class="compare__handle"><span class="compare__knob" role="slider" tabindex="0" aria-label="左右拖动对比两次扫描" aria-valuemin="0" aria-valuemax="100" aria-valuenow="36"><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18-6-6 6-6"/><path d="m15 6 6 6-6 6"/></svg></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="scans" id="scans" aria-labelledby="scans-head">
+  <div class="container">
+    <div class="scans__head">
+      <h2 id="scans-head">每次扫描留档，每处变化留痕。</h2>
+      <p class="lead">示例工地连续五周记录。</p>
+    </div>
+    <div class="table-wrap">
+      <table class="log">
+        <thead><tr><th scope="col">轮次</th><th scope="col">采集时间</th><th scope="col">采集方式</th><th scope="col" class="r">覆盖面积</th><th scope="col" class="r">点云数量</th><th scope="col" class="r">精度</th><th scope="col">主要变化</th></tr></thead>
+        <tbody>
+          <tr class="is-live"><td class="num"><span class="live" aria-label="最新"></span>14</td><td>10月20日 周二 07:40</td><td>无人机</td><td class="num r">4.3 公顷</td><td class="num r">2,160 万</td><td class="num r">±12 mm</td><td>新增土方堆、三层楼板浇筑</td></tr>
+          <tr><td class="num">13</td><td>10月13日 周二 07:35</td><td>无人机</td><td class="num r">4.3 公顷</td><td class="num r">2,110 万</td><td class="num r">±12 mm</td><td>三层框架柱完工</td></tr>
+          <tr><td class="num">12</td><td>10月8日 周四 11:10</td><td>三脚架</td><td class="num r">0.9 公顷</td><td class="num r">6,400 万</td><td class="num r">±4 mm</td><td>核心筒墙体垂直度复核</td></tr>
+          <tr><td class="num">11</td><td>10月6日 周二 07:45</td><td>无人机</td><td class="num r">4.3 公顷</td><td class="num r">2,080 万</td><td class="num r">±12 mm</td><td>施工便道整修</td></tr>
+          <tr><td class="num">10</td><td>9月29日 周二 07:30</td><td>无人机</td><td class="num r">4.3 公顷</td><td class="num r">2,040 万</td><td class="num r">±12 mm</td><td>塔吊立装完成</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing" aria-labelledby="price-head">
+  <div class="container">
+    <h2 id="price-head">按工地数量计费，不限团队席位。</h2>
+    <div class="plans">
+      <article class="plan">
+        <h3>单工地版</h3>
+        <p class="plan__price num">£540<span class="u"> / 月</span></p>
+        <ul role="list"><li>1 个在建工地，全员可用</li><li>图层筛选、剖面与方量测算</li><li>每周自动生成变化对比报告</li></ul>
+      </article>
+      <article class="plan plan--lead ticks">
+        <h3>项目群版</h3>
+        <p class="plan__price num">£2,400<span class="u"> / 月</span></p>
+        <ul role="list"><li>最多 6 个工地并排管理</li><li>跨项目施工进度总览</li><li>支持导出 CAD 与 BIM 格式</li></ul>
+      </article>
+      <article class="plan">
+        <h3>集团版</h3>
+        <p class="plan__price num">按需报价</p>
+        <ul role="list"><li>12 个及以上工地</li><li>企业单点登录（SSO）</li><li>配备专属测绘技术顾问</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="demo" aria-labelledby="demo-head">
+  <div class="container demo__grid">
+    <div class="demo__text">
+      <h2 id="demo-head">用点云重现你的工地。</h2>
+      <p class="lead">发来一份扫描数据，我们用 30 分钟带你在线实测演示。</p>
+      <dl class="facts facts--quiet">
+        <div><dt>兼容各类扫描仪</dt><dd>支持 E57、LAS 与 LAZ</dd></div>
+        <div><dt>数据隐私承诺</dt><dd>演示结束后立即删除</dd></div>
+      </dl>
+    </div>
+    <form class="form ticks" data-endpoint="" aria-labelledby="demo-head" novalidate>
+      <div class="field-row">
+        <label for="f-name">姓名</label>
+        <input id="f-name" name="name" autocomplete="name" required>
+      </div>
+      <div class="field-row">
+        <label for="f-email">工作邮箱</label>
+        <input id="f-email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field-row">
+        <label for="f-co">公司名称</label>
+        <input id="f-co" name="company" autocomplete="organization">
+      </div>
+      <div class="field-row">
+        <label for="f-sites">在建工地数</label>
+        <select id="f-sites" name="sites"><option>1 个</option><option>2 至 6 个</option><option>7 至 12 个</option><option>12 个以上</option></select>
+      </div>
+      <button class="btn btn--wide" type="submit">预约演示</button>
+      <p class="form__note" id="form-note" role="status" aria-live="polite">我们会在一个工作日内回复。</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <p class="foot__mark" aria-hidden="true" data-points-word="Swath">Swath<canvas></canvas></p>
+    <div class="foot__row">
+      <nav class="foot__links" aria-label="页脚导航"><a href="#layers">图层控制</a><a href="#cut">剖面切线</a><a href="#scans">扫描日志</a><a href="#pricing">版本定价</a><a href="#demo">预约演示</a></nav>
+      <p class="foot__legal">&copy; 2026 Swath。页面示例工地为程序生成点云。</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+const nav = document.querySelector('[data-nav]'); const onS = () => nav.classList.toggle('is-scrolled', scrollY > 24); addEventListener('scroll', onS, { passive: true }); onS();
+const form = document.querySelector('.form'); const note = form.querySelector('#form-note');
+form.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const fields = [...form.querySelectorAll('input[required]')];
+  fields.forEach((i) => i.setAttribute('aria-invalid', !i.checkValidity() || !i.value.trim()));
+  const bad = fields.find((i) => !i.checkValidity() || !i.value.trim());
+  note.classList.toggle('is-error', !!bad);
+  if (bad) { bad.setAttribute('aria-describedby', 'form-note'); note.textContent = bad.type === 'email' ? '邮箱格式似乎不完整，请按 name@example.com 格式填写。' : '请填写您的姓名，方便我们联系。'; bad.focus(); return; }
+  if (!form.dataset.endpoint) { note.textContent = '暂未发送：此演示表单尚未连接后台。'; return; }
+  fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) }).then((r) => { note.textContent = r.ok ? '已收到预约请求，我们会在一个工作日内回复。' : '提交未能成功，请稍后再试。'; }).catch(() => { note.textContent = '提交未能成功，请稍后再试。'; });
+});
+</script>
+</body>
+</html>

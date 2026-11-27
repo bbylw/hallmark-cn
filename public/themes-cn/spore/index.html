@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Cellar 夜窖：五点后的自然酒，周四至周日营业</title>
+<meta name="description" content="Night Cellar 是一家自然酒商店与酒吧，酒单精选 140 款佳酿，周四至周日 17:00 起营业，每月举办一次品鉴会，每位 £25。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="nav">
+  <nav class="nav__pill" aria-label="主导航">
+    <a class="wordmark" href="#top" aria-label="Night Cellar 首页">Night Cellar</a>
+    <ul class="nav__links" role="list">
+      <li><a href="#shelf">酒架选酒</a></li>
+      <li><a href="#tastings">月度品鉴</a></li>
+      <li><a href="#find">到店指南</a></li>
+    </ul>
+    <a class="nav__door" href="#find" id="door"><span id="door-text">周四至周日营业</span></a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-title">五点之后，只喝自然酒。</h1>
+        <p class="lead">自然酒商店与小酒馆，周四至周日 17:00 起营业。</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#find">找到我们</a>
+          <a class="btn btn--secondary" href="#shelf">浏览酒架</a>
+        </div>
+      </div>
+      <figure class="photo hero__photo" data-slot="hero" data-alt="傍晚五点后在吧台斟满的一杯酒">
+        <img src="photos/pouring-wine-into-a-decanter-1920.jpg" width="3872" height="2592" fetchpriority="high" alt="微光中，酒液从酒瓶缓缓倒入玻璃醒酒器" style="object-position: 46% 50%">
+      </figure>
+    </div>
+  </section>
+
+  <section class="shelf" id="shelf" aria-labelledby="shelf-title">
+    <div class="container shelf__head">
+      <h2 id="shelf-title" class="shelf__title"><span class="figure shelf__figure">140</span><span class="shelf__unit">款在架酒单</span></h2>
+      <p class="lead shelf__line">只售自然酒，按风味风格陈列于酒架之上。</p>
+    </div>
+    <ul class="rail" tabindex="0" aria-label="按风味分类的酒架" role="list">
+      <li class="label grained"><h3>自然起泡</h3><p class="label__second">pétillant naturel</p><p class="label__line">早早装瓶，留住鲜活气泡。</p></li>
+      <li class="label grained"><h3>浸皮橙酒</h3><p class="label__second">orange wine</p><p class="label__line">白葡萄带皮浸渍发酵。</p></li>
+      <li class="label grained"><h3>清新干白</h3><p class="label__second">pressed straight off</p><p class="label__line">明亮轻盈，适合当晚第一杯。</p></li>
+      <li class="label grained"><h3>干型桃红</h3><p class="label__second">a night on the skins</p><p class="label__line">浅粉干爽，打烊前总会喝空。</p></li>
+      <li class="label grained"><h3>轻盈干红</h3><p class="label__second">served cool</p><p class="label__line">果味多汁，从冰柜直接斟杯。</p></li>
+      <li class="label grained"><h3>深沉干红</h3><p class="label__second">for the late hours</p><p class="label__line">深色浆果风味，适合慢慢细品。</p></li>
+    </ul>
+  </section>
+
+  <section class="racks" aria-labelledby="racks-title">
+    <figure class="photo racks__photo" data-slot="photo-1" data-alt="店内酒架上按酒单陈列的葡萄酒">
+      <img src="photos/schramsberg-vineyards-july-2019-7579-7580-1920.jpg" width="6244" height="3903" loading="lazy" sizes="100vw" alt="酒窖长廊两侧的酒架，酒瓶斜卧放置" style="object-position: 50% 58%">
+    </figure>
+    <div class="racks__over">
+      <div class="container">
+        <h2 id="racks-title" class="statement">在店里开瓶共饮，或整瓶带回家。</h2>
+      </div>
+    </div>
+  </section>
+
+  <section class="tastings" id="tastings" aria-labelledby="tastings-title">
+    <div class="container">
+      <div class="tastings__well grained">
+        <p class="price"><span class="price__figure figure">£25</span><span class="price__unit">月度品鉴会席位费</span></p>
+        <div class="tastings__text">
+          <h2 id="tastings-title">每月一次品鉴会。</h2>
+          <p class="tastings__next">下期品鉴：<span class="fill" data-fill="date">日期待定</span></p>
+          <form class="signup" data-endpoint="" novalidate>
+            <label for="email">留下邮箱，接收下期开场日期</label>
+            <div class="signup__row">
+              <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              <button class="btn btn--secondary" type="submit">发送日期给我</button>
+            </div>
+            <p class="signup__help" id="email-help" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="find grained" id="find" aria-labelledby="find-title">
+    <div class="container">
+      <div class="find__head">
+        <div class="find__text">
+          <h2 id="find-title">找到我们。</h2>
+          <p class="find__where"><span class="fill" data-fill="address">具体地址待公布</span></p>
+          <p class="find__note">零售酒铺与酒吧同步开放。</p>
+        </div>
+        <figure class="photo find__photo" data-slot="photo-2" data-alt="入夜后的酒吧，烛火已点亮">
+          <img src="photos/paris-a-waiter-lighting-candles-in-a-bar-3418-1920.jpg" width="4368" height="2912" loading="lazy" sizes="(max-width: 60rem) 100vw, 55vw" alt="昏暗酒吧吧台上点亮的红色玻璃烛台" style="object-position: 40% 66%">
+        </figure>
+      </div>
+      <ol class="week" role="list" aria-label="营业时间">
+        <li data-day="1" class="is-closed"><span class="week__day">周一</span><span class="week__time">休息</span></li>
+        <li data-day="2" class="is-closed"><span class="week__day">周二</span><span class="week__time">休息</span></li>
+        <li data-day="3" class="is-closed"><span class="week__day">周三</span><span class="week__time">休息</span></li>
+        <li data-day="4"><span class="week__day">周四</span><span class="week__time"><small>营业自</small> 17:00</span></li>
+        <li data-day="5"><span class="week__day">周五</span><span class="week__time"><small>营业自</small> 17:00</span></li>
+        <li data-day="6"><span class="week__day">周六</span><span class="week__time"><small>营业自</small> 17:00</span></li>
+        <li data-day="0"><span class="week__day">周日</span><span class="week__time"><small>营业自</small> 17:00</span></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <p class="footer__line">入夜之后，一杯自然酒。</p>
+      <ul class="footer__links" role="list">
+        <li><a href="#shelf">酒架选酒</a></li>
+        <li><a href="#tastings">月度品鉴</a></li>
+        <li><a href="#find">到店指南</a></li>
+      </ul>
+    </div>
+    <p class="footer__mast" aria-hidden="true">Night Cellar</p>
+    <div class="footer__base">
+      <p class="legal">&copy; 2026 Night Cellar</p>
+      <p class="credits" data-credits>摄影：<a href="https://commons.wikimedia.org/wiki/File:Pouring_wine_into_a_decanter.jpg">suksim</a> <span>（CC BY 2.0）</span>、<a href="https://commons.wikimedia.org/wiki/File:Schramsberg_Vineyards,_July_2019-7579%2B7580.jpg">Frank Schulenburg</a> <span>（CC BY-SA 4.0）</span>、<a href="https://commons.wikimedia.org/wiki/File:Paris_-_A_waiter_lighting_candles_in_a_bar_-_3418.jpg">Jorge Royan</a> <span>（CC BY-SA 3.0）</span>，均来自 Wikimedia Commons。</p>
+    </div>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script>
+  (() => {
+    const day = new Date().getDay();
+    const open = [4, 5, 6, 0].includes(day);
+    const door = document.getElementById('door-text');
+    if (door) { door.textContent = open ? '今晚 17:00 起营业' : '周四 17:00 起营业'; door.parentElement.classList.toggle('is-open', open); }
+    const cell = document.querySelector(`.week li[data-day="${day}"]`);
+    if (cell) { cell.classList.add('is-today'); cell.setAttribute('aria-current', 'date'); cell.insertAdjacentHTML('afterbegin', `<span class="chip">${open ? '今晚' : '今日'}</span>`); }
+    document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+      const input = form.querySelector('input'), help = form.querySelector('[aria-live]');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const ok = input.checkValidity();
+        input.toggleAttribute('aria-invalid', !ok);
+        if (!ok) { input.setAttribute('aria-describedby', help.id); help.textContent = '邮箱格式似乎不完整，请按 name@example.com 格式填写。'; input.focus(); return; }
+        if (!form.dataset.endpoint) { help.textContent = '未能发送：此表单尚未接入后台服务。'; return; }
+        fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+          .then((r) => { help.textContent = r.ok ? '开场日期将发送至 ' + input.value.trim() + '。' : '发送未成功，请稍后再试。'; })
+          .catch(() => { help.textContent = '发送未成功，请稍后再试。'; });
+      });
+    });
+  })();
+</script>
+</body>
+</html>

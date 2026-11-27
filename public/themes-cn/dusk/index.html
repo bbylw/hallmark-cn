@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closewise — 银行流水与总账夜间自动对账</title>
+<meta name="description" content="Closewise 每晚自动核对所有银行账户与财务总账，在月末结账前标出每一笔差异，专为 3 至 30 人财务团队打造。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Wix+Madefor+Display:wght@400;500;600&family=Wix+Madefor+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="scene.js" defer></script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="nav" data-nav>
+  <div class="container nav__in">
+    <a class="wordmark" href="#top" aria-label="Closewise，首页"><span class="wordmark__dot" aria-hidden="true"></span>Closewise</a>
+    <nav class="nav__links" aria-label="主导航">
+      <a href="#matching">自动勾稽</a>
+      <a href="#mornings">晨间简报</a>
+      <a href="#october">十月总览</a>
+    </nav>
+    <div class="nav__end">
+      <a class="nav__login" href="#walkthrough">登录</a>
+      <a class="btn btn--sm" href="#walkthrough">预约演示</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-head">
+  <div class="hero__ground" aria-hidden="true">
+    <img class="photo hero__photo" src="photos/fog.jpg" width="1920" height="1254" alt="" fetchpriority="high">
+    <div class="hero__scrim"></div>
+  </div>
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-head">还没到月末，<br>账已对平。</h1>
+      <p class="lead">在你安睡时，Closewise 为你核对每一笔银行流水与总账记录。</p>
+      <form class="join" data-endpoint="" aria-label="预约演示" novalidate>
+        <label class="visually-hidden" for="hero-email">工作邮箱</label>
+        <input id="hero-email" name="email" type="email" autocomplete="email" placeholder="工作邮箱" required>
+        <button class="btn" type="submit">预约演示</button>
+      </form>
+      <p class="hero__fine">专为 3 至 30 人财务团队设计。</p>
+    </div>
+
+    <div class="glass run" data-slot="hero" data-alt="昨晚的对账结果：各账户核对完成，一笔公务卡支出存在差异待核查">
+      <div class="run__head">
+        <div>
+          <p class="run__title">昨晚运行记录</p>
+          <p class="run__meta">10 月 14 日周三，<span class="num">02:14</span> 完成</p>
+        </div>
+        <p class="chip"><span class="chip__dot" aria-hidden="true"></span>已勾稽 <span class="num" data-count="1286">1,286</span> 笔</p>
+      </div>
+      <ul class="accts" aria-label="昨晚核对的账户（示例）">
+        <li class="acct" style="--d:0"><span class="acct__mark" aria-hidden="true">基</span><span class="acct__name">基本户<span class="acct__sub"><span class="num">412</span> 笔</span></span><span class="acct__state is-ok">已对平</span><span class="acct__bal num">184,220<span class="c">.18</span></span></li>
+        <li class="acct" style="--d:1"><span class="acct__mark" aria-hidden="true">薪</span><span class="acct__name">薪酬户<span class="acct__sub"><span class="num">38</span> 笔</span></span><span class="acct__state is-ok">已对平</span><span class="acct__bal num">62,400<span class="c">.00</span></span></li>
+        <li class="acct is-open" style="--d:2"><span class="acct__mark" aria-hidden="true">卡</span><span class="acct__name">公务卡户<span class="acct__sub"><span class="num">129</span> 笔</span></span><span class="acct__state">1 笔待处理</span><span class="acct__bal num">8,915<span class="c">.42</span></span></li>
+        <li class="acct" style="--d:3"><span class="acct__mark" aria-hidden="true">储</span><span class="acct__name">储备户<span class="acct__sub"><span class="num">2</span> 笔</span></span><span class="acct__state is-ok">已对平</span><span class="acct__bal num">250,000<span class="c">.00</span></span></li>
+        <li class="acct" style="--d:4"><span class="acct__mark" aria-hidden="true">欧</span><span class="acct__name">欧元账户<span class="acct__sub"><span class="num">17</span> 笔</span></span><span class="acct__state is-ok">已对平</span><span class="acct__bal num">€41,380<span class="c">.90</span></span></li>
+      </ul>
+      <a class="run__flag" href="#matching">
+        <span class="run__flag-dot" aria-hidden="true"></span>
+        <span>示例云主机：银行 <span class="num">1,200<span class="c">.00</span></span>，总账记录 <span class="num">1,020<span class="c">.00</span></span></span>
+        <span class="run__flag-go">去核查</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="sec tour" id="matching" aria-labelledby="tour-head">
+  <div class="container tour__grid">
+    <div class="tour__text">
+      <h2 id="tour-head">天亮前，账目已清晰。</h2>
+      <p class="lead">每晚四项任务自动运行，覆盖名下所有账户。</p>
+      <div class="tabs" role="tablist" aria-label="每晚运行任务" data-tabs>
+        <button class="tab" role="tab" type="button" id="t-match" aria-selected="true" aria-controls="p-match"><span class="tab__name">自动勾稽</span><span class="tab__line"><span>每笔银行流水按金额、日期与摘要自动匹配总账分录。</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-flag" aria-selected="false" aria-controls="p-flag" tabindex="-1"><span class="tab__name">差异标记</span><span class="tab__line"><span>未能匹配的流水会并排展示双边明细与差额。</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-rule" aria-selected="false" aria-controls="p-rule" tabindex="-1"><span class="tab__name">记账规则</span><span class="tab__line"><span>只需教一次手续费或批量款的处理方式，后续自动入账。</span></span></button>
+        <button class="tab" role="tab" type="button" id="t-close" aria-selected="false" aria-controls="p-close" tabindex="-1"><span class="tab__name">夜间关账</span><span class="tab__line"><span>所有账户对账进度实时推进至昨晚。</span></span></button>
+      </div>
+    </div>
+
+    <div class="tour__stage">
+      <div class="glass pane" role="tabpanel" id="p-match" aria-labelledby="t-match" tabindex="0">
+        <div class="pane__head"><p class="pane__title">公务卡户 · 10 月 13 日</p><p class="pane__meta">已勾稽 <span class="num">6</span> / <span class="num">7</span> 笔</p></div>
+        <table class="pairs">
+          <caption class="visually-hidden">银行流水与总账分录对照（示例）</caption>
+          <thead><tr><th scope="col">银行流水</th><th scope="col" class="r">金额</th><th scope="col"><span class="visually-hidden">状态</span></th><th scope="col">总账分录</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">示例客户甲</th><td class="num r">3,200<span class="c">.00</span></td><td class="tick" aria-label="已勾稽"></td><td>发票 2041</td></tr>
+            <tr><th scope="row">示例代发工资</th><td class="num r">−8,450<span class="c">.00</span></td><td class="tick" aria-label="已勾稽"></td><td>10 月薪酬</td></tr>
+            <tr class="is-open"><th scope="row">示例云主机</th><td class="num r">−1,200<span class="c">.00</span></td><td class="gap" aria-label="存在差异"></td><td>10 月主机费 <span class="num">−1,020<span class="c">.00</span></span></td></tr>
+            <tr><th scope="row">示例银行</th><td class="num r">−12<span class="c">.00</span></td><td class="tick" aria-label="已勾稽"></td><td>银行手续费</td></tr>
+            <tr><th scope="row">示例客户乙</th><td class="num r">900<span class="c">.00</span></td><td class="tick" aria-label="已勾稽"></td><td>发票 2043</td></tr>
+            <tr><th scope="row">示例保险</th><td class="num r">−300<span class="c">.00</span></td><td class="tick" aria-label="已勾稽"></td><td>10 月保险费</td></tr>
+            <tr><th scope="row">示例办公采购</th><td class="num r">−64<span class="c">.00</span></td><td class="tick" aria-label="已勾稽"></td><td>办公耗材</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="glass pane" role="tabpanel" id="p-flag" aria-labelledby="t-flag" tabindex="0" hidden>
+        <div class="pane__head"><p class="pane__title">10 月 14 日标出</p><p class="pane__meta">等待处理</p></div>
+        <div class="sides">
+          <div class="side"><p class="side__label">银行</p><p class="side__name">示例云主机</p><p class="side__meta">公务卡付款 · 10 月 13 日</p><p class="side__fig num">1,200<span class="c">.00</span></p></div>
+          <div class="side"><p class="side__label">总账</p><p class="side__name">10 月主机费</p><p class="side__meta">记账于 10 月 13 日</p><p class="side__fig num">1,020<span class="c">.00</span></p></div>
+        </div>
+        <div class="diff"><p>差额</p><p class="diff__fig num">180<span class="c">.00</span></p></div>
+        <div class="pane__acts"><button class="btn btn--sm" type="button">将 180.00 计入费用</button><button class="btn btn--ghost btn--sm" type="button">添加备注</button></div>
+      </div>
+
+      <div class="glass pane" role="tabpanel" id="p-rule" aria-labelledby="t-rule" tabindex="0" hidden>
+        <div class="pane__head"><p class="pane__title">规则</p><p class="pane__meta">已启用 <span class="num">3</span> 条，本月触发 <span class="num">214</span> 次</p></div>
+        <ul class="rules">
+          <li><span class="rule__text">低于 <span class="num">25<span class="c">.00</span></span> 的刷卡手续费自动计入银行费用</span><span class="switch is-on" role="img" aria-label="已开启"></span></li>
+          <li><span class="rule__text">代发工资批次按付款附言自动匹配</span><span class="switch is-on" role="img" aria-label="已开启"></span></li>
+          <li><span class="rule__text">欧元转账允许 <span class="num">0<span class="c">.50</span></span> 以内汇差自动配平</span><span class="switch is-on" role="img" aria-label="已开启"></span></li>
+          <li><span class="rule__text">退款交易自动关联原始扣款记录</span><span class="switch" role="img" aria-label="未开启"></span></li>
+        </ul>
+      </div>
+
+      <div class="glass pane" role="tabpanel" id="p-close" aria-labelledby="t-close" tabindex="0" hidden>
+        <div class="pane__head"><p class="pane__title">十月关账进度</p><p class="pane__meta">已核对至 10 月 <span class="num">29</span> 日</p></div>
+        <ul class="close">
+          <li><span>基本户</span><span class="bar" style="--p:100%"></span><span class="num">29/29</span></li>
+          <li><span>薪酬户</span><span class="bar" style="--p:100%"></span><span class="num">29/29</span></li>
+          <li class="is-open"><span>公务卡户</span><span class="bar" style="--p:93%"></span><span class="num">27/29</span></li>
+          <li><span>储备户</span><span class="bar" style="--p:100%"></span><span class="num">29/29</span></li>
+          <li><span>欧元账户</span><span class="bar" style="--p:100%"></span><span class="num">29/29</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec mornings" id="mornings" aria-labelledby="morn-head">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="morn-head">每天早晨，两分钟收工。</h2>
+      <p class="lead">七点准时收到一封简报，只看需要人工确认的那几笔。</p>
+    </div>
+    <div class="wells">
+      <figure class="well">
+        <div class="well__stage">
+          <div class="note" data-slot="note" data-alt="清晨七点的简报卡片：列出昨晚已勾稽笔数与唯一待核查项">
+            <div class="note__head"><span class="note__from"><span class="wordmark__dot" aria-hidden="true"></span>Closewise</span><span class="note__time num">07:00</span></div>
+            <p class="note__title">昨夜汇总：已勾稽 <span class="num">1,286</span> 笔，<span class="num">1</span> 笔待处理</p>
+            <p class="note__body">公务卡户有一笔支出与总账存在 <span class="num">180<span class="c">.00</span></span> 差额。</p>
+            <p class="note__link">查看差异详情</p>
+          </div>
+        </div>
+        <figcaption><span class="well__title">七点钟的晨间简报</span>昨晚哪些已平、哪笔未平，一眼尽知。</figcaption>
+      </figure>
+      <figure class="well">
+        <div class="well__stage">
+          <div class="hand" data-slot="assign" data-alt="带有备注与截止日期的差异项已指派给同事处理">
+            <p class="hand__title">示例云主机 <span class="num">180<span class="c">.00</span></span></p>
+            <div class="hand__row"><span class="who" aria-hidden="true">林</span><span><b>已指派给林晓</b><span class="hand__meta">31 日前完成</span></span></div>
+            <p class="hand__msg">“看起来像是年度附加包费用，能帮忙核对一下发票吗？”</p>
+            <div class="hand__acts"><span class="pill pill--on">已指派</span><span class="pill">标记已结清</span></div>
+          </div>
+        </div>
+        <figcaption><span class="well__title">直接交办给经办人</span>每条差异都带着上下文，直达负责核销的同事。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec month" id="october" aria-labelledby="month-head">
+  <div class="container">
+    <div class="sec__head">
+      <h2 id="month-head">十月，夜复一夜。</h2>
+      <p class="lead">每晚准时运行。共标出三笔差异，仅一笔待处理。</p>
+    </div>
+    <div class="month__stage"><div class="glass strip" role="img" aria-label="十月运行记录（示例）：已运行 29 个夜晚，3 日、14 日与 22 日出现差异，14 日仍待处理，30 日与 31 日尚未运行">
+      <span class="night" style="--h:85%" data-tip="10 月 1 日：468 笔"><i></i><b class="num">1</b></span>
+      <span class="night" style="--h:94%" data-tip="10 月 2 日：533 笔"><i></i><b class="num">2</b></span>
+      <span class="night is-flag" style="--h:38%" data-tip="10 月 3 日：139 笔，差异 24.00 已结清"><i></i><b class="num">3</b></span>
+      <span class="night" style="--h:38%" data-tip="10 月 4 日：143 笔"><i></i><b class="num">4</b></span>
+      <span class="night" style="--h:95%" data-tip="10 月 5 日：538 笔"><i></i><b class="num">5</b></span>
+      <span class="night" style="--h:92%" data-tip="10 月 6 日：522 笔"><i></i><b class="num">6</b></span>
+      <span class="night" style="--h:100%" data-tip="10 月 7 日：575 笔"><i></i><b class="num">7</b></span>
+      <span class="night" style="--h:87%" data-tip="10 月 8 日：486 笔"><i></i><b class="num">8</b></span>
+      <span class="night" style="--h:88%" data-tip="10 月 9 日：489 笔"><i></i><b class="num">9</b></span>
+      <span class="night" style="--h:38%" data-tip="10 月 10 日：142 笔"><i></i><b class="num">10</b></span>
+      <span class="night" style="--h:34%" data-tip="10 月 11 日：111 笔"><i></i><b class="num">11</b></span>
+      <span class="night" style="--h:88%" data-tip="10 月 12 日：492 笔"><i></i><b class="num">12</b></span>
+      <span class="night" style="--h:96%" data-tip="10 月 13 日：548 笔"><i></i><b class="num">13</b></span>
+      <span class="night is-flag is-open" style="--h:84%" data-tip="10 月 14 日：464 笔，差异 180.00 待处理"><i></i><b class="num">14</b></span>
+      <span class="night" style="--h:95%" data-tip="10 月 15 日：539 笔"><i></i><b class="num">15</b></span>
+      <span class="night" style="--h:91%" data-tip="10 月 16 日：512 笔"><i></i><b class="num">16</b></span>
+      <span class="night" style="--h:34%" data-tip="10 月 17 日：114 笔"><i></i><b class="num">17</b></span>
+      <span class="night" style="--h:36%" data-tip="10 月 18 日：124 笔"><i></i><b class="num">18</b></span>
+      <span class="night" style="--h:95%" data-tip="10 月 19 日：542 笔"><i></i><b class="num">19</b></span>
+      <span class="night" style="--h:99%" data-tip="10 月 20 日：566 笔"><i></i><b class="num">20</b></span>
+      <span class="night" style="--h:90%" data-tip="10 月 21 日：505 笔"><i></i><b class="num">21</b></span>
+      <span class="night is-flag" style="--h:90%" data-tip="10 月 22 日：505 笔，差异 90.00 已结清"><i></i><b class="num">22</b></span>
+      <span class="night" style="--h:97%" data-tip="10 月 23 日：554 笔"><i></i><b class="num">23</b></span>
+      <span class="night" style="--h:33%" data-tip="10 月 24 日：102 笔"><i></i><b class="num">24</b></span>
+      <span class="night" style="--h:34%" data-tip="10 月 25 日：111 笔"><i></i><b class="num">25</b></span>
+      <span class="night" style="--h:87%" data-tip="10 月 26 日：484 笔"><i></i><b class="num">26</b></span>
+      <span class="night" style="--h:99%" data-tip="10 月 27 日：567 笔"><i></i><b class="num">27</b></span>
+      <span class="night" style="--h:99%" data-tip="10 月 28 日：571 笔"><i></i><b class="num">28</b></span>
+      <span class="night is-last" style="--h:89%" data-tip="10 月 29 日：496 笔，昨晚"><i></i><b class="num">29</b></span>
+      <span class="night is-next" style="--h:100%" data-tip="10 月 30 日：今晚运行"><i></i><b class="num">30</b></span>
+      <span class="night is-next" style="--h:100%" data-tip="10 月 31 日：月末结账"><i></i><b class="num">31</b></span>
+    </div></div>
+    <dl class="tally">
+      <div><dt>已勾稽流水</dt><dd class="num">11,942</dd></div>
+      <div><dt>标出差异</dt><dd class="num">3</dd></div>
+      <div><dt>待处理差额</dt><dd class="num is-open">180<span class="c">.00</span></dd></div>
+      <div><dt>距关账天数</dt><dd class="num">2</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot" id="walkthrough">
+  <section class="close-band" aria-labelledby="book-head">
+    <img class="photo close-band__photo" src="photos/estuary.jpg" width="1920" height="1280" alt="暮色中静谧的河口湾，琥珀色天光下船只泊于锚位" loading="lazy">
+    <div class="close-band__scrim" aria-hidden="true"></div>
+    <div class="container close-band__in">
+      <div class="glass book">
+        <h2 id="book-head">从容度过十月关账。</h2>
+        <p class="lead">完整演示一个账期的运行全貌：从首夜对账到月末平稳关账。</p>
+        <form class="join join--dark" data-endpoint="" aria-labelledby="book-head" novalidate>
+          <label class="visually-hidden" for="book-email">工作邮箱</label>
+          <input id="book-email" name="email" type="email" autocomplete="email" placeholder="工作邮箱" required>
+          <button class="btn" type="submit">预约演示</button>
+        </form>
+      </div>
+    </div>
+  </section>
+  <div class="container foot__base">
+    <p class="wordmark"><span class="wordmark__dot" aria-hidden="true"></span>Closewise</p>
+    <nav class="foot__links" aria-label="页脚导航"><a href="#top">昨晚记录</a><a href="#matching">自动勾稽</a><a href="#mornings">晨间简报</a><a href="#october">十月总览</a><a href="#walkthrough">预约演示</a></nav>
+    <p class="foot__legal">&copy; 2026 Closewise</p>
+    <p class="foot__credits" data-credits>摄影署名：<a href="https://commons.wikimedia.org/wiki/File:Vallee-brouillard.jpg">Thomas Bresson</a>（CC BY 3.0）、<a href="https://commons.wikimedia.org/wiki/File:Conwy_Estuary_at_dusk_-_geograph.org.uk_-_4556293.jpg">Matt Harrop</a>（CC BY-SA 2.0），源自 Wikimedia Commons。</p>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+</body>
+</html>

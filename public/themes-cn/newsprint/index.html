@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>灯笼周报：赫布登桥周闻，每周一封电邮</title>
+  <meta name="description" content="《灯笼周报》是面向赫布登桥的本地新闻周刊，4,800 位订阅者免费阅读，并由读者以每月 5 英镑自愿赞助支持。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@700&family=Spectral:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳至正文</a>
+
+  <header class="folio">
+    <div class="container">
+      <div class="folio__bar">
+        <a class="wordmark" href="#top" aria-label="灯笼周报，返回首页">灯笼周报</a>
+        <p class="folio__dateline">赫布登桥 · 每周一期 · 邮件送达</p>
+        <nav class="folio__links" aria-label="页面导航">
+          <a href="#edition">样刊预览</a>
+          <a href="#who-pays">谁在买单</a>
+          <a class="btn btn--primary btn--sm" href="#subscribe">免费订阅</a>
+        </nav>
+      </div>
+      <hr class="rule--double">
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-head">
+      <div class="container hero__sheet">
+        <h1 id="hero-head">赫布登桥这一周。</h1>
+        <hr class="rule--double hero__rule">
+        <div class="hero__col">
+          <p class="hero__deck">本地新闻浓缩于一封邮件：免费阅读，读者供养。</p>
+          <nav class="hero__inside" aria-label="每期栏目">
+            <p>每期栏目</p>
+            <ul>
+              <li><a href="#edition" data-tab="t-plan">规划公示</a></li>
+              <li><a href="#edition" data-tab="t-council">议会动态</a></li>
+              <li><a href="#edition" data-tab="t-on">周末活动</a></li>
+              <li><a href="#edition" data-tab="t-letters">读者来信</a></li>
+            </ul>
+          </nav>
+          <div class="hero__box">
+            <form class="signup signup--box" id="subscribe" data-endpoint="" novalidate>
+              <h2 class="hero__ask">每周直达收件箱。</h2>
+              <label for="s-email">你的电子邮箱</label>
+              <input id="s-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+              <button class="btn btn--primary btn--block" type="submit">免费订阅</button>
+              <p class="signup__help" id="s-help" aria-live="polite"></p>
+            </form>
+            <p class="hero__terms">已有 4,800 位读者订阅。除非你主动赞助，否则永远免费。</p>
+          </div>
+        </div>
+        <figure class="hero__lead">
+          <div class="photo hero__photo" data-slot="lead" data-alt="可替换为你自己的赫布登桥主图：山谷中的小镇、雨中的街道或运河，黑白影调">
+            <img src="photos/hebden-bridge-53190059068-1920.jpg" width="2407" height="3009"
+                 alt="一艘窄船停泊在古老石造磨坊下方的运河上" style="object-position: 50% 58%" fetchpriority="high">
+          </div>
+          <figcaption>赫布登桥：磨坊脚下的运河窄船。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="edition" id="edition" aria-labelledby="edition-head">
+      <div class="container">
+        <div class="edition__head">
+          <h2 id="edition-head">一期样刊。</h2>
+          <p class="lead">每周四个板块，点选即可细看。</p>
+        </div>
+        <div class="switch" data-switch>
+          <div class="tabs" role="tablist" aria-label="周刊板块">
+            <button role="tab" id="t-plan" aria-controls="p-plan" aria-selected="true">规划公示</button>
+            <button role="tab" id="t-council" aria-controls="p-council" aria-selected="false" tabindex="-1">议会动态</button>
+            <button role="tab" id="t-on" aria-controls="p-on" aria-selected="false" tabindex="-1">周末活动</button>
+            <button role="tab" id="t-letters" aria-controls="p-letters" aria-selected="false" tabindex="-1">读者来信</button>
+          </div>
+
+          <section class="panel" role="tabpanel" id="p-plan" aria-labelledby="t-plan">
+            <div class="panel__intro">
+              <h3 class="panel__name">规划公示</h3>
+              <p>每份建设申请，以及提交意见的入口。</p>
+            </div>
+            <ol class="items">
+              <li class="items__lead"><h4>旧磨坊楼层改建公寓</h4><p>方案拟改内容，以及居民如何发表意见。</p></li>
+              <li><h4>联排住宅后院扩建</h4><a href="#subscribe">查看图纸</a></li>
+              <li><h4>保护区屋顶增设老虎窗</h4><a href="#subscribe">查看图纸</a></li>
+              <li><h4>河岸一棵老树申请砍伐</h4><a href="#subscribe">查看图纸</a></li>
+            </ol>
+          </section>
+
+          <section class="panel" role="tabpanel" id="p-council" aria-labelledby="t-council">
+            <div class="panel__intro">
+              <h3 class="panel__name">议会动态</h3>
+              <p>已表决的事项，以及下一次议程。</p>
+            </div>
+            <ol class="items">
+              <li class="items__lead"><h4>本次会议敲定了什么</h4><p>每项投票一句话概括，并附完整会议纪要。</p></li>
+              <li><h4>下次会议议程，逐条拆解</h4><a href="#subscribe">查看议程</a></li>
+              <li><h4>一位读者的提问与回复</h4><a href="#subscribe">阅读回复</a></li>
+            </ol>
+          </section>
+
+          <section class="panel" role="tabpanel" id="p-on" aria-labelledby="t-on">
+            <div class="panel__intro">
+              <h3 class="panel__name">周末活动</h3>
+              <p>从市政厅到小酒馆，本周末去处一览。</p>
+            </div>
+            <div class="days">
+              <div><h4>周五</h4><ul><li>露天电影夜</li><li>小酒馆现场演出</li></ul></div>
+              <div><h4>周六</h4><ul><li>集市日</li><li>车站出发徒步线</li><li>问答竞赛夜</li></ul></div>
+              <div><h4>周日</h4><ul><li>图书馆专题讲座</li><li>礼拜堂合唱音乐会</li></ul></div>
+            </div>
+          </section>
+
+          <section class="panel" role="tabpanel" id="p-letters" aria-labelledby="t-letters">
+            <div class="panel__intro">
+              <h3 class="panel__name">读者来信</h3>
+              <p>读者直接回信，回应上一期周刊的讨论。</p>
+            </div>
+            <ol class="items">
+              <li class="items__lead"><h4>关于磨坊改建公寓</h4><p>一位磨坊邻居谈及停车、采光与河道视线。</p></li>
+              <li><h4>关于集市日交通拥堵</h4><a href="#subscribe">阅读来信</a></li>
+              <li><h4>关于图书馆开放时间</h4><a href="#subscribe">阅读来信</a></li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="street" aria-labelledby="street-head">
+      <div class="container">
+        <div class="street__head">
+          <h2 id="street-head">用双脚走出来的新闻。</h2>
+          <p class="lead">雨水、长队与灯柱上的告示：小镇真实度过的这一周。</p>
+        </div>
+        <figure class="street__wide">
+          <div class="photo" data-slot="street" data-alt="可替换为你自己拍摄的赫布登桥日常街景，行人背影，黑白影调">
+            <img src="photos/english-queue-flickr-gagilas-1920.jpg" width="3224" height="2102" loading="lazy"
+                 alt="雨后湿漉漉的街道旁，打着伞在路口等候通行的行人" style="object-position: 50% 55%">
+          </div>
+          <figcaption>雨中，在路口等待绿灯。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="front" id="who-pays" aria-labelledby="front-head">
+      <div class="container">
+        <div class="front__sheet">
+          <hr class="rule--double">
+          <h2 id="front-head">谁为《灯笼周报》买单。</h2>
+          <p class="front__dateline">赫布登桥</p>
+          <div class="cols">
+            <p class="dropcap">《灯笼周报》每周飞入赫布登桥 4,800 个收件箱，阅读它不需要花一分钱。</p>
+            <p>采写这座小镇的成本，由自愿每月赞助 5 英镑的读者共同承担。</p>
+            <p>不付费的读者，在同一天收到的仍是完全相同的一封邮件。</p>
+          </div>
+          <dl class="score">
+            <div><dt>每周固定订阅读者</dt><dd>4,800</dd></div>
+            <div><dt>阅读每期全部内容</dt><dd>£0</dd></div>
+            <div><dt>自愿赞助读者每月支持</dt><dd>£5</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="notice" id="support" aria-labelledby="notice-head">
+      <div class="container notice__grid">
+        <div class="notice__text">
+          <h2 id="notice-head">免费读报，或点亮这盏灯。</h2>
+          <p class="lead">无论哪种选择，同一天收到同一封信。</p>
+        </div>
+        <form class="offer" data-endpoint="" novalidate>
+          <fieldset class="offer__choice">
+            <legend class="visually-hidden">选择订阅方式</legend>
+            <input type="radio" name="plan" id="o-free" value="free" checked data-label="免费订阅" data-done="下一期将发送至 {email}。">
+            <label for="o-free"><span class="offer__fig">免费</span><span class="offer__line">每周收到完整一期。</span></label>
+            <input type="radio" name="plan" id="o-support" value="support" data-label="每月 £5 支持" data-done="我们将发送邮件至 {email}，协助完成每月 5 英镑赞助设置。">
+            <label for="o-support"><span class="offer__fig">£5 <small>/ 月</small></span><span class="offer__line">同样的邮件，并为本地报道买单。</span></label>
+          </fieldset>
+          <label class="offer__label" for="p-email">你的电子邮箱</label>
+          <div class="offer__row">
+            <input id="p-email" name="email" type="email" inputmode="email" autocomplete="email" required>
+            <button class="btn btn--paper" type="submit" data-offer-btn>免费订阅</button>
+          </div>
+          <p class="signup__help" id="p-help" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="imprint">
+    <div class="container">
+      <div class="imprint__grid">
+        <p class="imprint__name">灯笼周报</p>
+        <p class="imprint__line">面向赫布登桥的每周本地新闻邮件，免费阅读，由读者赞助出版。</p>
+        <nav class="imprint__links" aria-label="页脚导航">
+          <a href="#subscribe">免费订阅</a>
+          <a href="#support">赞助支持</a>
+          <a href="#edition">样刊预览</a>
+        </nav>
+      </div>
+      <p class="imprint__credits" data-credits>摄影：<a href="https://commons.wikimedia.org/wiki/File:Hebden_Bridge_-_53190059068.jpg">Tim Green</a>（CC BY 2.0）、<a href="https://commons.wikimedia.org/wiki/File:English_queue_-_Flickr_-_gagilas.jpg">Petras Gagilas</a>（CC BY-SA 2.0），均来自 Wikimedia Commons。© 2026 灯笼周报。</p>
+    </div>
+  </footer>
+
+  <script>
+window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });
+
+/* the edition's parts: tabs move with the arrow keys; without script every part shows in order */
+document.querySelectorAll('[data-switch]').forEach((sw) => {
+  const tabs = [...sw.querySelectorAll('[role="tab"]')];
+  const show = (t, focus) => {
+    tabs.forEach((x) => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+    if (focus) t.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => show(t));
+    t.addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (d) { e.preventDefault(); show(tabs[(i + d + tabs.length) % tabs.length], true); }
+      if (e.key === 'Home') { e.preventDefault(); show(tabs[0], true); }
+      if (e.key === 'End') { e.preventDefault(); show(tabs[tabs.length - 1], true); }
+    });
+  });
+  show(tabs[0]);
+  document.querySelectorAll('[data-tab]').forEach((a) => a.addEventListener('click', () => { const t = document.getElementById(a.dataset.tab); if (t) show(t); }));
+});
+
+/* the close: the button names the choice */
+document.querySelectorAll('.offer').forEach((f) => {
+  const btn = f.querySelector('[data-offer-btn]');
+  f.querySelectorAll('input[name="plan"]').forEach((r) => r.addEventListener('change', () => { btn.textContent = r.dataset.label; f.dataset.done = r.dataset.done; }));
+  f.dataset.done = f.querySelector('input[name="plan"]:checked').dataset.done;
+});
+
+document.querySelectorAll('form[data-endpoint]').forEach((form) => {
+  const input = form.querySelector('input[type="email"]'), help = form.querySelector('[aria-live]');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const ok = input.checkValidity();
+    input.toggleAttribute('aria-invalid', !ok);
+    if (!ok) { input.setAttribute('aria-describedby', help.id); help.textContent = '邮箱格式似乎不完整，请按 name@example.com 格式填写。'; input.focus(); return; }
+    input.removeAttribute('aria-describedby');
+    if (!form.dataset.endpoint) { help.textContent = '未发送任何数据：此表单尚未接入邮件列表。'; return; }
+    fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form) })
+      .then((r) => { help.textContent = r.ok ? (form.dataset.done || '下一期将发送至 {email}。').replace('{email}', input.value.trim()) : '提交未成功，请稍后再试。'; })
+      .catch(() => { help.textContent = '提交未成功，请稍后再试。'; });
+  });
+});
+  </script>
+</body>
+</html>

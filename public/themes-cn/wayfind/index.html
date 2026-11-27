@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Platform：里斯本地铁实时班次与最快出口指引</title>
+<meta name="description" content="Platform 实时显示里斯本地铁各站发车时间、延误情况与最快出站车厢。完全免费。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;500;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="/themes-cn/_cjk.css">
+</head>
+<body>
+<a class="skip" href="#main">跳至正文</a>
+
+<header class="slab">
+  <div class="container slab__inner">
+    <a class="wordmark" href="#top" aria-label="Platform，返回顶部">Platform</a>
+    <nav class="slab__links" aria-label="主导航">
+      <a href="#departures">实时班次</a>
+      <a href="#exits">出站指引</a>
+      <a href="#delays">线路状态</a>
+    </nav>
+    <a class="btn btn--on-ink btn--small" href="#free">下载 Platform</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-head">
+  <div class="hero__grid">
+    <div class="hero__text">
+      <h1 id="hero-head">上车就对准出口。</h1>
+      <p class="lead">里斯本地铁每一站的实时发车、延误动态与最快出站车厢。</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="#free">免费获取 Platform</a>
+        <a class="btn" href="#departures">查看车站实况</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <figure class="frame hero__photo" data-slot="hero-photo" data-alt="里斯本地铁站台与进站列车">
+        <img src="photos/2025-08-06-lisbon-metro-train-waiting-at-santa-apol-nia-1920.jpg" width="1920" height="1281" fetchpriority="high" alt="一列红色车头的里斯本地铁列车停靠在浅色站台边，方向牌显示开往 Santa Apolónia" style="object-position: 62% 55%">
+      </figure>
+      <figure class="phone" data-slot="hero" data-kind="product" data-alt="Platform 手机端 Baixa-Chiado 站实况画面：双向近期班次、延误提醒，以及直达 Chiado 出口的车厢提示">
+        <div class="phone__screen" aria-hidden="true">
+          <div class="phone__head">
+            <span class="phone__station">Baixa-Chiado</span>
+            <span class="phone__lines"><i class="sw sw--blue"></i><i class="sw sw--green"></i></span>
+          </div>
+          <div class="board">
+            <p class="board__line"><i class="sw sw--blue"></i>蓝线</p>
+            <div class="board__row"><span class="board__to">Santa Apolónia</span><span class="board__min">2 分钟</span></div>
+            <div class="board__row"><span class="board__to">Reboleira</span><span class="board__min">4 分钟</span></div>
+            <p class="board__line"><i class="sw sw--green"></i>绿线</p>
+            <div class="board__row"><span class="board__to">Cais do Sodré</span><span class="board__min">3 分钟</span></div>
+            <div class="board__row board__row--late"><span class="board__to">Telheiras（晚点）</span><span class="board__min">+3</span></div>
+          </div>
+          <div class="exit">
+            <span class="exit__label">最快出口</span>
+            <span class="exit__where">车头车厢</span>
+            <span class="exit__to">Chiado 出口，扶梯口即达</span>
+          </div>
+          <div class="phone__foot"><span class="live">实时</span><span>刚刚更新</span></div>
+        </div>
+        <figcaption class="visually-hidden">Baixa-Chiado 站示例屏幕：开往 Santa Apolónia 2 分钟后到站，Reboleira 4 分钟，Cais do Sodré 3 分钟，Telheiras 方向晚点 3 分钟，前往 Chiado 出口请乘车头车厢。</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="departures band--ink" id="departures" aria-labelledby="dep-head">
+  <div class="container">
+    <div class="dep__head">
+      <div>
+        <h2 id="dep-head">两条线，双向班次。</h2>
+        <p class="lead">任选一座换乘站，精确到分钟查看所有经过列车。</p>
+      </div>
+      <div class="picker" role="radiogroup" aria-label="车站选择">
+        <button type="button" role="radio" aria-checked="true" data-station="alameda">Alameda</button>
+        <button type="button" role="radio" aria-checked="false" data-station="baixa">Baixa-Chiado</button>
+        <button type="button" role="radio" aria-checked="false" data-station="marques">Marquês</button>
+        <button type="button" role="radio" aria-checked="false" data-station="saldanha">Saldanha</button>
+      </div>
+    </div>
+    <table class="deptable">
+      <caption class="visually-hidden">所选车站的示例发车时刻</caption>
+      <thead><tr><th scope="col">线路</th><th scope="col">开往</th><th scope="col" class="num">下一班</th><th scope="col" class="num">再下一班</th><th scope="col" class="st">状态</th></tr></thead>
+      <tbody data-board>
+        <tr><td><i class="sw sw--green"></i>绿线</td><td>Cais do Sodré</td><td class="num">1 分钟</td><td class="num">6 分钟</td><td class="st">准点</td></tr>
+        <tr><td><i class="sw sw--green"></i>绿线</td><td>Telheiras</td><td class="num">3 分钟</td><td class="num">9 分钟</td><td class="st">准点</td></tr>
+        <tr><td><i class="sw sw--red"></i>红线</td><td>Aeroporto</td><td class="num">2 分钟</td><td class="num">8 分钟</td><td class="st">准点</td></tr>
+        <tr class="is-late"><td><i class="sw sw--red"></i>红线</td><td>São Sebastião</td><td class="num">5 分钟</td><td class="num">14 分钟</td><td class="st"><span>晚点 4 分钟</span></td></tr>
+      </tbody>
+    </table>
+    <p class="dep__note"><span class="live" data-live>App 内实时更新</span> 本页展示为示例时刻。</p>
+  </div>
+</section>
+
+<section class="exits" id="exits" aria-labelledby="exit-head">
+  <div class="container exits__grid">
+    <figure class="frame exits__photo" data-slot="photo-1" data-alt="里斯本地铁站内的楼梯与自动扶梯">
+      <img src="photos/metro-lisboa-january-2015-2a-1920.jpg" width="1920" height="1350" loading="lazy" decoding="async" alt="里斯本地铁站内，方形立柱旁的宽阔楼梯与向上运行的自动扶梯" style="object-position: 40% 50%">
+    </figure>
+    <div class="exits__text">
+      <h2 id="exit-head">下车就是楼梯口。</h2>
+      <p class="lead">出站指引屏会直接标出离你目标出口最近的那节车厢。</p>
+      <ol class="route" aria-label="Baixa-Chiado 站示例出站路线">
+        <li><b>车头</b><span>候车车厢</span></li>
+        <li><b>左侧</b><span>乘扶梯上行</span></li>
+        <li class="route__end"><b>Chiado</b><span>通往地面街道</span></li>
+      </ol>
+      <p class="exits__cap">Baixa-Chiado 站示例出站路线。</p>
+    </div>
+  </div>
+</section>
+
+<section class="lines" id="delays" aria-labelledby="del-head">
+  <div class="container">
+    <div class="lines__head">
+      <h2 id="del-head">进闸机前，先看哪条线晚点。</h2>
+      <p class="lead">刷卡进站前，各条线路运行状态一目了然。</p>
+    </div>
+    <ul class="lines__rows" aria-label="线路运行状态示例">
+      <li class="is-late"><i class="sw sw--blue"></i><b>蓝线</b><span class="ends">Reboleira 至 Santa Apolónia</span><span class="state"><span class="live" aria-hidden="true"></span>晚点 3 分钟</span></li>
+      <li><i class="sw sw--yellow"></i><b>黄线</b><span class="ends">Odivelas 至 Rato</span><span class="state">准点</span></li>
+      <li><i class="sw sw--green"></i><b>绿线</b><span class="ends">Telheiras 至 Cais do Sodré</span><span class="state">准点</span></li>
+      <li><i class="sw sw--red"></i><b>红线</b><span class="ends">São Sebastião 至 Aeroporto</span><span class="state">准点</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="close" id="free" aria-labelledby="free-head">
+  <div class="container close__grid">
+    <div class="close__head">
+      <h2 id="free-head">全网车站，免费使用。</h2>
+      <p class="lead">覆盖每一条线路，从街头入口到站台换乘，全程免费。</p>
+    </div>
+    <div class="close__act">
+      <a class="btn btn--ink" href="#free">免费获取 Platform</a>
+      <a class="btn btn--on-signal" href="#departures">查看车站实况</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container foot__inner">
+    <p class="foot__word">Platform</p>
+    <nav class="foot__links" aria-label="页脚导航">
+      <a href="#departures">实时班次</a>
+      <a href="#exits">出站指引</a>
+      <a href="#delays">线路状态</a>
+      <a href="#free">免费获取 Platform</a>
+    </nav>
+    <p class="foot__legal">© 2026 Platform。覆盖里斯本地铁全网车站。</p>
+    <p class="foot__credits" data-credits>摄影署名：<a href="https://commons.wikimedia.org/wiki/File:2025-08-06,_Lisbon_Metro_train_waiting_at_Santa_Apol%C3%B3nia.jpg">Patrycja Rosa (ptrcnull)</a>（CC BY 4.0）与 <a href="https://commons.wikimedia.org/wiki/File:Metro_Lisboa_January_2015-2a.jpg">Alvesgaspar</a>（CC BY-SA 4.0），来源 Wikimedia Commons。</p>
+  </div>
+</footer>
+
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] > img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script>
+// The station picker: sample times for four interchanges, swapped in place like a board.
+(() => {
+  const S = (line, to, next, then, late) => ({ line, to, next, then, late });
+  const boards = {
+    alameda: [S('green', 'Cais do Sodré', 1, 6), S('green', 'Telheiras', 3, 9), S('red', 'Aeroporto', 2, 8), S('red', 'São Sebastião', 5, 14, 4)],
+    baixa: [S('blue', 'Santa Apolónia', 2, 7), S('blue', 'Reboleira', 4, 10, 3), S('green', 'Cais do Sodré', 3, 8), S('green', 'Telheiras', 1, 6)],
+    marques: [S('blue', 'Santa Apolónia', 3, 9), S('blue', 'Reboleira', 1, 7), S('yellow', 'Rato', 2, 8), S('yellow', 'Odivelas', 6, 12, 2)],
+    saldanha: [S('yellow', 'Rato', 4, 10), S('yellow', 'Odivelas', 2, 8), S('red', 'Aeroporto', 1, 7, 2), S('red', 'São Sebastião', 3, 9)],
+  };
+  const name = { blue: '蓝线', yellow: '黄线', green: '绿线', red: '红线' };
+  const body = document.querySelector('[data-board]');
+  const live = document.querySelector('[data-live]');
+  const radios = [...document.querySelectorAll('[data-station]')];
+  const render = (key) => {
+    body.innerHTML = boards[key].map((r) => `<tr${r.late ? ' class="is-late"' : ''}><td><i class="sw sw--${r.line}"></i>${name[r.line]}</td><td>${r.to}</td><td class="num">${r.next} 分钟</td><td class="num">${r.then} 分钟</td><td class="st">${r.late ? `<span>晚点 ${r.late} 分钟</span>` : '准点'}</td></tr>`).join('');
+    live.classList.remove('is-blink'); void live.offsetWidth; live.classList.add('is-blink');
+  };
+  const pick = (b) => { radios.forEach((x) => { const on = x === b; x.setAttribute('aria-checked', String(on)); x.tabIndex = on ? 0 : -1; }); render(b.dataset.station); };
+  radios.forEach((b, i) => {
+    b.tabIndex = i === 0 ? 0 : -1;
+    b.addEventListener('click', () => pick(b));
+    b.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!k) return; e.preventDefault(); const n = radios[(i + k + radios.length) % radios.length]; pick(n); n.focus(); });
+  });
+})();
+</script>
+</body>
+</html>
