@@ -230,8 +230,10 @@
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 .hm-v2 .nav__pill-link:hover { background: var(--paper-2); color: var(--ink); }
+.hm-v2 .nav__pill-link--active { background: var(--paper-2); color: var(--ink); }
 .hm-v2 .nav.is-dark .nav__pill-link { color: var(--on-ink-2); }
-.hm-v2 .nav.is-dark .nav__pill-link:hover { background: var(--ink-raise-2); color: var(--on-ink); }
+.hm-v2 .nav.is-dark .nav__pill-link:hover,
+.hm-v2 .nav.is-dark .nav__pill-link--active { background: var(--ink-raise-2); color: var(--on-ink); }
 
 .hm-v2 .brand {
   display: inline-flex;

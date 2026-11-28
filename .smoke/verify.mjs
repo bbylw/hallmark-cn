@@ -18,7 +18,7 @@ const THEMES = [
 ]
 const ROUTES = [
   { path: '/', theme: 'hallmark-v2' },
-  { path: '/about', theme: 'almanac' },
+  { path: '/about', theme: 'hallmark-v2' },
   ...THEMES.map((t) => ({ path: `/themes/${t}`, theme: t })),
 ]
 

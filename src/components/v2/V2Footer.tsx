@@ -1,23 +1,36 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 import { AGENT_PANELS, type AgentPanel } from '../../data/v2-home'
 import { V2CopyButton } from './V2CopyButton'
 
 export function V2Footer() {
   const [activeAgent, setActiveAgent] = useState<AgentPanel['id']>('claude')
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
 
   return (
     <footer className="foot" id="install">
       <div className="wrap foot__top">
         <div className="foot__lead">
-          <a className="brand brand--lg" href="#top" aria-label="Hallmark，回到顶部">
-            <span className="brand__slash" aria-hidden="true">
-              /
-            </span>
-            <span className="brand__name" aria-hidden="true">
-              hallmark
-            </span>
-          </a>
+          {isHome ? (
+            <a className="brand brand--lg" href="#top" aria-label="Hallmark，回到顶部">
+              <span className="brand__slash" aria-hidden="true">
+                /
+              </span>
+              <span className="brand__name" aria-hidden="true">
+                hallmark
+              </span>
+            </a>
+          ) : (
+            <Link className="brand brand--lg" to="/" aria-label="Hallmark，返回首页">
+              <span className="brand__slash" aria-hidden="true">
+                /
+              </span>
+              <span className="brand__name" aria-hidden="true">
+                hallmark
+              </span>
+            </Link>
+          )}
           <p className="foot__line">免费开源 · MIT 许可协议 · Together AI 出品。</p>
         </div>
 
@@ -112,6 +125,7 @@ export function V2Footer() {
           >
             MIT 协议
           </a>
+          <Link to="/">返回首页</Link>
           <Link to="/about">关于与结构</Link>
         </nav>
         <p className="foot__by">

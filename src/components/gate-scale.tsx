@@ -1,134 +1,176 @@
 import { useState } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
-import { gateGroups, totalGates } from '../data/gates'
+import { gateGroups, totalGates, type GateTier } from '../data/gates'
 
-const CITED = [15, 19, 34, 41, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57]
+const TIER_META: Record<GateTier, { label: string; color: string; policy: string }> = {
+  Floor: {
+    label: 'Floor · 硬底线',
+    color: 'var(--accent)',
+    policy: '16 条不可豁免，任何交付绝不放行',
+  },
+  Reflex: {
+    label: 'Reflex · 反射门',
+    color: 'var(--ink)',
+    policy: '35 条默认拦截 AI 套路，放行需书面理由',
+  },
+  Finish: {
+    label: 'Finish · 工艺检查',
+    color: 'var(--muted)',
+    policy: '17 条动效、无障碍与实拍规范，逐条响应',
+  },
+}
 
-const EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
+const TICK_OWNERS: Array<{ idx: number; groupId: string; tier: GateTier }> = []
+let cursor = 0
+for (const g of gateGroups) {
+  for (let i = 0; i < g.count; i++) {
+    TICK_OWNERS.push({ idx: cursor + 1, groupId: g.id, tier: g.tier })
+    cursor++
+  }
+}
 
 /**
- * Hallmark v2.0.0 三层关卡刻度尺（Floor / Reflex / Finish）：
- * 1. 刻度尺高亮不可豁免的 Floor 硬底线；
- * 2. 支持切换 7 大校验域，显示所属层级（Floor / Reflex / Finish）与核心判据；
- * 3. 严格满足触控安全与交互状态纪律。
+ * Hallmark v2.7.0 68 道三层质量关卡精密刻度尺：
+ * - Floor（16）/ Reflex（35）/ Finish（17）按色区分；
+ * - 点击任意刻度或域筛选胶囊，即时展开对应防线细则。
  */
 export function GateScale() {
   const [selectedId, setSelectedId] = useState<string>('floor')
-  const reduce = useReducedMotion()
   const currentGroup = gateGroups.find((g) => g.id === selectedId) ?? gateGroups[0]
+  const tierInfo = TIER_META[currentGroup.tier]
 
   return (
-    <div>
-      <div className="meta flex items-baseline justify-between text-muted">
-        <span>检验关卡 · v2.7.0 三层体系</span>
-        <span>Floor 16 + Reflex / Finish ({totalGates})</span>
-      </div>
-
-      {/* 58 道刻度尺 */}
-      <div
-        className="mt-4 flex h-10 items-end gap-0.75 rounded p-1.5"
-        role="img"
-        aria-label={`${totalGates} 道关卡的刻度，其中 ${CITED.length} 道为重点检查项`}
-        style={{ backgroundColor: 'var(--hm-paper-2)' }}
-      >
-        {Array.from({ length: totalGates }, (_, i) => {
-          const n = i + 1
-          const on = CITED.includes(n)
-          return (
-            <span
-              key={n}
-              title={`Gate ${n}${on ? ' (核心关注)' : ''}`}
-              className="flex-1 origin-bottom cursor-help transition-transform duration-200 hover:scale-y-110"
-              style={{
-                height: on ? '100%' : n % 10 === 0 ? '70%' : '38%',
-                backgroundColor: on
-                  ? 'var(--hm-accent)'
-                  : 'var(--hm-rule-2)',
-                borderRadius: '1px',
-              }}
-            />
-          )
-        })}
-      </div>
-
-      {/* 族群标签行：水平滑动或折行 */}
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {gateGroups.map((g) => {
-          const isCurrent = g.id === selectedId
-          return (
-            <button
-              key={g.id}
-              type="button"
-              onClick={() => setSelectedId(g.id)}
-              aria-pressed={isCurrent}
-              className="tap flex items-center gap-1.5 rounded px-2.5 py-1 text-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-focus"
-              style={{
-                backgroundColor: isCurrent ? 'var(--hm-paper-3)' : 'transparent',
-                color: isCurrent ? 'var(--hm-ink)' : 'var(--hm-muted)',
-                fontWeight: isCurrent ? 600 : 400,
-                border: isCurrent
-                  ? 'var(--hm-rule-card) solid var(--hm-accent-line)'
-                  : 'var(--hm-rule-card) solid transparent',
-              }}
-            >
-              <span>{g.name}</span>
-              <span className="font-mono text-[10px] opacity-70">
-                {g.count}
-              </span>
-            </button>
-          )
-        })}
-      </div>
-
-      {/* 当前选中族群的判据卡片：切换时轻微上浮过渡 */}
-      <motion.div
-        key={currentGroup.id}
-        initial={reduce ? false : { opacity: 0, y: 4 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2, ease: EASE }}
-        className="mt-3 rounded-lg p-3.5"
-        style={{
-          backgroundColor: 'var(--hm-paper-2)',
-          border: 'var(--hm-rule-card) solid var(--hm-rule)',
-        }}
-      >
-        <div className="flex items-center justify-between gap-2 mb-2">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-paper border border-rule text-accent-line">
-            Tier: {currentGroup.tier}
-          </span>
-          <span className="font-mono text-[10px] text-muted">
-            {currentGroup.tier === 'Floor'
-              ? '不可豁免硬底线'
-              : currentGroup.tier === 'Reflex'
-                ? '默认反射门（可记录豁免）'
-                : '工艺细节点（不阻塞交付）'}
-          </span>
+    <section className="sec" id="gates" aria-labelledby="gates-title">
+      <div className="wrap">
+        <div className="head">
+          <h2 id="gates-title">{totalGates} 道三层质量关卡</h2>
+          <p className="head__sub">
+            交付品质不靠主观「看着还行」。每套页面都经过 Floor 硬底线、Reflex 反套路反射门与 Finish 工艺检查的逐条核验。
+          </p>
         </div>
-        <div className="font-medium text-ink-2 text-[13px] text-pretty" style={{ lineHeight: 1.75 }}>
-          {currentGroup.blurb}
-        </div>
-        <ul className="mt-1.5 flex flex-col divide-y divide-rule/50">
-          {currentGroup.samples.slice(0, 2).map((s, idx) => (
-            <li key={idx} className="flex items-start gap-2.5 py-2.5 text-muted">
-              {s.no ? (
-                <span className="font-mono text-xs font-bold text-accent-line shrink-0 mt-0.5">
-                  gate {s.no}
-                </span>
-              ) : (
-                <span className="size-1 rounded-full shrink-0 mt-2" style={{ backgroundColor: 'var(--hm-rule-2)' }} />
-              )}
-              <span className="text-xs text-pretty" style={{ lineHeight: 1.75 }}>{s.text}</span>
-            </li>
-          ))}
-        </ul>
-      </motion.div>
 
-      <p
-        className="mt-2.5 text-xs text-muted font-mono"
-        style={{ lineHeight: 1.75 }}
-      >
-        v2.7.0 将关卡分为 Floor（不可豁免）、Reflex（需说明理由才可放行）与 Finish 三层，通过 sloplint --render 八宽度实机验证。
-      </p>
-    </div>
+        {/* 三层防线摘要卡片 */}
+        <div className="ab-tiers">
+          {(['Floor', 'Reflex', 'Finish'] as GateTier[]).map((tier) => {
+            const count = gateGroups
+              .filter((g) => g.tier === tier)
+              .reduce((sum, g) => sum + g.count, 0)
+            const info = TIER_META[tier]
+            return (
+              <div key={tier} className="ab-tier">
+                <div className="ab-tier__top">
+                  <span className="ab-tier__name">
+                    <span
+                      className="ab-tier__dot"
+                      style={{ backgroundColor: info.color }}
+                      aria-hidden
+                    />
+                    {info.label}
+                  </span>
+                  <span className="ab-tier__count">{count} 道</span>
+                </div>
+                <p className="ab-tier__desc">{info.policy}</p>
+              </div>
+            )
+          })}
+        </div>
+
+        {/* 68 刻度交互标尺 + 检查面板 */}
+        <div className="ab-ruler-wrap">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div className="seg" role="group" aria-label="选择校验域">
+              {gateGroups.map((g) => {
+                const active = g.id === selectedId
+                return (
+                  <button
+                    key={g.id}
+                    type="button"
+                    onClick={() => setSelectedId(g.id)}
+                    aria-pressed={active}
+                    className="pill"
+                  >
+                    <span>{g.name}</span>
+                    <span className="pill__n">{g.count}</span>
+                  </button>
+                )
+              })}
+            </div>
+            <span className="font-mono text-xs text-muted">
+              点击刻度或上方标签切换检验域
+            </span>
+          </div>
+
+          <div
+            className="ab-ruler"
+            role="group"
+            aria-label={`${totalGates} 道质量关卡刻度标尺`}
+          >
+            {TICK_OWNERS.map((tick) => {
+              const isSelected = tick.groupId === selectedId
+              const color = TIER_META[tick.tier].color
+              const heightPct = isSelected ? '100%' : tick.idx % 5 === 0 ? '62%' : '38%'
+              return (
+                <button
+                  key={tick.idx}
+                  type="button"
+                  onClick={() => setSelectedId(tick.groupId)}
+                  title={`Gate ${tick.idx} · ${tick.tier}`}
+                  aria-label={`选择关卡 ${tick.idx} 所属校验域`}
+                  className="ab-tick"
+                  style={{
+                    height: heightPct,
+                    backgroundColor: color,
+                    opacity: isSelected ? 1 : 0.28,
+                  }}
+                />
+              )
+            })}
+          </div>
+
+          <div className="ab-gate-sheet" aria-live="polite">
+            <div className="ab-gate-sheet__head">
+              <div>
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span
+                    className="ab-gate-badge"
+                    style={{
+                      backgroundColor:
+                        currentGroup.tier === 'Floor'
+                          ? 'var(--accent-soft)'
+                          : 'var(--paper-2)',
+                      color:
+                        currentGroup.tier === 'Floor'
+                          ? '#b43600'
+                          : 'var(--ink)',
+                      boxShadow: 'inset 0 0 0 1px var(--line)',
+                    }}
+                  >
+                    {tierInfo.label}
+                  </span>
+                  <h3 className="text-lg font-semibold text-ink">
+                    {currentGroup.name}（{currentGroup.count} 条）
+                  </h3>
+                </div>
+                <p className="mt-2 text-sm text-ink-2">{currentGroup.blurb}</p>
+              </div>
+            </div>
+
+            <ul className="ab-gate-rules">
+              {currentGroup.samples.map((s, idx) => (
+                <li key={idx} className="ab-gate-rule">
+                  <div className="ab-gate-rule__no">
+                    {s.no ? `GATE ${s.no.toUpperCase()}` : `RULE 0${idx + 1}`}
+                  </div>
+                  <p className="ab-gate-rule__txt">{s.text}</p>
+                </li>
+              ))}
+            </ul>
+
+            <p className="mt-4 font-mono text-xs text-muted">
+              实机验收：每次生成均运行 sloplint --render 遍历 8 个视口宽度排查溢出与对比度，并由独立上下文子代理冷眼终审。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
   )
 }

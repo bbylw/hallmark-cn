@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useLocation } from 'react-router'
 
 export function V2Nav() {
   const navRef = useRef<HTMLElement>(null)
+  const { pathname } = useLocation()
+  const isHome = pathname === '/'
+  const isAbout = pathname.startsWith('/about')
   const [stuck, setStuck] = useState(false)
   const [dark, setDark] = useState(false)
   const [starText, setStarText] = useState<string | null>(null)
@@ -14,7 +17,7 @@ export function V2Nav() {
       setStuck(window.scrollY > 8)
       const navH = navRef.current?.offsetHeight ?? 72
       const y = navH - 1
-      const darkSections = document.querySelectorAll('.hm-v2 .made, .hm-v2 .foot')
+      const darkSections = document.querySelectorAll('.hm-v2 .made, .hm-v2 .ab-dark, .hm-v2 .foot')
       let inDark = false
       darkSections.forEach((el) => {
         const r = el.getBoundingClientRect()
@@ -62,18 +65,44 @@ export function V2Nav() {
       data-nav
     >
       <div className="wrap nav__in">
-        <a className="brand" href="#top" aria-label="Hallmark，回到顶部">
-          <span className="brand__slash" aria-hidden="true">
-            /
-          </span>
-          <span className="brand__name" aria-hidden="true">
-            hallmark
-          </span>
-        </a>
-        <div className="nav__right">
-          <Link to="/about" className="nav__pill-link nav__pill-link--hide-xs">
-            关于与结构
+        {isHome ? (
+          <a className="brand" href="#top" aria-label="Hallmark，回到顶部">
+            <span className="brand__slash" aria-hidden="true">
+              /
+            </span>
+            <span className="brand__name" aria-hidden="true">
+              hallmark
+            </span>
+          </a>
+        ) : (
+          <Link className="brand" to="/" aria-label="Hallmark，返回首页">
+            <span className="brand__slash" aria-hidden="true">
+              /
+            </span>
+            <span className="brand__name" aria-hidden="true">
+              hallmark
+            </span>
           </Link>
+        )}
+        <div className="nav__right">
+          {isAbout ? (
+            <>
+              <Link to="/" className="nav__pill-link">
+                首页
+              </Link>
+              <Link
+                to="/about"
+                aria-current="page"
+                className="nav__pill-link nav__pill-link--active nav__pill-link--hide-xs"
+              >
+                关于与结构
+              </Link>
+            </>
+          ) : (
+            <Link to="/about" className="nav__pill-link nav__pill-link--hide-xs">
+              关于与结构
+            </Link>
+          )}
           <a
             className="gh"
             href="https://github.com/Nutlope/hallmark"

@@ -1,0 +1,934 @@
+/* Hallmark v2.7.0 关于与结构页（Scoped under .hm-v2.ab-page）
+   延续 .hm-v2 的暖白纸面 #FAFAF9、黑曜石深色展区 #0F0F0E 与朱砂红信号色 #FC4C02，
+   实现 Colophon 出版版权页、四步工作流、21 宏观结构交互蓝图台、68 关卡精密刻度尺与 21 实景案例库。 */
+
+.hm-v2.ab-page {
+  overflow-x: clip;
+}
+
+/* ---------- 1. Colophon Hero + Telemetry Card ---------- */
+.hm-v2.ab-page .ab-hero {
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--nav-h) + clamp(36px, 6vh, 72px));
+  padding-bottom: clamp(56px, 7vw, 96px);
+  border-bottom: 1px solid var(--line);
+  overflow: clip;
+}
+
+.hm-v2.ab-page .ab-hero .guides {
+  transform: none;
+  height: 100%;
+  opacity: 0.72;
+}
+
+.hm-v2.ab-page .ab-hero__grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-7) var(--s-6);
+  align-items: start;
+}
+
+.hm-v2.ab-page .ab-hero__copy {
+  grid-column: 1 / span 7;
+  min-width: 0;
+}
+
+.hm-v2.ab-page .ab-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.hm-v2.ab-page .ab-kicker__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+}
+
+.hm-v2.ab-page .ab-hero h1 {
+  margin-top: var(--s-3);
+  max-width: 14ch;
+  font-size: clamp(2.5rem, 1.5rem + 3.1vw, 4.4rem);
+  line-height: 1.08;
+  letter-spacing: var(--display-track-h1);
+  font-variation-settings: "opsz" 72;
+}
+
+.hm-v2.ab-page .ab-hero__lead {
+  margin-top: var(--s-5);
+  max-width: 52ch;
+  font-size: clamp(1rem, 0.96rem + 0.25vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--ink-2);
+}
+
+.hm-v2.ab-page .ab-hero__lead code,
+.hm-v2.ab-page .ab-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--paper-2);
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.hm-v2.ab-page .ab-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-top: var(--s-6);
+}
+
+.hm-v2.ab-page .ab-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--paper);
+  color: var(--ink-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+
+.hm-v2.ab-page .ab-jump:hover {
+  background: var(--paper-2);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+.hm-v2.ab-page .ab-jump span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+/* Telemetry Sheet on Right of Hero */
+.hm-v2.ab-page .ab-telem {
+  grid-column: 8 / -1;
+  min-width: 0;
+  border-radius: var(--r);
+  background: var(--paper);
+  padding: var(--s-6);
+  box-shadow: var(--shadow-2);
+}
+
+.hm-v2.ab-page .ab-telem__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hm-v2.ab-page .ab-telem__ver {
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--accent-soft);
+  color: #b43600;
+  font-weight: 600;
+}
+
+.hm-v2.ab-page .ab-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-4);
+  padding-block: var(--s-5);
+  border-bottom: 1px solid var(--line);
+}
+
+.hm-v2.ab-page .ab-metric__val {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.6rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-v2.ab-page .ab-metric__label {
+  margin-top: var(--s-1);
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.hm-v2.ab-page .ab-genres {
+  padding-top: var(--s-4);
+}
+
+.hm-v2.ab-page .ab-genres__label {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hm-v2.ab-page .ab-bar {
+  display: flex;
+  height: 8px;
+  gap: 3px;
+  margin-top: var(--s-2);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.hm-v2.ab-page .ab-bar__seg {
+  height: 100%;
+  border-radius: 2px;
+}
+
+.hm-v2.ab-page .ab-genre-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.hm-v2.ab-page .ab-genre-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-in);
+  background: var(--paper-2);
+  font-size: var(--text-small);
+}
+
+.hm-v2.ab-page .ab-genre-item__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hm-v2.ab-page .ab-genre-item__swatch {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.hm-v2.ab-page .ab-genre-item__count {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 2. Philosophy, 4-Step Workflow & Spec Matrix ---------- */
+.hm-v2.ab-page .ab-sec {
+  padding-block: clamp(64px, 7vw, 120px);
+}
+
+.hm-v2.ab-page .ab-split {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-8) var(--s-6);
+  align-items: start;
+}
+
+.hm-v2.ab-page .ab-split__left {
+  grid-column: 1 / span 6;
+  min-width: 0;
+}
+
+.hm-v2.ab-page .ab-split__right {
+  grid-column: 7 / -1;
+  min-width: 0;
+}
+
+.hm-v2.ab-page .ab-h2 {
+  font-size: clamp(1.65rem, 1.25rem + 1.3vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: var(--display-track);
+}
+
+.hm-v2.ab-page .ab-prose {
+  margin-top: var(--s-4);
+  font-size: var(--text-body);
+  line-height: 1.72;
+  color: var(--ink-2);
+}
+
+.hm-v2.ab-page .ab-link-inline {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-2);
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) var(--ease), text-decoration-color var(--dur-fast) var(--ease);
+}
+
+.hm-v2.ab-page .ab-link-inline:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.hm-v2.ab-page .ab-steps {
+  margin: var(--s-6) 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+
+.hm-v2.ab-page .ab-steps li {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--s-3);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.hm-v2.ab-page .ab-steps__no {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.hm-v2.ab-page .ab-steps__title {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hm-v2.ab-page .ab-steps__desc {
+  margin-top: var(--s-1);
+  font-size: var(--text-small);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Spec Matrix Sheet */
+.hm-v2.ab-page .ab-spec {
+  border-radius: var(--r);
+  background: var(--paper);
+  padding: var(--s-6);
+  box-shadow: var(--shadow-1);
+}
+
+.hm-v2.ab-page .ab-spec__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-bottom: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.hm-v2.ab-page .ab-spec__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.hm-v2.ab-page .ab-spec__dl {
+  margin: 0;
+}
+
+.hm-v2.ab-page .ab-spec__row {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--s-2) var(--s-4);
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--line);
+}
+
+.hm-v2.ab-page .ab-spec__row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.hm-v2.ab-page .ab-spec__row dt {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+  padding-top: 2px;
+}
+
+.hm-v2.ab-page .ab-spec__row dd {
+  margin: 0;
+  min-width: 0;
+}
+
+.hm-v2.ab-page .ab-spec__v {
+  display: block;
+  font-size: var(--text-ui);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.hm-v2.ab-page .ab-spec__d {
+  display: block;
+  margin-top: 3px;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.hm-v2.ab-page .ab-verify {
+  margin-top: var(--s-5);
+  padding: var(--s-4) var(--s-5);
+  border-radius: var(--r-in);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  font-size: var(--text-small);
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+
+.hm-v2.ab-page .ab-verify code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+}
+
+/* ---------- 3. Dark Obsidian 21-Macrostructure Blueprint Studio ---------- */
+.hm-v2.ab-page .ab-dark {
+  background: var(--ink);
+  color: var(--on-ink);
+  padding-block: clamp(72px, 8vw, 128px);
+  overflow: clip;
+}
+
+.hm-v2.ab-page .ab-bp {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--s-6);
+  align-items: start;
+}
+
+.hm-v2.ab-page .ab-bp__stage {
+  grid-column: 1 / span 5;
+  position: sticky;
+  top: calc(var(--nav-h) + var(--s-5));
+  min-width: 0;
+  border-radius: var(--r);
+  background: var(--ink-raise);
+  padding: var(--s-6);
+  box-shadow: 0 0 0 1px var(--on-ink-line), 0 30px 60px -28px var(--black-90);
+}
+
+.hm-v2.ab-page .ab-bp__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.hm-v2.ab-page .ab-bp__badge {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-on-ink);
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--accent-14);
+}
+
+.hm-v2.ab-page .ab-bp__en {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--on-ink-muted);
+}
+
+/* Machined 16:10 Blueprint Schematic */
+.hm-v2.ab-page .ab-wire {
+  position: relative;
+  margin-top: var(--s-4);
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  border-radius: var(--r-in);
+  background: var(--ink-paper);
+  background-image:
+    repeating-linear-gradient(90deg, rgb(245 245 243 / 0.04) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(0deg, rgb(245 245 243 / 0.04) 0 1px, transparent 1px 24px);
+  box-shadow: inset 0 0 0 1px var(--on-ink-line);
+  overflow: hidden;
+}
+
+.hm-v2.ab-page .ab-wire__block {
+  position: absolute;
+  border-radius: 3px;
+  transition: transform 320ms var(--ease-out), opacity 260ms var(--ease);
+}
+
+.hm-v2.ab-page .ab-wire__block--nav {
+  background: rgb(245 245 243 / 0.14);
+}
+
+.hm-v2.ab-page .ab-wire__block--ink {
+  background: var(--on-ink);
+}
+
+.hm-v2.ab-page .ab-wire__block--accent {
+  background: var(--accent);
+}
+
+.hm-v2.ab-page .ab-wire__block--media {
+  background: var(--ink-raise-2);
+  box-shadow: inset 0 0 0 1px var(--on-ink-line-2);
+}
+
+.hm-v2.ab-page .ab-wire__block--muted {
+  background: rgb(245 245 243 / 0.24);
+}
+
+.hm-v2.ab-page .ab-wire__block--line {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(245 245 243 / 0.22);
+}
+
+.hm-v2.ab-page .ab-bp__title {
+  margin-top: var(--s-5);
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.35rem + 0.7vw, 2.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--on-ink);
+}
+
+.hm-v2.ab-page .ab-bp__desc {
+  margin-top: var(--s-2);
+  font-size: var(--text-ui);
+  line-height: 1.65;
+  color: var(--on-ink-2);
+}
+
+.hm-v2.ab-page .ab-bp__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--on-ink-line);
+}
+
+.hm-v2.ab-page .ab-bp__use {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--on-ink-muted);
+}
+
+.hm-v2.ab-page .ab-bp__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 var(--s-4);
+  border-radius: var(--r-pill);
+  background: var(--on-ink);
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-decoration: none;
+  transition: transform var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.hm-v2.ab-page .ab-bp__cta:hover {
+  background: var(--accent);
+  color: var(--paper);
+}
+
+.hm-v2.ab-page .ab-bp__cta:active {
+  transform: scale(0.97);
+}
+
+.hm-v2.ab-page .ab-bp__grid {
+  grid-column: 6 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-width: 0;
+}
+
+.hm-v2.ab-page .ab-bp__cell {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px;
+  padding: var(--s-3) var(--s-3);
+  border: 0;
+  border-radius: var(--r-in);
+  background: var(--ink-raise);
+  box-shadow: inset 0 0 0 1px var(--on-ink-line);
+  color: var(--on-ink-2);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.hm-v2.ab-page .ab-bp__cell:hover {
+  background: var(--ink-raise-2);
+  color: var(--on-ink);
+  box-shadow: inset 0 0 0 1px var(--on-ink-line-2);
+}
+
+.hm-v2.ab-page .ab-bp__cell[aria-pressed="true"] {
+  background: var(--ink-raise-2);
+  color: var(--on-ink);
+  box-shadow: inset 0 0 0 1.5px var(--accent), 0 8px 20px -12px rgb(252 76 2 / 0.45);
+}
+
+.hm-v2.ab-page .ab-bp__cell-top {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--on-ink-muted);
+}
+
+.hm-v2.ab-page .ab-bp__cell[aria-pressed="true"] .ab-bp__cell-top span:first-child {
+  color: var(--accent-on-ink);
+}
+
+.hm-v2.ab-page .ab-bp__cell-zh {
+  font-size: var(--text-ui);
+  font-weight: 600;
+  line-height: 1.25;
+  color: inherit;
+}
+
+.hm-v2.ab-page .ab-bp__cell-en {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--on-ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ---------- 4. Three-Tier Quality Gates Precision Ruler ---------- */
+.hm-v2.ab-page .ab-tiers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-4);
+  margin-bottom: var(--s-6);
+}
+
+.hm-v2.ab-page .ab-tier {
+  border-radius: var(--r-in);
+  background: var(--paper);
+  padding: var(--s-4) var(--s-5);
+  box-shadow: var(--shadow-1);
+}
+
+.hm-v2.ab-page .ab-tier__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+.hm-v2.ab-page .ab-tier__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-ui);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.hm-v2.ab-page .ab-tier__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.hm-v2.ab-page .ab-tier__count {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.hm-v2.ab-page .ab-tier__desc {
+  margin-top: var(--s-2);
+  font-size: var(--text-small);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.hm-v2.ab-page .ab-ruler-wrap {
+  border-radius: var(--r);
+  background: var(--paper);
+  padding: var(--s-5);
+  box-shadow: var(--shadow-1);
+}
+
+.hm-v2.ab-page .ab-ruler {
+  display: grid;
+  grid-template-columns: repeat(68, minmax(0, 1fr));
+  align-items: end;
+  gap: 2px;
+  height: 44px;
+  padding: var(--s-2);
+  border-radius: var(--r-in);
+  background: var(--paper-2);
+}
+
+.hm-v2.ab-page .ab-tick {
+  border: 0;
+  padding: 0;
+  border-radius: 1.5px;
+  cursor: pointer;
+  transition: transform 140ms var(--ease), opacity 140ms var(--ease);
+}
+
+.hm-v2.ab-page .ab-tick:hover {
+  transform: scaleY(1.12);
+}
+
+.hm-v2.ab-page .ab-gate-sheet {
+  margin-top: var(--s-5);
+  padding-top: var(--s-5);
+  border-top: 1px solid var(--line);
+}
+
+.hm-v2.ab-page .ab-gate-sheet__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.hm-v2.ab-page .ab-gate-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.hm-v2.ab-page .ab-gate-rules {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hm-v2.ab-page .ab-gate-rule {
+  padding: var(--s-4);
+  border-radius: var(--r-in);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+}
+
+.hm-v2.ab-page .ab-gate-rule__no {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.hm-v2.ab-page .ab-gate-rule__txt {
+  margin-top: 4px;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* ---------- 5. Case Studies Gallery ---------- */
+.hm-v2.ab-page .ab-gallery-sec {
+  padding-block: clamp(64px, 7vw, 120px) clamp(80px, 8vw, 136px);
+  border-top: 1px solid var(--line);
+}
+
+.hm-v2.ab-page .ab-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-7) var(--s-5);
+  margin-top: var(--s-6);
+}
+
+.hm-v2.ab-page .ab-case {
+  min-width: 0;
+}
+
+.hm-v2.ab-page .ab-case__link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.hm-v2.ab-page .ab-shot {
+  display: block;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--paper-2);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur) var(--ease-spring), box-shadow var(--dur) var(--ease);
+}
+
+.hm-v2.ab-page .ab-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 420ms var(--ease-out);
+}
+
+.hm-v2.ab-page .ab-case__link:hover .ab-shot {
+  box-shadow: 0 0 0 2px var(--ink), var(--shadow-2);
+}
+
+.hm-v2.ab-page .ab-case__link:hover .ab-shot img {
+  transform: scale(1.02);
+}
+
+.hm-v2.ab-page .ab-case__link:focus-visible {
+  outline: none;
+}
+
+.hm-v2.ab-page .ab-case__link:focus-visible .ab-shot {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.hm-v2.ab-page .ab-case__meta {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+
+.hm-v2.ab-page .ab-case__name {
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.hm-v2.ab-page .ab-case__link:hover .ab-case__name {
+  color: var(--accent);
+}
+
+.hm-v2.ab-page .ab-case__cat {
+  margin-top: 2px;
+  font-size: var(--text-small);
+  color: var(--muted);
+}
+
+.hm-v2.ab-page .ab-case__tag {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1024px) {
+  .hm-v2.ab-page .ab-hero__copy,
+  .hm-v2.ab-page .ab-telem,
+  .hm-v2.ab-page .ab-split__left,
+  .hm-v2.ab-page .ab-split__right,
+  .hm-v2.ab-page .ab-bp__stage,
+  .hm-v2.ab-page .ab-bp__grid {
+    grid-column: 1 / -1;
+  }
+
+  .hm-v2.ab-page .ab-bp__stage {
+    position: static;
+  }
+
+  .hm-v2.ab-page .ab-bp__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hm-v2.ab-page .ab-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .hm-v2.ab-page .ab-tiers {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-v2.ab-page .ab-bp__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hm-v2.ab-page .ab-ruler {
+    gap: 1px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hm-v2.ab-page .ab-metrics,
+  .hm-v2.ab-page .ab-genre-list,
+  .hm-v2.ab-page .ab-gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hm-v2.ab-page .ab-spec__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .hm-v2.ab-page .ab-bp__cell {
+    min-height: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hm-v2.ab-page .ab-wire__block,
+  .hm-v2.ab-page .ab-shot img,
+  .hm-v2.ab-page .ab-tick {
+    transition: none;
+  }
+}
