@@ -3,12 +3,16 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "images": "bun run scripts/optimize-images.mjs",
+    "images": "node scripts/optimize-images.mjs",
     "serve": "node .smoke/serve.mjs",
     "verify": "node .smoke/verify.mjs",
     "photos": "node scripts/gen-photos.mjs",
@@ -47,7 +51,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "playwright-core": "^1.65.1",
-    "sharp": "^0.35.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.0"

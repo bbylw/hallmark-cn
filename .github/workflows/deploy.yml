@@ -20,13 +20,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: oven-sh/setup-bun@v2
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: pnpm
 
       - name: 安装依赖
-        run: bun install --frozen-lockfile
+        run: pnpm install --frozen-lockfile
 
       - name: 构建
-        run: bun run build
+        run: pnpm run build
 
       # BrowserRouter 的深链接回退：Pages 找不到的路径把 index.html 交出去，
       # 前端路由接管。没有这一步，直接打开 /themes/bloom 会 404

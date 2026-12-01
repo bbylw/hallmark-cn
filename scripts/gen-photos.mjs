@@ -1,8 +1,8 @@
 // 用 agnes-text-to-image skill 生成主题页需要的摄影/配图。
-// 输出落到 assets/examples/，再跑 `bun run images` 压成 webp + jpg。
+// 输出落到 assets/examples/，再跑 `pnpm run images` 压成 webp + jpg。
 //
-// 用法：bun run photos            生成全部
-//       bun run photos atelier   只生成带这个前缀的
+// 用法：pnpm run photos            生成全部
+//       pnpm run photos atelier   只生成带这个前缀的
 import { spawn } from 'node:child_process'
 import { existsSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -88,4 +88,4 @@ const children = picked.map(
 )
 
 await Promise.all(children)
-console.log('\n全部结束。接着跑 bun run images 压图。')
+console.log('\n全部结束。接着跑 pnpm run images 压图。')

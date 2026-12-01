@@ -1,5 +1,5 @@
 // 把 assets/examples 里的原图压成 public/examples 下的 webp + jpg 兜底。
-// 用法：bun run images
+// 用法：pnpm run images
 import { mkdir, readdir } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'

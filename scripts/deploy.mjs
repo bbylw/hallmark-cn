@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 /**
- * 部署：触发 GitHub Actions（Actions 里用 Bun 构建），并盯到跑完。
+ * 部署：触发 GitHub Actions（Actions 里用 pnpm 构建），并盯到跑完。
  * Pages 的源是 GitHub Actions 工作流，不是 gh-pages 分支；
  * 自定义域 hallmark.ndjp.net 由 public/CNAME 声明，随构建产物一起上传。
  *
  * 日常更新其实不用这条命令：git push 到 main 就会自动构建部署。
- * `bun run deploy` 用于手动重跑（比如 Pages 出了状况）。
+ * `pnpm run deploy` 用于手动重跑（比如 Pages 出了状况）。
  *
- * 用法：bun run deploy
+ * 用法：pnpm run deploy
  */
 import { execSync } from 'node:child_process'
 

@@ -37,7 +37,7 @@ const SPEC = [
   [
     '技术栈',
     'Vite 8.4 · React 19.3 · TS 7 · Tailwind 4.3',
-    'React Router 8.5 · Motion 14.14 · Bun 驱动构建与 Playwright 全站审计',
+    'React Router 8.5 · Motion 14.14 · pnpm 驱动构建与 Playwright 全站审计',
   ],
 ]
 
@@ -261,7 +261,7 @@ export function AboutPage() {
 
               <div className="ab-verify">
                 <strong>全站验收纪律：</strong>每次发布前执行{' '}
-                <code>bun run build</code> 与{' '}
+                <code>pnpm run build</code> 与{' '}
                 <code>node .smoke/audit_full_site.mjs</code>，在四个桌面与移动端视口（320 / 375 / 768 / 1280px）下遍历全部 52 条站内路由，并核查全部 50 个{' '}
                 <code>/themes-cn/</code> 独立中文站点的 <code>zh-CN</code> 完整度、图片可用性、零横向溢出与零控制台报错。
               </div>
